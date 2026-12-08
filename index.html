@@ -2790,8 +2790,8 @@ body{background:#F6F7F9;}
 .top-nav-items .top-nav-item[data-group="jy"]{order:3;}
 .top-nav-items .top-nav-item[data-group="finance"]{order:4;}
 .top-nav-items .top-nav-item[data-group="orca"]{order:5;}
-.top-nav-items .top-nav-item[data-group="org"]{order:6;}
-.top-nav-items .top-nav-item[data-group="config"]{order:7;}
+.top-nav-items .top-nav-item[data-group="org"]{order:7;}
+.top-nav-items .top-nav-item[data-group="config"]{order:6;}
 
 .top-nav-right{gap:4px;}
 .tn-search{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 10px;background:#F5F6F8;border:1px solid #F0F2F5;border-radius:6px;color:#8A9099;font-size:12px;cursor:pointer;margin-right:6px;min-width:186px;}
@@ -2811,18 +2811,18 @@ body{background:#F6F7F9;}
 /* ---------- 侧边栏 ---------- */
 .sidebar{background:#FAFBFC;border-right:1px solid #EDEFF3;width:176px;}
 .sidebar-nav{padding:8px 0;}
-.nav-group-title{padding:7px 12px;margin:1px 6px;border-radius:5px;font-size:13px;font-weight:600;color:#2B3038;gap:0;}
-.nav-group-title .nav-icon{display:none;}
+.nav-group-title{padding:7px 10px;margin:10px 8px 3px;border-radius:5px;font-size:13px;font-weight:500;color:#1F2329;gap:8px;background:#F0F1F3;border:1px solid #EAEBEE;}
+.nav-group-title .nav-icon{display:flex;width:16px;height:16px;align-items:center;justify-content:center;color:#5C6370;flex-shrink:0;}.nav-group-title .nav-icon svg{width:14px;height:14px;}
 .nav-group-title:hover{background:#F1F3F6;color:#1F2329;}
 .nav-group-title.active{background:transparent;color:#1F2329;}
 .nav-group-title.active::before{display:none;}
-.nav-group-title .nav-arrow{width:14px;height:14px;margin-left:auto;color:#A8AEB8;}
+.nav-group-title .nav-arrow{width:13px;height:13px;margin-left:auto;color:#9AA1AB;}
 .nav-item{padding:7px 12px;margin:1px 6px;border-radius:5px;font-size:12.5px;color:#4E5969;gap:0;}
 .nav-item .nav-icon{display:none;}
 .nav-item:hover{background:#F1F3F6;color:#1F2329;}
-.nav-item.active{background:#EDF1F6;color:#1F2329;font-weight:500;}
-.nav-item.active::before{left:0;top:50%;transform:translateY(-50%);width:3px;height:14px;background:#2563EB;border-radius:0 2px 2px 0;}
-.nav-item.sub{padding-left:24px;font-size:12.5px;}
+.nav-item.active{background:#E8F1FE;color:#2563EB;font-weight:500;}
+.nav-item.active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:16px;background:#2563EB;border-radius:0 2px 2px 0;}
+.nav-item.sub{padding:7px 10px 7px 34px;margin:1px 8px;font-size:13px;color:#1F2329;border-radius:5px;display:flex;align-items:center;gap:0;position:relative;}
 .nav-own-badge,.nav-badge{background:#EDEFF3 !important;color:#8A9099 !important;}
 
 /* ---------- 面包屑 ---------- */
@@ -2997,6 +2997,86 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
 .pi-ok .ico{width:52px;height:52px;border-radius:50%;background:#E9F7EF;color:#10B981;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
 .pi-ok-t{font-size:15px;font-weight:500;color:#1F2329;}
 .pi-ok-s{font-size:12.5px;color:#8A9099;margin-top:8px;line-height:1.8;}
+/* ---------- 仓库管理（对齐线上） ---------- */
+#page-warehouseList.active{display:flex;flex-direction:column;height:100%;min-height:0;}
+.whl{display:flex;flex-direction:column;height:100%;min-height:0;}
+.whl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;flex-shrink:0;}
+.whl-search{position:relative;display:inline-flex;align-items:center;width:280px;}
+.whl-search svg{position:absolute;left:9px;width:14px;height:14px;color:#9AA1AB;pointer-events:none;}
+.whl-search input{width:100%;height:30px;padding:0 10px 0 29px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;color:#1F2329;}
+.whl-search input::placeholder{color:#A8AEB8;}
+.whl-field{display:flex;align-items:center;gap:6px;}
+.whl-field .lbl{font-size:12px;color:#8A9099;white-space:nowrap;}
+.whl-field select{height:30px;padding:0 8px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;color:#1F2329;min-width:108px;}
+.whl-btn{height:30px;padding:0 12px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#374151;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
+.whl-btn:hover{background:#F7F8FA;border-color:#D9DDE3;color:#111827;}
+.whl-btn svg{width:13px;height:13px;}
+.whl-btn-primary{background:#2563EB;border-color:#2563EB;color:#fff;}
+.whl-btn-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff;}
+.whl-body{display:flex;gap:14px;flex:1;min-height:0;align-items:stretch;}
+.whl-left{width:296px;flex-shrink:0;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #EDEFF3;border-radius:6px;overflow:hidden;}
+.whl-left-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #F1F3F6;flex-shrink:0;}
+.whl-left-head .t{font-size:13px;font-weight:500;color:#1F2329;}
+.whl-left-head .c{font-size:11.5px;color:#9AA1AB;}
+.whl-list{flex:1;min-height:0;overflow-y:auto;}
+.wh-card{padding:13px 14px 14px;border-bottom:1px solid #F3F4F7;cursor:pointer;position:relative;transition:background .12s;}
+.wh-card:hover{background:#FAFCFF;}
+.wh-card.on{background:#F5F9FF;box-shadow:inset 0 0 0 1px #BFD5F7;}
+.wh-card.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#2563EB;}
+.wh-card.off{opacity:.62;}
+.wh-card-top{display:flex;align-items:center;gap:8px;min-width:0;}
+.wh-card-name{font-size:13.5px;font-weight:500;color:#1F2329;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;}
+.wh-card.on .wh-card-name{color:#1F2329;}
+.wh-card-code{font-size:12px;color:#9AA1AB;white-space:nowrap;flex-shrink:0;}
+.wh-card-type{font-size:11px;line-height:19px;padding:0 7px;border-radius:4px;white-space:nowrap;margin-left:auto;flex-shrink:0;font-weight:400;}
+.wh-card-type.self{background:#E9F7F0;color:#12945B;}
+.wh-card-type.coop{background:#FFF4E8;color:#E08A2B;}
+.wh-card-type.store{background:#F3EEFF;color:#7C5CFC;}
+.wh-card-type.virtual{background:#F4F5F7;color:#6B7280;}
+.wh-card-meta{margin-top:6px;font-size:11.5px;color:#9AA1AB;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wh-card-depts{margin-top:2px;font-size:11.5px;color:#9AA1AB;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.whl-right{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;}
+.wh-detail{background:#fff;border:1px solid #EDEFF3;border-radius:6px;padding:16px 18px;margin-bottom:14px;flex-shrink:0;}
+.wh-detail-top{display:flex;align-items:center;gap:10px;}
+.wh-detail-name{font-size:15px;font-weight:500;color:#1F2329;line-height:1.4;white-space:nowrap;}
+.wh-detail-type{font-size:11px;line-height:19px;padding:0 7px;border-radius:4px;white-space:nowrap;}
+.wh-detail-actions{margin-left:auto;display:flex;gap:14px;flex-shrink:0;align-items:center;}
+.wh-detail-actions span{font-size:12.5px;cursor:pointer;white-space:nowrap;}
+.wh-detail-actions .edit{color:#2563EB;}
+.wh-detail-actions .edit:hover{text-decoration:underline;}
+.wh-detail-actions .del{color:#E5484D;}
+.wh-detail-actions .del:hover{text-decoration:underline;}
+.wh-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px 26px;margin-top:12px;font-size:12.5px;color:#4E5969;line-height:1.7;}
+.wh-detail-meta .k{color:#9AA1AB;}
+.wh-detail-meta .dept{display:inline-block;background:#EFF4FF;color:#3B6FE0;border-radius:4px;padding:0 6px;font-size:11px;line-height:19px;margin-left:2px;}
+.wh-staff{background:#fff;border:1px solid #EDEFF3;border-radius:6px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+.wh-staff-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #F1F3F6;flex-shrink:0;}
+.wh-staff-head .t{font-size:13px;font-weight:500;color:#1F2329;}
+.wh-staff-head .h{font-size:11.5px;color:#9AA1AB;}
+.wh-staff-body{flex:1;min-height:0;overflow:auto;}
+.wh-staff-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;}
+.wh-staff-tbl th{background:#fff;color:#5C6370;font-size:12.5px;font-weight:400;text-align:left;padding:12px 18px;border-bottom:1px solid #F1F3F6;position:sticky;top:0;z-index:1;white-space:nowrap;}
+.wh-staff-tbl td{padding:15px 18px;border-bottom:1px solid #F5F6F8;color:#1F2329;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wh-staff-tbl tbody tr:hover td{background:#FAFCFF;}
+.wh-staff-tbl td.op{white-space:nowrap;overflow:visible;}
+.wh-op-link{font-size:12.5px;cursor:pointer;color:#2563EB;}
+.wh-op-link:hover{text-decoration:underline;}
+.wh-op-link.danger{color:#E5484D;}
+.wh-state-on{color:#12945B;font-size:12.5px;}
+.wh-state-off{color:#9AA1AB;font-size:12.5px;}
+/* AI识别开关 */
+.ai-sw-wrap{display:inline-flex;align-items:center;gap:7px;padding-right:14px;margin-right:2px;border-right:1px solid #EDEFF3;}
+.ai-sw-label{font-size:12.5px;color:#4E5969;white-space:nowrap;}
+.ai-sw-state{font-size:11.5px;color:#9AA1AB;white-space:nowrap;min-width:44px;}
+.ai-sw-state.on{color:#2563EB;}
+.ai-sw{position:relative;display:inline-block;width:34px;height:18px;flex-shrink:0;cursor:pointer;margin:0;}
+.ai-sw input{display:none;}
+.ai-sw-slider{position:absolute;inset:0;background:#D9DDE3;border-radius:9px;transition:background .18s;}
+.ai-sw-slider::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.18);transition:transform .18s;}
+.ai-sw input:checked + .ai-sw-slider{background:#2563EB;}
+.ai-sw input:checked + .ai-sw-slider::after{transform:translateX(16px);}
+.ai-sync-link{font-size:11.5px;color:#2563EB;text-decoration:none;white-space:nowrap;padding:2px 6px;border-radius:4px;background:#EFF4FF;}
+.ai-sync-link:hover{background:#E0EBFF;}
 @media (max-width:1400px){.lp-stats{grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media (max-width:1440px){.tn-search{display:none;}}
 </style>
@@ -3152,131 +3232,82 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
 <!-- ============ SIDEBAR ============ -->
 <aside class="sidebar">
 <nav class="sidebar-nav">
-    <div class="nav-item sub active" data-page="home" data-nav-group="home" onclick="showPage('home')"> <span class="nav-text">首页</span>
+    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="9"/></svg></span> <span class="nav-text">订单管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="orderOverview" data-nav-group="jy" onclick="showPage('orderOverview')"> <span class="nav-text">概览</span>
     </div>
-    <div class="nav-group-title single" data-nav-group="orca" data-page="assistant" data-default-page="assistant" onclick="newAssistantSession()"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span> <span class="nav-text">新建会话</span></div>
-    <div class="nav-group-title single" data-nav-group="orca" data-page="skill" data-default-page="skill" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/></svg></span> <span class="nav-text">技能</span></div>
-    <div class="nav-group-title single" data-nav-group="orca" data-page="connectorManage" data-default-page="connectorManage" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3.5a2.5 2.5 0 0 1 5 0H17a1 1 0 0 1 1 1v3.5a2.5 2.5 0 0 1 0 5V20a1 1 0 0 1-1 1h-3.5a2.5 2.5 0 0 1-5 0H7a1 1 0 0 1-1-1v-3.5a2.5 2.5 0 0 1 0-5V8a1 1 0 0 1 1-1z"/></svg></span> <span class="nav-text">插件</span></div>
-    <div class="nav-group-title" data-nav-group="orca" onclick="toggleNavSection(this)" id="orcaProjectTitle"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span> <span class="nav-text">项目</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-group-title single nav-agent-hidden" data-nav-group="customer" data-page="dashboard" data-default-page="dashboard" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span> <span class="nav-text">概览</span></div>
-    <div class="nav-group-title" data-nav-group="customer" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span> <span class="nav-text">工单管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub" data-page="aiTicket" data-nav-group="customer" onclick="showPage('aiTicket')"> <span class="nav-text">AI工单</span>
-    </div>
-    <div class="nav-item sub" data-page="ticket" data-nav-group="customer" onclick="showPage('ticket')"> <span class="nav-text">工单</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="aiReport" data-nav-group="customer" onclick="showPage('aiReport')"> <span class="nav-text">AI报备</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="aiMarketing" data-nav-group="customer" onclick="showPage('aiMarketing')"> <span class="nav-text">AI主动营销</span>
-    </div>
-    <div class="nav-group-title" data-nav-group="customer" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg></span> <span class="nav-text">客户管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub" data-page="crm" data-nav-group="customer" onclick="showPage('crm')"> <span class="nav-text">客户</span>
-    </div>
-    <div class="nav-item sub" data-page="tag" data-nav-group="customer" onclick="showPage('tag')"> <span class="nav-text">标签</span>
-    </div>
-    <div class="nav-item sub" data-page="group" data-nav-group="customer" onclick="showPage('group')"> <span class="nav-text">客户组</span>
-    </div>
-    <div class="nav-group-title single nav-agent-hidden" data-nav-group="customer" data-page="chat" data-default-page="chat" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> <span class="nav-text">会话</span><span class="nav-own-badge" style="margin-left:auto;background:#94A3B8;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;min-width:18px;text-align:center;">8</span></div>
-    <div class="nav-group-title nav-agent-hidden" data-nav-group="customer" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span> <span class="nav-text">聊天监测</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub nav-agent-hidden" data-page="staffChat" data-nav-group="customer" onclick="showPage('staffChat')"> <span class="nav-text">员工会话</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="customerChat" data-nav-group="customer" onclick="showPage('customerChat')"> <span class="nav-text">客户会话</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="groupChat" data-nav-group="customer" onclick="showPage('groupChat')"> <span class="nav-text">群聊会话</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="timeoutRecord" data-nav-group="customer" onclick="showPage('timeoutRecord')"> <span class="nav-text">超时记录</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="timeoutData" data-nav-group="customer" onclick="showPage('timeoutData')"> <span class="nav-text">超时数据</span>
-    </div>
-    <div class="nav-group-title single" data-nav-group="jy" data-page="orderOverview" data-default-page="orderOverview" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span> <span class="nav-text">概览</span></div>
-    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> <span class="nav-text">订单管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
     <div class="nav-item sub" data-page="orderPackage" data-nav-group="jy" onclick="showPage('orderPackage')"> <span class="nav-text">集包管理</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="orderPick" data-nav-group="jy" onclick="showPage('orderPick')"> <span class="nav-text">拣货管理</span>
+    <div class="nav-item sub" data-page="orderPick" data-nav-group="jy" onclick="showPage('orderPick')"> <span class="nav-text">拣货管理</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="orderPack" data-nav-group="jy" onclick="showPage('orderPack')"> <span class="nav-text">打包管理</span>
+    <div class="nav-item sub" data-page="orderPack" data-nav-group="jy" onclick="showPage('orderPack')"> <span class="nav-text">打包管理</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="orderVerify" data-nav-group="jy" onclick="showPage('orderVerify')"> <span class="nav-text">核款管理</span>
+    <div class="nav-item sub" data-page="orderVerify" data-nav-group="jy" onclick="showPage('orderVerify')"> <span class="nav-text">核款</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="orderReturn" data-nav-group="jy" onclick="showPage('orderReturn')"> <span class="nav-text">退件管理</span>
+    <div class="nav-item sub" data-page="orderReturn" data-nav-group="jy" onclick="showPage('orderReturn')"> <span class="nav-text">退件</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="orderException" data-nav-group="jy" onclick="showPage('orderException')"> <span class="nav-text">异常订单</span><span class="nav-badge" id="navBadgeEx"></span>
+    <div class="nav-item sub" data-page="orderException" data-nav-group="jy" onclick="showPage('orderException')"> <span class="nav-text">异常</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="orderVoid" data-nav-group="jy" onclick="showPage('orderVoid')"> <span class="nav-text">作废订单</span><span class="nav-badge" id="navBadgeVoid"></span>
+    <div class="nav-item sub" data-page="orderVoid" data-nav-group="jy" onclick="showPage('orderVoid')"> <span class="nav-text">作废</span>
     </div>
-    <div class="nav-group-title nav-not-employee nav-agent-hidden" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> <span class="nav-text">审核管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub nav-super-only" data-page="orderMerge" data-nav-group="jy" onclick="showPage('orderMerge')"> <span class="nav-text">加货合单</span><span class="nav-badge" id="navBadgeMerge"></span>
+    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="9"/></svg></span> <span class="nav-text">审核管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="orderQc" data-nav-group="jy" onclick="showPage('orderQc')"> <span class="nav-text">质检审核</span>
     </div>
-    <div class="nav-item sub nav-super-only" data-page="orderGoodsAudit" data-nav-group="jy" onclick="showPage('orderGoodsAudit')"> <span class="nav-text">包裹分单</span><span class="nav-badge" id="navBadgeGoodsAudit"></span>
+    <div class="nav-item sub" data-page="orderMerge" data-nav-group="jy" onclick="showPage('orderMerge')"> <span class="nav-text">加货合单</span>
     </div>
-    <div class="nav-item sub nav-super-only" data-page="orderPackAudit" data-nav-group="jy" onclick="showPage('orderPackAudit')"> <span class="nav-text">打包审核</span><span class="nav-badge" id="navBadgePackAudit"></span>
+    <div class="nav-item sub" data-page="orderGoodsAudit" data-nav-group="jy" onclick="showPage('orderGoodsAudit')"> <span class="nav-text">包裹分单</span>
     </div>
-    <div class="nav-item sub nav-not-employee nav-agent-hidden" data-page="orderQc" data-nav-group="jy" onclick="showPage('orderQc')"> <span class="nav-text">质检审核</span><span class="nav-badge" id="navBadgeQc"></span>
+    <div class="nav-item sub" data-page="orderPackAudit" data-nav-group="jy" onclick="showPage('orderPackAudit')"> <span class="nav-text">打包审核</span>
     </div>
-    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 8h6"/></svg></span> <span class="nav-text">仓库管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub" data-page="whOverview" data-nav-group="jy" onclick="showPage('whOverview')"> <span class="nav-text">总览</span></div>
-    <div class="nav-item sub" data-page="whPackages" data-nav-group="jy" onclick="showPage('whPackages')"> <span class="nav-text">仓库包裹</span></div>
-    <div class="nav-item sub" data-page="whTransfers" data-nav-group="jy" onclick="showPage('whTransfers')"> <span class="nav-text">移仓管理</span></div>
-    <div class="nav-item sub" data-page="whRounds" data-nav-group="jy" onclick="showPage('whRounds');setTimeout(function(){if(typeof whRenderRoundsPage==='function')whRenderRoundsPage();},80)"> <span class="nav-text">发运班次</span></div>
-    <div class="nav-item sub" data-page="whBoxes" data-nav-group="jy" onclick="showPage('whBoxes')"> <span class="nav-text">装箱管理</span></div>
-    <div class="nav-group-title nav-agent-hidden" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span> <span class="nav-text">物流管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub nav-agent-hidden" data-page="containerList" data-nav-group="jy" onclick="showPage('containerList')"> <span class="nav-text">货柜列表</span>
+    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="9"/></svg></span> <span class="nav-text">仓库管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="whOverview" data-nav-group="jy" onclick="showPage('whOverview')"> <span class="nav-text">总览</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="shipEnd" data-nav-group="jy" onclick="showPage('shipEnd')"> <span class="nav-text">末端打单</span><span class="nav-badge" id="navBadgeShipErr"></span>
+    <div class="nav-item sub" data-page="whPackages" data-nav-group="jy" onclick="showPage('whPackages')"> <span class="nav-text">仓库包裹</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="trackingMgr" data-nav-group="jy" onclick="showPage('trackingMgr')"> <span class="nav-text">轨迹管理</span>
+    <div class="nav-item sub" data-page="whTransfers" data-nav-group="jy" onclick="showPage('whTransfers')"> <span class="nav-text">移仓管理</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="inventoryMgr" data-nav-group="jy" onclick="showPage('inventoryMgr')"> <span class="nav-text">库存管理</span>
+    <div class="nav-item sub" data-page="whBoxes" data-nav-group="jy" onclick="showPage('whBoxes')"> <span class="nav-text">装箱管理</span>
     </div>
-    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> <span class="nav-text">海鸥管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+    <div class="nav-item sub" data-page="whRounds" data-nav-group="jy" onclick="showPage('whRounds')"> <span class="nav-text">发运班次</span>
+    </div>
+    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="9"/></svg></span> <span class="nav-text">物流管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="containerList" data-nav-group="jy" onclick="showPage('containerList')"> <span class="nav-text">货柜列表</span>
+    </div>
+    <div class="nav-item sub" data-page="shipEnd" data-nav-group="jy" onclick="showPage('shipEnd')"> <span class="nav-text">末端打单</span>
+    </div>
+    <div class="nav-item sub" data-page="trackingMgr" data-nav-group="jy" onclick="showPage('trackingMgr')"> <span class="nav-text">轨迹管理</span>
+    </div>
+    <div class="nav-item sub" data-page="inventoryMgr" data-nav-group="jy" onclick="showPage('inventoryMgr')"> <span class="nav-text">库存管理</span>
+    </div>
+    <div class="nav-group-title" data-nav-group="jy" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="9"/></svg></span> <span class="nav-text">海鸥管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
     <div class="nav-item sub" data-page="hlForecast" data-nav-group="jy" onclick="showPage('hlForecast')"> <span class="nav-text">预报包裹</span>
     </div>
     <div class="nav-item sub" data-page="hlUnclaimed" data-nav-group="jy" onclick="showPage('hlUnclaimed')"> <span class="nav-text">无人认领</span>
     </div>
     <div class="nav-item sub" data-page="hlOrders" data-nav-group="jy" onclick="showPage('hlOrders')"> <span class="nav-text">订单列表</span>
     </div>
-    <div class="nav-group-title single" data-nav-group="finance" data-page="finance" data-default-page="finance" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span> <span class="nav-text">财务概览</span></div>
-    <div class="nav-group-title single" data-nav-group="finance" data-page="financeDetail" data-default-page="financeDetail" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span> <span class="nav-text">财务明细</span></div>
-    <div class="nav-group-title single nav-agent-hidden" data-nav-group="org" data-page="orgOverview" data-default-page="orgOverview" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> <span class="nav-text">总览</span></div>
-    <div class="nav-group-title single nav-agent-hidden" data-nav-group="org" data-page="orgCompany" data-default-page="orgCompany" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21v-6h6v6"/></svg></span> <span class="nav-text">经销商管理</span></div>
-    <div class="nav-group-title single nav-agent-hidden" data-nav-group="org" data-page="orgDept" data-default-page="orgDept" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></span> <span class="nav-text">部门列表</span></div>
-    <div class="nav-group-title single nav-agent-hidden" data-nav-group="org" data-page="orgEmployee" data-default-page="orgEmployee" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> <span class="nav-text">员工管理</span></div>
-    <div class="nav-group-title" data-nav-group="config" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/></svg></span> <span class="nav-text">AI配置</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub" data-page="knowledge" data-nav-group="config" onclick="showPage('knowledge')"> <span class="nav-text">内部知识库</span>
-    </div>
-    <div class="nav-item sub" data-page="externalKnowledge" data-nav-group="config" onclick="showPage('externalKnowledge')"> <span class="nav-text">外部知识库</span>
-    </div>
-    <div class="nav-item sub" data-page="training" data-nav-group="config" onclick="showPage('training')"> <span class="nav-text">AI企业训练</span>
-    </div>
-    <div class="nav-item sub" data-page="trainingExternal" data-nav-group="config" onclick="showPage('trainingExternal')"> <span class="nav-text">AI外部训练</span>
-    </div>
-    <div class="nav-item sub" data-page="attrTraining" data-nav-group="config" onclick="showPage('attrTraining')"> <span class="nav-text">AI属性训练</span>
-    </div>
-    <div class="nav-group-title" data-nav-group="config" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> <span class="nav-text">团队</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-    <div class="nav-item sub nav-agent-hidden" data-page="team" data-nav-group="config" onclick="showPage('team')"> <span class="nav-text">团队列表</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="store" data-nav-group="config" onclick="showPage('store')"> <span class="nav-text">国内门店</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="storeOverseas" data-nav-group="config" onclick="showPage('storeOverseas')"> <span class="nav-text">海外门店</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="warehouseList" data-nav-group="config" onclick="showPage('warehouseList')"> <span class="nav-text">仓库列表</span>
-    </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="teamSchedule" data-nav-group="config" onclick="showPage('teamSchedule')"> <span class="nav-text">排班</span>
-    </div>
-    <div class="nav-item sub nav-agent-only" data-page="orgDept" data-nav-group="config" onclick="showPage('orgDept')"> <span class="nav-text">部门</span>
-    </div>
-    <div class="nav-item sub nav-agent-only" data-page="orgEmployee" data-nav-group="config" onclick="showPage('orgEmployee')"> <span class="nav-text">员工</span>
-    </div>
-    <div class="nav-group-title" data-nav-group="config" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span class="nav-text">系统管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+    <div class="nav-group-title" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span> <span class="nav-text">运营管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
     <div class="nav-item sub" data-page="aiTicketConfig" data-nav-group="config" onclick="showPage('aiTicketConfig')"> <span class="nav-text">AI工单配置</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="qcConfig" data-nav-group="config" onclick="showPage('qcConfig')"> <span class="nav-text">质检配置</span>
+    <div class="nav-item sub" data-page="updatelog" data-nav-group="config" onclick="showPage('updatelog')"> <span class="nav-text">日志管理</span>
     </div>
-    <div class="nav-item sub nav-agent-hidden" data-page="pkgConfig" data-nav-group="config" onclick="showPage('pkgConfig')"> <span class="nav-text">打包设置</span>
+    <div class="nav-item sub" data-page="warehouseList" data-nav-group="config" onclick="showPage('warehouseList')"> <span class="nav-text">仓库管理</span>
     </div>
-    <div class="nav-item sub" data-page="settings" data-nav-group="config" onclick="showPage('settings')"> <span class="nav-text">个人中心</span>
+    <div class="nav-group-title collapsed" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> <span class="nav-text">集成管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="connectorManage" data-nav-group="config" onclick="showPage('connectorManage')"> <span class="nav-text">集成管理</span>
     </div>
-  </nav>
-</aside>
+    <div class="nav-group-title" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> <span class="nav-text">团队</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="team" data-nav-group="config" onclick="showPage('team')"> <span class="nav-text">团队列表</span>
+    </div>
+    <div class="nav-item sub" data-page="teamSchedule" data-nav-group="config" onclick="showPage('teamSchedule')"> <span class="nav-text">排班管理</span>
+    </div>
+    <div class="nav-item sub" data-page="store" data-nav-group="config" onclick="showPage('store')"> <span class="nav-text">门店管理</span>
+    </div>
+    <div class="nav-group-title" onclick="toggleNavSection(this)"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span class="nav-text">系统管理</span><span class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <div class="nav-item sub" data-page="aiReport" data-nav-group="config" onclick="showPage('aiReport')"> <span class="nav-text">菜单管理</span>
+    </div>
+    <div class="nav-item sub" data-page="assistant" data-nav-group="config" onclick="newAssistantSession()"> <span class="nav-text">智能体管理</span>
+    </div>
+</nav></aside>
 
 <!-- 折叠态二级菜单悬浮卡片 -->
 <div id="collapseFlyout" style="display:none;position:fixed;z-index:500;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.14);padding:6px;min-width:168px;max-width:240px;"></div>
@@ -7106,41 +7137,43 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
 
     <!-- ====== 仓库列表（配置 → 团队） ====== -->
     <div class="page fade-in" id="page-warehouseList">
-      <div class="page-desc-banner"><span class="note-type page-desc">仓库列表</span> 左侧选择仓库，右侧查看该仓库档案与 <strong>仓库人员</strong>。仓库关联部门后，只有这些部门（及其成员）能在集运、打包、核款等页面看到该仓库及其数据；未关联部门的仓库仅超管可见。<br>新增或停用的仓库会同步影响「新建集包 → 所属仓库」的可选项。</div>
-
-      <div class="filter-section" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;">
-        <div style="position:relative;display:inline-flex;align-items:center;">
-          <svg class="ico" style="position:absolute;left:9px;width:13px;height:13px;color:var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="whSearch" placeholder="搜索仓库名称 / 编码 / 负责人（回车查询）" onkeydown="if(event.key==='Enter')renderWarehouseList()" style="width:266px;padding:6px 8px 6px 28px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
-        </div>
-        <span style="font-size:12px;color:var(--text-muted);white-space:nowrap;">仓库类型</span>
-        <select id="whTypeFilter" onchange="renderWarehouseList()" title="按仓库类型筛选" style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;background:var(--card);color:var(--text);cursor:pointer;">
-          <option value="all">全部类型</option>
-          <option value="自营仓">自营仓</option>
-          <option value="合作仓">合作仓</option>
-          <option value="门店">门店</option>
-          <option value="虚拟仓">虚拟仓</option>
-        </select>
-        <button class="btn btn-primary btn-sm" onclick="renderWarehouseList()" style="display:inline-flex;align-items:center;gap:5px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16.65" y2="16.65"/></svg>查询
-        </button>
-        <button class="btn btn-sm" onclick="resetWarehouseFilter()" style="display:inline-flex;align-items:center;gap:5px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>重置
-        </button>
-        <button class="btn btn-primary btn-sm" onclick="openWarehouseModal()" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="width:12px;height:12px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增仓库
-        </button>
-      </div>
-
-      <div style="display:flex;gap:12px;align-items:stretch;flex:1;min-height:0;">
-        <div style="width:360px;flex-shrink:0;display:flex;flex-direction:column;min-height:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-bottom:1px solid var(--border-light);background:#FAFCFE;">
-            <span style="font-size:12.5px;font-weight:600;color:var(--text);">仓库</span>
-            <span id="whLeftCount" style="font-size:11px;color:var(--text-muted);">共 0 个</span>
+      <div class="whl">
+        <div class="whl-bar">
+          <div class="whl-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="whSearch" placeholder="搜索仓库名称 / 编码 / 负责人" onkeydown="if(event.key==='Enter')renderWarehouseList()">
           </div>
-          <div id="whCardList" style="flex:1;min-height:0;padding:8px;overflow-y:auto;"></div>
+          <div class="whl-field">
+            <span class="lbl">仓库类型</span>
+            <select id="whTypeFilter" onchange="renderWarehouseList()">
+              <option value="all">全部类型</option>
+              <option value="自营仓">自营仓</option>
+              <option value="合作仓">合作仓</option>
+              <option value="门店">门店</option>
+              <option value="虚拟仓">虚拟仓</option>
+            </select>
+          </div>
+          <button class="whl-btn" onclick="renderWarehouseList()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>查询
+          </button>
+          <button class="whl-btn" onclick="resetWarehouseFilter()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>重置
+          </button>
+          <button class="whl-btn whl-btn-primary" onclick="openWarehouseModal()" style="margin-left:auto;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增仓库
+          </button>
         </div>
-        <div id="whDetailPanel" style="flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;"></div>
+
+        <div class="whl-body">
+          <aside class="whl-left">
+            <div class="whl-left-head">
+              <span class="t">仓库管理</span>
+              <span class="c" id="whLeftCount">共 0 个仓库</span>
+            </div>
+            <div class="whl-list" id="whCardList"></div>
+          </aside>
+          <section class="whl-right" id="whDetailPanel"></section>
+        </div>
       </div>
     </div>
 
@@ -7426,7 +7459,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
         <div id="pkgFilterStoreWrap" class="fg" style="display:none;"><span>门店</span><select id="orderPkgFilterStore" onchange="renderOrderPkgList();renderOrderPkgStats();"><option value="">全部</option><option>宝幢街店</option><option>温州鹿城店</option><option>福州南站店</option><option>马鞍山路店</option><option>水南店</option><option>滨江国际店</option><option>福清龙田店</option><option>瑞安莘塍店</option><option>油竹店</option><option>文成店</option><option>巴塞罗纳</option><option>巴塞店</option></select></div>
         <div id="pkgFilterTypeWrap" class="fg"><span>类型</span><select id="orderPkgFilterType"><option value="">全部</option><option>常规</option><option>加货</option><option>变更</option><option>现场打包</option><option>成品入库</option></select></div>
         <div id="pkgFilterTrackerWrap" class="fg"><span>跟单人</span><select id="orderPkgFilterTracker" onchange="renderOrderPkgList();renderOrderPkgStats();"><option value="">全部</option><option>张三</option><option>李四</option><option>王五</option><option>赵六</option><option>赵敏</option></select></div>
-        <div id="pkgFilterWarehouseWrap" class="fg"><span>打包仓库</span><select id="orderPkgFilterWarehouse"><option value="">全部</option><option>门店</option><option>青源仓</option><option>清源仓</option><option>派力仓</option><option>青源仓+派力仓</option><option>清源仓+派力仓</option><option>银羽仓</option><option>利沣仓</option><option>福永仓</option></select></div>
+        <div id="pkgFilterWarehouseWrap" class="fg"><span>打包仓库</span><select id="orderPkgFilterWarehouse"><option value="">全部</option><option>门店</option><option>清源仓</option><option>派力仓</option><option>银羽仓</option><option>福永仓</option><option>清源仓+派力仓</option></select></div>
         <div id="pkgFilterActivityWrap" class="fg"><span>活动</span><select id="orderPkgFilterActivity" onchange="renderOrderPkgList();renderOrderPkgStats();"><option value="">全部</option><option>常规</option><option>拼团</option></select></div>
         <div id="pkgFilterDemandWrap" class="fg"><span>客户要求</span><input type="text" id="orderPkgSearchDemand" placeholder="模糊检索" style="width:118px;"></div>
         <div id="pkgFilterCreatedWrap" class="fg"><span>创建时间</span><input type="date" id="orderPkgFilterDateFrom"><span style="color:#C9CDD4;">~</span><input type="date" id="orderPkgFilterDateTo"></div>
@@ -7545,10 +7578,10 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
           <label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">所属仓库 <span style="color:var(--danger);">*</span> <span style="font-size:10px;font-weight:400;color:var(--text-muted);">可多选 · 包裹数按包裹明细自动统计</span></label>
           <div id="orderPkgWarehouseGroup" style="display:flex;flex-wrap:wrap;gap:6px;">
               <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="门店" onchange="onOrderPkgWarehouseChange()">门店</label>
-              <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="青源仓" onchange="onOrderPkgWarehouseChange()">青源仓</label>
+              <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="清源仓" onchange="onOrderPkgWarehouseChange()">清源仓</label>
               <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="派力仓" onchange="onOrderPkgWarehouseChange()">派力仓</label>
               <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="银羽仓" onchange="onOrderPkgWarehouseChange()">银羽仓</label>
-              <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="利沣仓" onchange="onOrderPkgWarehouseChange()">利沣仓</label>
+              <label class="pkg-wh-chip"><input type="checkbox" class="pkg-wh-cb" value="福永仓" onchange="onOrderPkgWarehouseChange()">福永仓</label>
           </div>
         </div>
         <div class="pkg-row3" style="display:flex;gap:8px;margin-bottom:10px;">
@@ -7658,7 +7691,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
           <div class="pkg-row3" style="display:flex;gap:8px;margin-bottom:10px;">
             <div style="flex:1;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">是否加急</label><select id="pkgSplitUrgent" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"><option value="否">否</option><option value="是">是</option></select></div>
             <div style="flex:1;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">截止时间</label><input type="datetime-local" id="pkgSplitDue" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
-            <div style="flex:1;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">青源仓数量 <span style="color:var(--danger);">*</span></label><input type="number" id="pkgSplitQty" placeholder="请输入数量" step="1" min="1" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
+            <div style="flex:1;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">清源仓数量 <span style="color:var(--danger);">*</span></label><input type="number" id="pkgSplitQty" placeholder="请输入数量" step="1" min="1" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
           </div>
           <div style="margin-bottom:10px;">
             <label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">打包员</label>
@@ -8013,14 +8046,14 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
     <!-- 打包完成弹框 -->
     <div class="modal-overlay" id="orderPackCompleteModal"><div class="modal" style="width:520px;max-height:80vh;overflow-y:auto;"><h3>完成打包</h3><div style="margin-bottom:8px;font-size:12px;color:var(--text-secondary);" id="orderPackCompleteInfo"></div>
     <div style="display:none;margin-bottom:10px;padding:8px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;font-size:12px;color:#1D4ED8;line-height:1.6;" id="orderPackCompleteMixTip"></div>
-    <!-- 青源仓区域（浅绿底） -->
+    <!-- 清源仓区域（浅绿底） -->
     <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:12px;margin-bottom:12px;">
-      <div style="font-size:12px;font-weight:600;color:#166534;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>青源仓</div>
-      <div style="margin-bottom:10px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">青源仓打包箱数 <span style="color:var(--danger);">*</span></label><input type="number" id="orderPackCompleteQyBoxCount" min="1" step="1" placeholder="请输入青源仓打包箱数" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
-      <div><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">青源仓打包图片 <span style="color:var(--danger);">*</span></label>
+      <div style="font-size:12px;font-weight:600;color:#166534;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>清源仓</div>
+      <div style="margin-bottom:10px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">清源仓打包箱数 <span style="color:var(--danger);">*</span></label><input type="number" id="orderPackCompleteQyBoxCount" min="1" step="1" placeholder="请输入清源仓打包箱数" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
+      <div><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">清源仓打包图片 <span style="color:var(--danger);">*</span></label>
         <label for="orderPackCompletePhotos" style="display:flex;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--border);border-radius:8px;padding:16px;cursor:pointer;color:var(--text-muted);font-size:12px;">
           <svg class="ico" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          点击上传青源仓打包图片
+          点击上传清源仓打包图片
         </label>
         <input type="file" id="orderPackCompletePhotos" accept="image/*" multiple style="display:none;" onchange="onPackCompletePhotoChange(event)">
         <div id="orderPackCompletePhotoPreview" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
@@ -8081,7 +8114,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
         <h3 id="warehouseModalTitle">新增仓库</h3>
         <button type="button" class="modal-close-x" onclick="closeWarehouseModal()" title="关闭" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         <div style="display:flex;gap:10px;margin-bottom:10px;">
-          <div style="flex:1.4;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">仓库名称 <span style="color:var(--danger);">*</span></label><input type="text" id="whName" placeholder="如：青源仓" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
+          <div style="flex:1.4;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">仓库名称 <span style="color:var(--danger);">*</span></label><input type="text" id="whName" placeholder="如：清源仓" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"></div>
           <div style="flex:1;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">仓库编码 <span style="color:var(--danger);">*</span></label><input type="text" id="whCode" placeholder="如：QY" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;text-transform:uppercase;"></div>
         </div>
         <div style="display:flex;gap:10px;margin-bottom:10px;">
@@ -8164,7 +8197,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
       </div>
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
         <span style="font-size:12px;color:var(--text-muted);white-space:nowrap;">所属仓库</span>
-        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;color:var(--text);"><input type="radio" name="packBoxWh" value="青源仓" checked onchange="setPackBoxWarehouse(this.value)" style="cursor:pointer;">青源仓</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;color:var(--text);"><input type="radio" name="packBoxWh" value="清源仓" checked onchange="setPackBoxWarehouse(this.value)" style="cursor:pointer;">清源仓</label>
         <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;color:var(--text);"><input type="radio" name="packBoxWh" value="派力仓" onchange="setPackBoxWarehouse(this.value)" style="cursor:pointer;">派力仓</label>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
@@ -8861,7 +8894,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
       <div class="modal" style="width:420px;">
         <h3>确认发货</h3>
         <div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;" id="verifyShipInfo"></div>
-        <div style="margin-bottom:10px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">出库仓库 <span style="color:var(--danger);">*</span></label><select id="verifyShipWarehouse" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"><option value="">请选择出库仓库</option><option>青源仓</option><option>派力仓</option><option>银羽仓</option><option>利沣仓</option></select></div>
+        <div style="margin-bottom:10px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">出库仓库 <span style="color:var(--danger);">*</span></label><select id="verifyShipWarehouse" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;"><option value="">请选择出库仓库</option><option>清源仓</option><option>派力仓</option><option>银羽仓</option><option>福永仓</option></select></div>
         <div style="margin-bottom:10px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">确认备注 <span style="color:var(--text-muted);">(选填)</span></label><textarea id="verifyShipNote" placeholder="请输入发货备注..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;resize:vertical;height:70px;"></textarea></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;"><button class="btn btn-sm" onclick="hideVerifyShipModal()">取消</button><button class="btn btn-primary btn-sm" onclick="doConfirmVerifyShip()">确认发货</button></div>
       </div>
@@ -11004,7 +11037,7 @@ function updateCollapsedDots() {
   });
 }
 // ========== 顶部一级菜单切换 ==========
-var topNavDefaultPage = { home:'home', jy:'orderOverview', finance:'finance', customer:'ticket', orca:'assistant', org:'orgCompany', config:'settings' };
+var topNavDefaultPage = { home:'home', jy:'orderOverview', finance:'finance', customer:'ticket', orca:'assistant', org:'orgCompany', config:'warehouseList' };
 var currentNavGroup = 'home';
 // 右上角图标进入的独立页面（无侧栏、无一级菜单归属）
 var utilityPages = { messages: 1, profile: 1, manual: 1, updatelog: 1 };
@@ -11016,7 +11049,7 @@ var breadcrumbMap = {
   whTransfers:        { lv1:'jy', lv2:'仓库管理', lv3:'移仓管理' },
   whBoxes:            { lv1:'jy', lv2:'仓库管理', lv3:'装箱管理' },
   whRounds:           { lv1:'jy', lv2:'仓库管理', lv3:'发运班次' },
-  home:               { lv1:'home', lv2:'', lv3:'首页' },
+  home:               { lv1:'config', lv2:'', lv3:'运营管理' },
   connectorManage:    { lv1:'orca', lv2:'', lv3:'插件' },
   chat:               { lv1:'customer', lv2:'', lv3:'会话' },
   staffChat:          { lv1:'customer', lv2:'聊天监测', lv3:'员工会话' },
@@ -11041,7 +11074,7 @@ var breadcrumbMap = {
   tag:                { lv1:'customer', lv2:'客户管理', lv3:'标签' },
   group:              { lv1:'customer', lv2:'客户管理', lv3:'客户组' },
   dashboard:          { lv1:'customer', lv2:'', lv3:'概览' },
-  orderOverview:      { lv1:'jy', lv2:'', lv3:'概览' },
+  orderOverview:      { lv1:'jy', lv2:'订单管理', lv3:'概览' },
   orderPackage:       { lv1:'jy', lv2:'订单管理', lv3:'集包管理' },
   orderPick:          { lv1:'jy', lv2:'订单管理', lv3:'拣货管理' },
   orderPack:          { lv1:'jy', lv2:'订单管理', lv3:'打包管理' },
@@ -14665,7 +14698,7 @@ var CRM_AI_PROFILE = {
       nextKey: 'ticket-1', nextLabel: 'TK-20250830-01',
       nextText: '签收后出现货损，已转售后理赔流水',
       events: [
-        { date: '2025-04-20', type: '入库', color: '#0891B2', title: '仓库收到包裹并告知客户', desc: '仓库签收客户包裹并完成入库，已同步告知客户。', meta: '仓库：青源仓 · 包裹：3 件' },
+        { date: '2025-04-20', type: '入库', color: '#0891B2', title: '仓库收到包裹并告知客户', desc: '仓库签收客户包裹并完成入库，已同步告知客户。', meta: '仓库：清源仓 · 包裹：3 件' },
         { date: '2025-06-15', type: '集包', color: '#0891B2', title: '完成集包，客户确认货物已凑齐', desc: '客服与客户核对物品后完成集包，客户确认货物已全部到齐。', meta: '客服：小霞 · 集包号：XY20250615001' },
         { date: '2025-07-20', type: '付款', color: '#D97706', title: '支付打包费用 ¥500', desc: '客户确认箱规与计费重后完成付款，新客减免 50 元。', meta: '实付：¥500', detail: [
           ['箱规（cm）', '60 × 40 × 40'],
@@ -14678,7 +14711,7 @@ var CRM_AI_PROFILE = {
           ['新客减免', '-¥50'],
           ['最终实付', '¥500']
         ] },
-        { date: '2025-07-25', type: '发货', color: '#173D5B', title: '包裹从仓库出发', desc: '完成出库交接，包裹从青源仓发出。', meta: '出库仓：青源仓 · 运单已生成' },
+        { date: '2025-07-25', type: '发货', color: '#173D5B', title: '包裹从仓库出发', desc: '完成出库交接，包裹从清源仓发出。', meta: '出库仓：清源仓 · 运单已生成' },
         { date: '2025-08-10', type: '清关', color: '#D97706', title: '清关完成，客户催问时效', desc: '清关完成但整体时效偏长，客户询问预计到达时间，客服已安抚并说明后续节点。', meta: '处理：已安抚 · 客服：小萌' },
         { date: '2025-08-20', type: '尾程', color: '#0891B2', title: '尾程开始，客户再次催问', desc: '尾程派送开始，客户再次询问到达时间，客服已安抚并同步派送进度。', meta: '处理：已安抚 · 客服：小萌' },
         { date: '2025-08-30', type: '签收', color: '#15803D', title: '包裹送达，客户反馈货损', desc: '包裹送达客户手中，客户反馈部分货物破损，客服登记售后并转理赔流程。', meta: '异常：货损 · 处理：转售后工单' }
@@ -16016,7 +16049,7 @@ const pageAnnotations = {
     sections: [
       { type: 'desc', label: '页面说明', items: ['集包管理是订单全链路起点，客服在此创建工单。系统根据集包类型自动决定是否进入拣货/打包环节'] },
       { type: 'interaction', label: '新建/编辑', items: [
-        '集包类型：常规/加货/变更/现场打包（仅变更、现场打包创建后跳过拣货，与仓库无关）；所属仓库：门店/青源仓/派力仓/银羽仓/利沣仓（可多选）；活动选拼团需XYPD号+关联1-5个XY号',
+        '集包类型：常规/加货/变更/现场打包（仅变更、现场打包创建后跳过拣货，与仓库无关）；所属仓库：门店/清源仓/派力仓/银羽仓/福永仓（可多选）；活动选拼团需XYPD号+关联1-5个XY号',
         '初始状态逻辑：变更/现场打包→待分配(跳过拣货，直接进入打包)；常规/加货→派单则待认领、未派单则待开始（均需拣货）',
         '跟单人自动分配：美线/日韩→李四；中东/非洲→王五；其他→张三'
       ]},
@@ -20531,12 +20564,11 @@ var WH_REGIONS = {
 };
 var WH_ROLES = ['仓库主管', '仓管员', '打包员', '拣货员', '客服跟单', '其他'];
 var warehouseList = [
-  { id: 1, name: '青源仓', code: 'QY', type: '自营仓', prov: '浙江省', city: '丽水市', addr: '青田县油竹街道江滨路 8 号 青源金属有限公司', owner: '廖晓杰', depts: ['仓储部', '市场-门店团队'], enabled: true },
-  { id: 2, name: '派力仓', code: 'PL', type: '自营仓', prov: '浙江省', city: '丽水市', addr: '青田县侨乡工业园派力路一号', owner: '冯甜甜', depts: ['仓储部', '市场-销售团队'], enabled: true },
-  { id: 3, name: '银羽仓', code: 'YY', type: '自营仓', prov: '新疆维吾尔自治区', city: '乌鲁木齐市', addr: '头屯河区银羽街', owner: '林达', depts: ['仓储部'], enabled: true },
-  { id: 4, name: '利沣仓', code: 'LF', type: '合作仓', prov: '广东省', city: '深圳市', addr: '宝安区立新南路锦城大厦西北侧', owner: '彭笑微', depts: [], enabled: true },
   { id: 5, name: '门店', code: 'MD', type: '门店', prov: '浙江省', city: '丽水市', addr: '青田县', owner: '—', depts: ['市场-门店团队'], enabled: true },
-  { id: 7, name: '西安仓', code: 'XA', type: '合作仓', prov: '陕西省', city: '西安市', addr: '西安市国际港务区保税一路 12 号', owner: '冯甜甜', depts: ['仓储部', '市场-销售团队'], enabled: true }];
+  { id: 1, name: '清源仓', code: 'QY', type: '自营仓', aiOcr: true, prov: '浙江省', city: '丽水市', addr: '青田县油竹街道江滨路 8 号 青源金属有限公司', owner: '廖晓杰', depts: ['仓储部', '市场-门店团队'], enabled: true },
+  { id: 2, name: '派力仓', code: 'PL', type: '自营仓', prov: '浙江省', city: '丽水市', addr: '青田县侨乡工业园派力路一号', owner: '冯甜甜', depts: ['仓储部', '市场-销售团队'], enabled: true },
+  { id: 3, name: '银羽仓', code: 'YY', type: '自营仓', aiOcr: true, prov: '新疆维吾尔自治区', city: '乌鲁木齐市', addr: '头屯河区银羽街', owner: '林达', depts: ['仓储部'], enabled: true },
+  { id: 4, name: '福永仓', code: 'FY', type: '合作仓', aiOcr: false, prov: '广东省', city: '深圳市', addr: '宝安区立新南路锦城大厦西北侧', owner: '彭笑微', depts: [], enabled: true },];
 // 仓库人员：挂在具体仓库下，左侧选中哪个仓库，右侧就展示该仓库的人
 var whStaffList = [
   { id: 1, whId: 1, name: '廖晓杰', no: 'XY201', role: '仓库主管', dept: '仓储部', phone: '13800138021', status: '在职', joined: '2024-03-11' },
@@ -20557,7 +20589,7 @@ var whStaffList = [
   { id: 16, whId: 5, name: '余炜恒', no: 'XY216', role: '仓管员', dept: '市场-门店团队', phone: '13600136036', status: '在职', joined: '2025-05-12' }
 ];
 var whStaffNextId = 200;
-var whState = { typeFilter: 'all', editing: null, selId: 1 };
+var whState = { typeFilter: 'all', editing: null, selId: null };
 var whDeptPicked = {};
 var whStaffState = { editing: null, whId: null };
 
@@ -20598,34 +20630,89 @@ function renderWarehouseList() {
   whState.typeFilter = typeVal;
   if (typeVal && typeVal !== 'all') list = list.filter(function(w){ return w.type === typeVal; });
   var cntEl = document.getElementById('whLeftCount');
-  if (cntEl) cntEl.textContent = '共 ' + list.length + ' 个';
+  if (cntEl) cntEl.textContent = '共 ' + list.length + ' 个仓库';
   if (!list.some(function(w){ return w.id === whState.selId; })) whState.selId = list.length ? list[0].id : null;
   box.innerHTML = list.length ? list.map(function(w){
     var on = w.id === whState.selId;
     var st = whStaffStats(w.id);
-    var deptTxt = (w.depts || []).length
-      ? (w.depts || []).join('、')
-      : '<span style="color:var(--danger);">未关联部门</span>';
-    var regionTxt = ((w.prov || '') + (w.city ? ' · ' + w.city : '')) || '—';
-    return '<div onclick="whSel(' + w.id + ')" title="' + (regionTxt + ' · ' + (w.owner || '—') + ' · ' + st.total + ' 人 · ' + ((w.depts || []).join('、') || '未关联部门')) + '" style="cursor:pointer;padding:7px 10px;border-radius:8px;border:1px solid ' + (on ? 'var(--primary)' : 'var(--border-light)') + ';background:' + (on ? '#EEF6FC' : 'var(--card)') + ';margin-bottom:6px;' + (w.enabled ? '' : 'opacity:.6;') + '">' +
-      '<div style="display:flex;align-items:center;gap:6px;">' +
-        '<span style="font-size:12.5px;font-weight:700;color:' + (on ? 'var(--primary)' : 'var(--text)') + ';">' + w.name + '</span>' +
-        '<span style="font-size:10.5px;color:var(--text-muted);">' + w.code + '</span>' +
-        '<span class="tag ' + whTypeTagCls(w.type) + '" style="margin-left:auto;font-size:10px;padding:1px 6px;flex-shrink:0;">' + w.type + '</span>' +
-        (w.enabled ? '' : '<span class="tag tag-gray" style="font-size:10px;padding:0 5px;flex-shrink:0;">停用</span>') +
+    var depts = (w.depts || []);
+    var deptTxt = depts.length ? (depts.join('、')) : '未关联部门';
+    var meta = [w.prov, w.city].filter(Boolean).join(' · ');
+    meta = (meta ? meta + '，' : '') + st.total + ' 人 ·';
+    return '<div class="wh-card ' + (on ? 'on' : '') + (w.enabled ? '' : ' off') + '" onclick="whSelect(' + w.id + ')" title="' + (whFullAddr(w) + ' · 负责人：' + (w.owner || '—') + ' · ' + depts.join('、')) + '">' +
+      '<div class="wh-card-top">' +
+        '<span class="wh-card-name">' + w.name + '</span>' +
+        '<span class="wh-card-code">' + w.code + '</span>' +
+        '<span class="wh-card-type ' + whTypeCls(w.type) + '">' + w.type + '</span>' +
       '</div>' +
-      '<div style="display:flex;align-items:center;gap:4px;margin-top:3px;font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;">' +
-        '<span style="flex-shrink:0;">' + regionTxt + '</span>' +
-        '<span style="color:var(--border);flex-shrink:0;">·</span>' +
-        '<span style="flex-shrink:0;">' + (w.owner || '—') + '</span>' +
-        '<span style="color:var(--border);flex-shrink:0;">·</span>' +
-        '<span style="flex-shrink:0;">' + st.total + ' 人</span>' +
-        '<span style="color:var(--border);flex-shrink:0;">·</span>' +
-        '<span style="overflow:hidden;text-overflow:ellipsis;">' + deptTxt + '</span>' +
-      '</div>' +
+      '<div class="wh-card-meta">' + meta + '</div>' +
+      '<div class="wh-card-depts">客户团队 ' + deptTxt + '</div>' +
     '</div>';
-  }).join('') : '<div style="padding:38px 10px;text-align:center;color:var(--text-muted);font-size:12px;">没有符合条件的仓库</div>';
+  }).join('') : '<div style="padding:38px 10px;text-align:center;color:#9AA1AB;font-size:12px;">没有符合条件的仓库</div>';
   renderWhDetail();
+}
+function whTypeCls(t) {
+  if (t === '自营仓') return 'self';
+  if (t === '门店') return 'store';
+  if (t === '虚拟仓') return 'virtual';
+  return 'coop';
+}
+// ===== 仓库 AI 识别开关 =====
+// 开启后：该仓库的 H5 打包页「完成」按钮变为「AI识别」；
+// 仓库内货架货物全部发出后，AI识别按钮才会被移除（回退为「完成」）。
+var WH_AI_OCR_KEY = 'whAiOcrMap';
+function whAiOcrMap() {
+  try { return JSON.parse(localStorage.getItem(WH_AI_OCR_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function whAiOcrOf(id) {
+  var w = warehouseList.filter(function(x){ return x.id === id; })[0];
+  if (!w) return false;
+  var m = whAiOcrMap();
+  if (Object.prototype.hasOwnProperty.call(m, String(id))) return !!m[String(id)];
+  return !!w.aiOcr;
+}
+
+// 生成携带当前仓库 AI识别开关状态的 H5 链接（跨文件 localStorage 不通，用 URL 参数传递）
+function openH5WithAiOcr() {
+  var m = whAiOcrMap();
+  // 先按数据默认补齐，再叠加用户手动切换值
+  warehouseList.forEach(function(w){
+    if (!Object.prototype.hasOwnProperty.call(m, String(w.id))) m[String(w.id)] = !!w.aiOcr;
+  });
+  var on = [], off = [];
+  Object.keys(m).forEach(function(k){ (m[k] ? on : off).push(k); });
+  var qs = [];
+  if (on.length) qs.push('aiOcr=' + on.join(','));
+  if (off.length) qs.push('aiOcrOff=' + off.join(','));
+  var query = qs.length ? ('?' + qs.join('&')) : '';
+  // 线上同域名：直接打开 h5.html（localStorage 同源，开关自动共享）
+  // 本地 file://：只能靠 URL 参数传递
+  var isHttp = /^https?:$/.test(location.protocol);
+  var full;
+  if (isHttp) {
+    full = location.origin + location.pathname.replace(/[^/]*$/, '') + 'h5.html' + query;
+  } else {
+    full = 'file:///C:/Users/Administrator/Desktop/仓库H5_MVP原型.html' + query;
+  }
+  var onNames = on.map(function(k){
+    var w = warehouseList.filter(function(x){ return x.id === Number(k); })[0];
+    return w ? w.name : k;
+  }).join('、') || '无';
+  if (isHttp && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(full);
+  }
+  showToast('已打开 H5（AI识别开启：' + onNames + '）');
+  try { window.open(full, '_blank'); } catch (e) {}
+}
+
+function toggleWhAiOcr(id, on) {
+  var w = warehouseList.filter(function(x){ return x.id === id; })[0];
+  if (!w) return;
+  w.aiOcr = !!on;
+  var m = whAiOcrMap();
+  m[String(id)] = !!on;
+  try { localStorage.setItem(WH_AI_OCR_KEY, JSON.stringify(m)); } catch (e) {}
+  showToast(w.name + '：AI识别已' + (on ? '开启，H5 打包弹框将显示「AI识别」' : '关闭，H5 打包弹框恢复为「取消/保存/下载」'));
 }
 function whSelect(id) { whState.selId = id; renderWarehouseList(); }
 function resetWarehouseFilter() {
@@ -20645,26 +20732,25 @@ function whInfoItem(label, val, full) {
 }
 function whStaffTableHtml(w, staff) {
   if (!staff.length) {
-    return '<div style="padding:36px 16px;text-align:center;color:var(--text-muted);font-size:12px;">该仓库暂无人员</div>';
+    return '<div style="padding:40px;text-align:center;color:#9AA1AB;font-size:12px;">该仓库暂无人员，可通过「编辑仓库」关联部门后自动导入</div>';
   }
   var rows = staff.map(function(p){
     var on = p.status === '在职';
-    var posTag = p.role === '仓库主管' ? 'tag-blue' : 'tag-gray';
-    return '<tr' + (on ? '' : ' style="opacity:.6;"') + '>' +
-      '<td><div style="font-weight:600;color:var(--text);">' + p.name + '</div><div style="font-size:10.5px;color:var(--text-muted);">' + (p.no || '—') + '</div></td>' +
-      '<td><span class="tag ' + posTag + '" style="font-size:10.5px;padding:1px 7px;">' + p.role + '</span></td>' +
-      '<td style="color:var(--text-secondary);">' + (p.dept || '—') + '</td>' +
-      '<td style="color:var(--text-secondary);">' + (p.phone || '—') + '</td>' +
-      '<td>' + (on ? '<span class="tag tag-green" style="font-size:10.5px;padding:1px 7px;">在职</span>' : '<span class="tag tag-gray" style="font-size:10.5px;padding:1px 7px;">离职</span>') + '</td>' +
-      '<td style="white-space:nowrap;">' +
-        '<button class="btn btn-sm" onclick="openWhStaffModal(' + p.id + ')" style="padding:3px 8px;font-size:11px;">编辑</button> ' +
-        '<button class="btn btn-sm btn-gray" onclick="removeWhStaff(' + p.id + ')" style="padding:3px 8px;font-size:11px;">移除</button>' +
+    return '<tr' + (on ? '' : ' style="opacity:.55;"') + '>' +
+      '<td style="font-weight:500;">' + p.name + '</td>' +
+      '<td style="color:#5C6370;">' + (p.role || '—') + '</td>' +
+      '<td style="color:#5C6370;">' + (p.dept || '—') + '</td>' +
+      '<td style="color:#5C6370;">' + (p.phone || '—') + '</td>' +
+      '<td>' + (on ? '<span class="wh-state-on">在职</span>' : '<span class="wh-state-off">离职</span>') + '</td>' +
+      '<td class="op">' +
+        '<span class="wh-op-link" onclick="openWhStaffModal(' + p.id + ')">编辑</span>' +
+        '<span class="wh-op-link danger" onclick="removeWhStaff(' + p.id + ')" style="margin-left:4px;">移除</span>' +
       '</td>' +
     '</tr>';
   }).join('');
-  return '<table class="data-table data-table--compact"><thead><tr>' +
-    '<th style="width:150px;">姓名 / 工号</th><th style="width:96px;">角色</th><th style="width:110px;">部门</th>' +
-    '<th style="width:118px;">手机号</th><th style="width:70px;">状态</th><th style="width:112px;">操作</th>' +
+  return '<table class="wh-staff-tbl"><thead><tr>' +
+    '<th style="width:24%;">姓名 / 工号</th><th style="width:13%;">角色</th><th style="width:26%;">部门</th>' +
+    '<th style="width:17%;">手机号码</th><th style="width:9%;">状态</th><th style="width:11%;">操作</th>' +
     '</tr></thead><tbody>' + rows + '</tbody></table>';
 }
 function renderWhDetail() {
@@ -20672,39 +20758,44 @@ function renderWhDetail() {
   if (!panel) return;
   var w = warehouseList.filter(function(x){ return x.id === whState.selId; })[0];
   if (!w) {
-    panel.innerHTML = '<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);padding:70px 20px;text-align:center;color:var(--text-muted);font-size:12.5px;">左侧暂无可选仓库</div>';
+    panel.innerHTML = '<div style="background:#fff;border:1px solid #EDEFF3;border-radius:6px;padding:60px;text-align:center;color:#9AA1AB;font-size:12.5px;">左侧暂无可选仓库</div>';
     return;
   }
-  var deptHtml = (w.depts || []).length
-    ? (w.depts || []).map(whDeptHtml).join(' ')
-    : '<span class="tag tag-red" style="font-size:10.5px;padding:1px 7px;">未关联 · 仅超管可见</span>';
+  var depts = (w.depts || []);
+  var deptHtml = depts.length
+    ? depts.map(function(d){ return '<span class="dept">' + d + '</span>'; }).join(' ')
+    : '<span style="color:#DC2626;">未关联 · 仅超管可见</span>';
   var staff = whStaffOf(w.id);
-  var stat = whStaffStats(w.id);
+  w.aiOcr = whAiOcrOf(w.id);
   panel.innerHTML =
-    '<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);padding:11px 14px;margin-bottom:10px;flex-shrink:0;">' +
-      '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
-        '<span style="font-size:15px;font-weight:700;color:var(--text);flex-shrink:0;">' + w.name + '</span>' +
-        '<span class="tag ' + whTypeTagCls(w.type) + '" style="font-size:10.5px;padding:1px 7px;flex-shrink:0;">' + w.type + '</span>' +
-        (w.enabled ? '<span class="tag tag-green" style="font-size:10.5px;padding:1px 7px;flex-shrink:0;">启用</span>' : '<span class="tag tag-gray" style="font-size:10.5px;padding:1px 7px;flex-shrink:0;">停用</span>') +
-        '<span style="width:1px;height:12px;background:var(--border);flex-shrink:0;"></span>' +
-        '<span style="flex:1;min-width:0;font-size:12px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + whFullAddr(w) + '">' + whFullAddr(w) + '</span>' +
-        '<button class="btn btn-sm" onclick="openWarehouseModal(' + w.id + ')" style="padding:3px 10px;font-size:11.5px;flex-shrink:0;">编辑仓库</button>' +
-        '<button class="btn btn-sm" onclick="openWhLocModal(' + w.id + ')" style="padding:3px 10px;font-size:11.5px;flex-shrink:0;">货位</button>' +
-        '<button class="btn btn-sm btn-gray" onclick="deleteWarehouse(' + w.id + ')" style="padding:3px 10px;font-size:11.5px;flex-shrink:0;">删除</button>' +
+    '<div class="wh-detail">' +
+      '<div class="wh-detail-top">' +
+        '<span class="wh-detail-name">' + w.name + '</span>' +
+        '<span class="wh-detail-type wh-card-type ' + whTypeCls(w.type) + '">' + w.type + '</span>' +
+        '<div class="wh-detail-actions">' +
+          '<span class="ai-sw-wrap" title="开启后，该仓库 H5 打包完成按钮变为「AI识别」；货架货物全部发出后按钮自动移除">' +
+            '<span class="ai-sw-label">AI识别</span>' +
+            '<label class="ai-sw"><input type="checkbox"' + (w.aiOcr ? ' checked' : '') + ' onchange="toggleWhAiOcr(' + w.id + ', this.checked)"><span class="ai-sw-slider"></span></label>' +
+          '</span>' +
+          '<span class="edit" onclick="openWarehouseModal(' + w.id + ')">编辑仓库</span>' +
+          '<span class="del" onclick="deleteWarehouse(' + w.id + ')">删除</span>' +
+        '</div>' +
       '</div>' +
-      '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;color:var(--text-muted);">' +
-        '<span>编码：' + w.code + '</span>' +
-        '<span>负责人：' + (w.owner || '—') + '</span>' +
-        '<span style="display:inline-flex;align-items:center;gap:4px;">关联部门：' + deptHtml + '</span>' +
+      '<div class="wh-detail-meta">' +
+        '<span><span class="k">仓库编码：</span>' + w.code + '</span>' +
+        '<span><span class="k">仓库属性：</span>' + (w.attr || '仅打单仓') + '</span>' +
+        '<span><span class="k">负责人：</span>' + (w.owner || '—') + '</span>' +
+        '<span><span class="k">关联部门：</span>' + deptHtml + '</span>' +
         '<span>' + staff.length + ' 名人员</span>' +
+        '<span>' + whFullAddr(w) + '</span>' +
       '</div>' +
     '</div>' +
-    '<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;flex:1;min-height:0;display:flex;flex-direction:column;">' +
-      '<div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--border-light);background:#FAFCFE;flex-shrink:0;">' +
-        '<span style="font-size:13px;font-weight:600;color:var(--text);">仓库人员</span>' +
-
+    '<div class="wh-staff">' +
+      '<div class="wh-staff-head">' +
+        '<span class="t">仓库人员</span>' +
+        '<span class="h">如需新增人员，请联系管理员在「组织架构 · 员工管理」中添加并关联本仓库</span>' +
       '</div>' +
-      '<div style="flex:1;min-height:0;overflow:auto;">' + whStaffTableHtml(w, staff) + '</div>' +
+      '<div class="wh-staff-body">' + whStaffTableHtml(w, staff) + '</div>' +
     '</div>';
 }
 
@@ -22282,7 +22373,7 @@ function seedOrderPackages() {
   orderPackages.push({ id: orderPkgNextId++, code: 'JB-20240705-0003', xy: 'XY20240705003', type: '分单', splitXy: 'XYFD20240705003', source: '客服', route: '铁路敏感', creator: '小霞', tracker: '张三', assignMode: '放入公海', assignee: '', status: '待分配', demand: '多个包裹合并，直接打包', picker: '', pickedAt: '', createdAt: '2026-07-05 08:30', updatedAt: '2026-07-05 08:30', links: [], xpd: '', dueDate: '2026-07-08T18:00' });
   orderPackages.push({ id: orderPkgNextId++, code: 'JB-20240705-0004', xy: 'XY20240705004', type: '分单', splitXy: 'XYFD20240705004', source: '门店', route: '海运普货', creator: '门店小张', tracker: '张三', assignMode: '直接指派', assignee: '阿强', status: '打包完毕', packer: '阿强', demand: '分单已完成打包', picker: '', pickedAt: '', createdAt: '2026-07-04 14:00', updatedAt: '2026-07-04 16:00', links: [], xpd: '', dueDate: '2026-07-07T18:00' });
   orderPackages.push({ id: orderPkgNextId++, code: 'JB-20240705-0005', xy: 'XY20240705005', type: '门店', source: '门店', route: '铁路普货', creator: '门店小刘', tracker: '李四', assignMode: '直接指派', assignee: '阿明', status: '打包完毕', packer: '阿明', demand: '', picker: '', pickedAt: '', createdAt: '2026-07-05 15:00', updatedAt: '2026-07-05 15:00', links: [], xpd: '', dueDate: '2026-07-08T18:00' });
-  orderPackages.push({ id: orderPkgNextId++, code: 'JB-20240705-0006', xy: 'XY20240705006', type: '青源仓', source: '仓库', route: '铁路超大件普货', creator: '仓库小李', tracker: '王五', assignMode: '放入公海', assignee: '', status: '待开始', demand: '仓库出货，常规流程', picker: '', pickedAt: '', createdAt: '2026-07-05 16:00', updatedAt: '2026-07-05 16:00', links: [], xpd: '', dueDate: '2026-07-08T18:00' });
+  orderPackages.push({ id: orderPkgNextId++, code: 'JB-20240705-0006', xy: 'XY20240705006', type: '清源仓', source: '仓库', route: '铁路超大件普货', creator: '仓库小李', tracker: '王五', assignMode: '放入公海', assignee: '', status: '待开始', demand: '仓库出货，常规流程', picker: '', pickedAt: '', createdAt: '2026-07-05 16:00', updatedAt: '2026-07-05 16:00', links: [], xpd: '', dueDate: '2026-07-08T18:00' });
   orderPackages.push({ id: orderPkgNextId++, code: 'JB-20240707-0001', xy: 'XY20240707001', type: '常规', source: '客服', route: '铁路敏感', creator: '小霞', tracker: '张三', subLead: '张三', claimedBy: '张三', claimedAt: '2026-07-07 14:00', packer: '赵六', assignee: '赵六', assignedAt: '2026-07-07 14:30', status: '驳回', packDoneAt: '2026-07-07 15:00', packCompleteReason: '打包完毕待审核', packCompletePhotos: 2, auditReason: '照片不清晰，需重新拍摄上传', auditAt: '2026-07-07 15:10', demand: '客户要求加固包装', woodenBox: '是', haioStatus: '已出库', pickedAt: '2026-07-07 13:00', createdAt: '2026-07-07 12:00', updatedAt: '2026-07-07 15:10', links: [], xpd: '', dueDate: '2026-07-10T18:00' });
   // 作废演示数据已移至 VOID_DEMO_ROWS（仅供作废页展示，不计入集包列表进展列）
   // 通过演示数据 x5
@@ -22301,7 +22392,7 @@ function seedOrderPackages() {
   seedMergeData();
   // 混合仓演示数据 x5（倒序 unshift，保证排在最前）
   var mxItems = [
-    { code: 'JB-20240818-MX1', xy: 'XY20240818001', route: '海运普货', creator: '小霞', tracker: '张三', assignMode: '放入公海', assignee: '', status: '待分配', demand: '混合仓：青源仓+派力仓合并发货', qty: 12, xcQty: 5, country: '德国', haioId: '51001', day: '18', time: '09:30', packItems: [{ name:'棉质T恤', qty:3, cat:'普货', brand:'优衣库', image:'IMG_MX1_1.jpg', xy:'XY20240818001' }, { name:'运动鞋', qty:2, cat:'普货', brand:'耐克', image:'IMG_MX1_1.jpg', xy:'XY20240818001' }, { name:'充电宝', qty:1, cat:'敏货', brand:'罗马仕', image:'IMG_MX1_2.jpg', xy:'XY20240818001' }, { name:'蓝牙耳机', qty:1, cat:'敏货', brand:'苹果', image:'IMG_MX1_2.jpg', xy:'XY20240818001' }, { name:'书籍杂志', qty:4, cat:'普货', brand:'无品牌', image:'IMG_MX1_3.jpg', xy:'XY20240818001' }, { name:'保温杯', qty:1, cat:'普货', brand:'膳魔师', image:'IMG_MX1_3.jpg', xy:'XY20240818001' }, { name:'毛巾', qty:3, cat:'普货', brand:'洁丽雅', image:'IMG_MX1_4.jpg', xy:'XYFD20240818001', srcType:'分单' }, { name:'收纳盒', qty:2, cat:'普货', brand:'无品牌', image:'IMG_MX1_4.jpg', xy:'XYFD20240818001', srcType:'分单' }, { name:'厨房剪刀', qty:2, cat:'普货', brand:'张小泉', image:'IMG_MX1_4.jpg', xy:'XYFD20240818001', srcType:'分单' }, { name:'台灯', qty:2, cat:'普货', brand:'飞利浦', image:'IMG_MX1_5.jpg', xy:'XYFD20240818002', srcType:'分单' }, { name:'数据线', qty:3, cat:'普货', brand:'品胜', image:'IMG_MX1_5.jpg', xy:'XYFD20240818002', srcType:'分单' }, { name:'运动鞋', qty:2, cat:'普货', brand:'阿迪达斯', image:'IMG_MX1_6.jpg', xy:'XYJH20240818001', srcType:'加货' }, { name:'袜子', qty:4, cat:'普货', brand:'无品牌', image:'IMG_MX1_6.jpg', xy:'XYJH20240818001', srcType:'加货' }, { name:'运动鞋', qty:2, cat:'普货', brand:'耐克', image:'IMG_MX1_7.jpg', xy:'XYJH20240818002', srcType:'加货' }, { name:'鞋带', qty:2, cat:'普货', brand:'无品牌', image:'IMG_MX1_7.jpg', xy:'XYJH20240818002', srcType:'加货' }], mergeLogs: [{ xy:'XYJH20240818001', time:'2026-08-18 08:00', op:'加货单创建', who:'小霞' }, { xy:'XYJH20240818001', time:'2026-08-18 08:40', op:'AI识别物品清单生成', who:'AI识别' }, { xy:'XYJH20240818001', time:'2026-08-18 09:20', op:'加货复核', who:'张三', extra:'青源仓+派力仓货物核对无误' }, { xy:'XYJH20240818002', time:'2026-08-19 10:00', op:'加货单创建', who:'小萌' }, { xy:'XYJH20240818002', time:'2026-08-19 10:30', op:'加货复核', who:'李四', extra:'补发运动鞋 2 双' }], addGoodsXy: 'XYJH20240818001', splitLogs: [{ xy:'XY20240818001', time:'2026-08-18 08:05', op:'提交分单申请', who:'小霞', extra:'混合仓需拆分青源仓/派力仓分别打包' }, { xy:'XY20240818001', time:'2026-08-18 08:30', op:'分单审核通过', who:'张三' }, { xy:'XYFD20240818001', time:'2026-08-18 08:45', op:'分单生成', who:'系统', extra:'青源仓 7 件' }, { xy:'XYFD20240818002', time:'2026-08-18 08:50', op:'分单生成', who:'系统', extra:'派力仓 5 件' }] },
+    { code: 'JB-20240818-MX1', xy: 'XY20240818001', route: '海运普货', creator: '小霞', tracker: '张三', assignMode: '放入公海', assignee: '', status: '待分配', demand: '混合仓：清源仓+派力仓合并发货', qty: 12, xcQty: 5, country: '德国', haioId: '51001', day: '18', time: '09:30', packItems: [{ name:'棉质T恤', qty:3, cat:'普货', brand:'优衣库', image:'IMG_MX1_1.jpg', xy:'XY20240818001' }, { name:'运动鞋', qty:2, cat:'普货', brand:'耐克', image:'IMG_MX1_1.jpg', xy:'XY20240818001' }, { name:'充电宝', qty:1, cat:'敏货', brand:'罗马仕', image:'IMG_MX1_2.jpg', xy:'XY20240818001' }, { name:'蓝牙耳机', qty:1, cat:'敏货', brand:'苹果', image:'IMG_MX1_2.jpg', xy:'XY20240818001' }, { name:'书籍杂志', qty:4, cat:'普货', brand:'无品牌', image:'IMG_MX1_3.jpg', xy:'XY20240818001' }, { name:'保温杯', qty:1, cat:'普货', brand:'膳魔师', image:'IMG_MX1_3.jpg', xy:'XY20240818001' }, { name:'毛巾', qty:3, cat:'普货', brand:'洁丽雅', image:'IMG_MX1_4.jpg', xy:'XYFD20240818001', srcType:'分单' }, { name:'收纳盒', qty:2, cat:'普货', brand:'无品牌', image:'IMG_MX1_4.jpg', xy:'XYFD20240818001', srcType:'分单' }, { name:'厨房剪刀', qty:2, cat:'普货', brand:'张小泉', image:'IMG_MX1_4.jpg', xy:'XYFD20240818001', srcType:'分单' }, { name:'台灯', qty:2, cat:'普货', brand:'飞利浦', image:'IMG_MX1_5.jpg', xy:'XYFD20240818002', srcType:'分单' }, { name:'数据线', qty:3, cat:'普货', brand:'品胜', image:'IMG_MX1_5.jpg', xy:'XYFD20240818002', srcType:'分单' }, { name:'运动鞋', qty:2, cat:'普货', brand:'阿迪达斯', image:'IMG_MX1_6.jpg', xy:'XYJH20240818001', srcType:'加货' }, { name:'袜子', qty:4, cat:'普货', brand:'无品牌', image:'IMG_MX1_6.jpg', xy:'XYJH20240818001', srcType:'加货' }, { name:'运动鞋', qty:2, cat:'普货', brand:'耐克', image:'IMG_MX1_7.jpg', xy:'XYJH20240818002', srcType:'加货' }, { name:'鞋带', qty:2, cat:'普货', brand:'无品牌', image:'IMG_MX1_7.jpg', xy:'XYJH20240818002', srcType:'加货' }], mergeLogs: [{ xy:'XYJH20240818001', time:'2026-08-18 08:00', op:'加货单创建', who:'小霞' }, { xy:'XYJH20240818001', time:'2026-08-18 08:40', op:'AI识别物品清单生成', who:'AI识别' }, { xy:'XYJH20240818001', time:'2026-08-18 09:20', op:'加货复核', who:'张三', extra:'清源仓+派力仓货物核对无误' }, { xy:'XYJH20240818002', time:'2026-08-19 10:00', op:'加货单创建', who:'小萌' }, { xy:'XYJH20240818002', time:'2026-08-19 10:30', op:'加货复核', who:'李四', extra:'补发运动鞋 2 双' }], addGoodsXy: 'XYJH20240818001', splitLogs: [{ xy:'XY20240818001', time:'2026-08-18 08:05', op:'提交分单申请', who:'小霞', extra:'混合仓需拆分清源仓/派力仓分别打包' }, { xy:'XY20240818001', time:'2026-08-18 08:30', op:'分单审核通过', who:'张三' }, { xy:'XYFD20240818001', time:'2026-08-18 08:45', op:'分单生成', who:'系统', extra:'清源仓 7 件' }, { xy:'XYFD20240818002', time:'2026-08-18 08:50', op:'分单生成', who:'系统', extra:'派力仓 5 件' }] },
     { code: 'JB-20240817-MX2', xy: 'XY20240817002', route: '铁路普货', creator: '小萌', tracker: '李四', assignMode: '直接指派', assignee: '赵六', subLead: '张三', status: '打包中', demand: '混合仓，派力仓包裹单独装箱', qty: 8, xcQty: 3, packer: '赵六', country: '法国', haioId: '51002', day: '17', time: '14:00' },
     { code: 'JB-20240816-MX3', xy: 'XY20240816003', route: '特快空运普货', creator: '门店小张', tracker: '张三', assignMode: '直接指派', assignee: '阿强', status: '打包完成', demand: '混合仓，加急处理', qty: 15, xcQty: 6, packer: '阿强', packStartAt: '2026-08-16 10:00', packStartReason: '混合仓开始打包，拆包核对', packStartPhotos: 3, packDoneAt: '2026-08-16 16:00', packCompleteReason: '打包完成', packCompletePhotos: 3, country: '西班牙', haioId: '51003', day: '16', time: '16:00' },
     { code: 'JB-20240815-MX4', xy: 'XY20240815004', route: '铁路敏感', creator: '小霞', tracker: '王五', assignMode: '直接指派', assignee: '赵六', status: '打包完毕', demand: '混合仓，敏感货单独包装', qty: 10, xcQty: 4, packer: '赵六', packStartAt: '2026-08-15 10:00', packStartReason: '混合仓开始打包', packStartPhotos: 3, packDoneAt: '2026-08-15 15:00', packCompleteReason: '混合仓打包完毕', packCompletePhotos: 4, auditReason: '混合仓物品无误，同意打包', auditAt: '2026-08-15 15:30', country: '意大利', haioId: '51004', day: '15', time: '15:30' },
@@ -22456,7 +22547,7 @@ function seedOrderPackages() {
     id: orderPkgNextId++, code: 'JB-20240819-MX11', xy: 'XY20240819015',
     type: '混合仓', source: '客服', route: '铁路普货', creator: '小萌', tracker: '李四',
     assignMode: '直接指派', assignee: '阿强', status: '待打包',
-    demand: '混合仓，加货单物品合入青源仓', qty: 11, xcLarge: '是', xcQty: 4,
+    demand: '混合仓，加货单物品合入清源仓', qty: 11, xcLarge: '是', xcQty: 4,
     picker: '小霞', pickedAt: '2026-08-19 10:30', packer: '阿强',
     createdAt: '2026-08-19 08:00', updatedAt: '2026-08-19 10:30',
     links: [], xpd: '', dueDate: '2026-08-23T18:00',
@@ -22828,11 +22919,11 @@ function balancePackageTypes() {
     o.activity = '拼团';
     if (i >= 10) { o.type = '常规'; o.activity = '常规'; o.xpd = ''; o.links = []; o.linkDemands = null; o.linkHaioIds = null; o.linkBoxes = null; }
   });
-  // 2. 仓库优先沿用旧类型（门店/青源仓/派力仓/银羽仓/利沣仓），类型收敛为 常规/加货/变更
+  // 2. 仓库优先沿用旧类型（门店/清源仓/派力仓/银羽仓/福永仓），类型收敛为 常规/加货/变更
   //    —— 必须先迁仓库再归类型，否则旧仓库信息会丢失
-  var WH = ['青源仓', '派力仓', '银羽仓', '利沣仓', '门店'];
-  var legacyWh = { '门店':'门店', '青源仓':'青源仓', '派力仓':'派力仓', '混合仓':'混合仓', '博乐仓':'银羽仓', '乌鲁木齐仓':'银羽仓', '银羽仓':'银羽仓', '利沣仓':'利沣仓' };
-  var whCount = { '门店':0, '青源仓':0, '派力仓':0, '银羽仓':0, '利沣仓':0 };
+  var WH = ['清源仓', '派力仓', '银羽仓', '福永仓', '门店'];
+  var legacyWh = { '门店':'门店', '清源仓':'清源仓', '派力仓':'派力仓', '混合仓':'混合仓', '博乐仓':'银羽仓', '乌鲁木齐仓':'银羽仓', '银羽仓':'银羽仓', '福永仓':'福永仓' };
+  var whCount = { '门店':0, '清源仓':0, '派力仓':0, '银羽仓':0, '福永仓':0 };
   var addGoodsXyCounter = 0;
   var typeTick = 0;
   orderPackages.forEach(function(o){
@@ -22853,9 +22944,9 @@ function balancePackageTypes() {
       o.warehouse = minW;
     }
     whCount[o.warehouse] = (whCount[o.warehouse] || 0) + 1;
-    // 混合仓：补充分仓标记与派力仓包裹数，保证开始打包弹框正确显示青源仓/派力仓拆包图片
+    // 混合仓：补充分仓标记与派力仓包裹数，保证开始打包弹框正确显示清源仓/派力仓拆包图片
     if (o.warehouse === '混合仓') {
-      o.warehouses = ['青源仓', '派力仓'];
+      o.warehouses = ['清源仓', '派力仓'];
       o.xcLarge = '是';
       if (o.xcQty == null || o.xcQty === '') o.xcQty = Math.max(1, Math.round((o.qty || 0) * 0.35));
     } else {
@@ -24598,13 +24689,13 @@ function orderActivityTag(a) {
 }
 
 // ===== 集包「类型 / 仓库」拆分口径（2026-10-19）=====
-// 类型：常规 / 加货；仓库：门店 / 青源仓 / 派力仓 / 银羽仓 / 利沣仓（可多选，青源仓+派力仓 = 原混合仓）
+// 类型：常规 / 加货；仓库：门店 / 清源仓 / 派力仓 / 银羽仓 / 福永仓（可多选，清源仓+派力仓 = 原混合仓）
 var PKG_TYPES = ['常规', '加货', '变更', '现场打包', '成品入库'];
 // 这些类型货已在仓/已打包，创建后直接跳过拣货
 var PKG_SKIP_PICK_TYPES = ['变更', '现场打包', '成品入库'];
 // 创建即进入核款环节（待付款）的类型：不经过拣货 / 打包 / 审核 / 质检
 var PKG_PAY_FIRST_TYPES = ['成品入库'];
-var PKG_WAREHOUSES = ['门店', '青源仓', '派力仓', '银羽仓', '利沣仓'];
+var PKG_WAREHOUSES = ['门店', '清源仓', '派力仓', '银羽仓', '福永仓'];
 // 拼团属于「活动」维度，历史数据仍以 type='拼团' 标记，统一兼容判断
 function isPkgTuan(o) { return !!o && (o.activity === '拼团' || o.type === '拼团'); }
 // 是否跳过拣货：变更 / 现场打包 类型，或创建时已标记
@@ -24618,27 +24709,27 @@ function pkgTypeOf(o) {
   if (o.type === '成品入库') return '成品入库';
   return '常规';
 }
-// 展示用「仓库」：新字段优先，旧数据按 type 兼容推导，兜底青源仓
+// 展示用「仓库」：新字段优先，旧数据按 type 兼容推导，兜底清源仓
 function pkgWhOf(o) {
-  if (!o) return '青源仓';
+  if (!o) return '清源仓';
   if (o.warehouses && o.warehouses.length) return o.warehouses.join('+');
-  if (o.warehouse === '混合仓') return '青源仓+派力仓';
+  if (o.warehouse === '混合仓') return '清源仓+派力仓';
   if (o.warehouse) {
     // 旧仓库名兼容：乌鲁木齐仓（历史数据）展示为银羽仓
     return String(o.warehouse).split('+').map(function(w){ return w === '乌鲁木齐仓' ? '银羽仓' : w; }).join('+');
   }
-  var legacy = { '门店':'门店', '青源仓':'青源仓', '派力仓':'派力仓', '混合仓':'青源仓+派力仓', '博乐仓':'银羽仓', '乌鲁木齐仓':'银羽仓' };
-  return legacy[o.type] || '青源仓';
+  var legacy = { '门店':'门店', '清源仓':'清源仓', '派力仓':'派力仓', '混合仓':'清源仓+派力仓', '博乐仓':'银羽仓', '乌鲁木齐仓':'银羽仓' };
+  return legacy[o.type] || '清源仓';
 }
 // 仓库标签：统一使用主体色（浅海军蓝底 + 深海军蓝字），与详情「集包类型」标签同口径
-// 某个仓库的包裹数：优先 qtyByWh；旧「混合仓」数据按 总包裹数-派力仓 推算青源仓
+// 某个仓库的包裹数：优先 qtyByWh；旧「混合仓」数据按 总包裹数-派力仓 推算清源仓
 function pkgQtyOfWh(o, w) {
   if (!o) return '';
   if (o.qtyByWh && o.qtyByWh[w] != null) return o.qtyByWh[w];
   var whs = (o.warehouses && o.warehouses.length) ? o.warehouses : String(pkgWhOf(o)).split('+');
   if (whs.length > 1) {
     if (w === '派力仓') return (o.xcQty === 0 || o.xcQty) ? o.xcQty : '';
-    if (w === '青源仓') return Math.max(0, (o.qty || 0) - (o.xcQty || 0));
+    if (w === '清源仓') return Math.max(0, (o.qty || 0) - (o.xcQty || 0));
   }
   return (o.qty === 0 || o.qty) ? o.qty : '';
 }
@@ -24970,7 +25061,7 @@ function showOrderPkgCreate() {
   }
   document.getElementById('orderPkgCreateModal').classList.add('show');
   document.getElementById('orderPkgType').value='常规';
-  pkgSetWarehouses(['青源仓']);
+  pkgSetWarehouses(['清源仓']);
   document.getElementById('orderPkgActivity').value='常规';
   updatePkgFormByTypeWh();
   document.getElementById('orderPkgRoute').value='';
@@ -25001,15 +25092,15 @@ function pkgPreviewPlan(xy) {
   for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 2147483647;
   h = h || 7;
   var m = h % 10;
-  if (m < 6) return ['青源仓'];
-  if (m < 9) return ['青源仓', '派力仓'];
+  if (m < 6) return ['清源仓'];
+  if (m < 9) return ['清源仓', '派力仓'];
   return ['派力仓'];
 }
-// 包裹编号：青源仓 J44522、派力仓 D-55221
+// 包裹编号：清源仓 J44522、派力仓 D-55221
 function pkgParcelCode(wh, i) {
   var num = 10000 + ((i * 7919 + (wh === '派力仓' ? 55221 : 44522)) % 89999);
   if (wh === '派力仓') return 'D-' + num;
-  if (wh === '青源仓') return 'J' + num;
+  if (wh === '清源仓') return 'J' + num;
   return 'P' + num;
 }
 function pkgParcelPreviewData(xy) {
@@ -25768,7 +25859,7 @@ function showOrderPkgDetail(id) {
         if (o.assignedAt) logs.push({time: o.assignedAt, op: '分配打包', who: o.subLead || o.claimedBy || '—', icon:'assign', iconColor:'#173D5B', extra:'打包员：'+(o.assignee || o.packer || '—')});
         if (o.packStartPhotos || o.packStartReason || o.packStartAt) { logs.push({time: o.packStartAt || o.updatedAt || '', op: '开始打包', who: o.packer || o.assignee || '—', icon:'packstart', iconColor:'#D97706', hasPhotos:true, extra:'拆包照片：'+(o.packStartPhotos||0)+'张'}); }
         if (o.auditAt) { var goodsRej = o.rejectSource === '待打包驳回'; logs.push({time: o.auditAt, op: goodsRej ? '分单驳回' : '分单完成', who: '分单主管', icon: goodsRej?'warn':'verify', iconColor: goodsRej?'#DC2626':'#173D5B', extra: o.auditReason || ''}); }
-        if (o.packDoneAt) { var pdExtra = '完成照片：'+(o.packCompletePhotos||0)+'张'+(o.xcLarge==='是' ? ' | 青源仓 '+(o.qty!=null?o.qty:'—')+' 件 · 派力仓 '+(o.xcQty!=null?o.xcQty:'—')+' 件' : ''); logs.push({time: o.packDoneAt, op: '打包完成', who: o.packer||'—', icon:'pack', iconColor:'#D97706', hasPhotos:true, extra: pdExtra, xcLarge: o.xcLarge==='是'}); }
+        if (o.packDoneAt) { var pdExtra = '完成照片：'+(o.packCompletePhotos||0)+'张'+(o.xcLarge==='是' ? ' | 清源仓 '+(o.qty!=null?o.qty:'—')+' 件 · 派力仓 '+(o.xcQty!=null?o.xcQty:'—')+' 件' : ''); logs.push({time: o.packDoneAt, op: '打包完成', who: o.packer||'—', icon:'pack', iconColor:'#D97706', hasPhotos:true, extra: pdExtra, xcLarge: o.xcLarge==='是'}); }
         if (o.packDoneAuditAt) logs.push({time: o.packDoneAuditAt, op: '打包审核通过', who: '跟单', icon:'verify', iconColor:'#7C3AED', extra: o.packDoneAuditReason || ''});
         if (o.packDoneRejectAt) logs.push({time: o.packDoneRejectAt, op: '打包审核驳回', who: '跟单', icon:'warn', iconColor:'#DC2626', extra: o.packDoneAuditReason || ''});
         if (o.qcTime) {
@@ -25836,13 +25927,13 @@ function showOrderPkgDetail(id) {
               html += '</div></div>';
             } else if (l.op === '打包完成') {
               html += '<div style="margin-top:6px;">'+
-                '<div style="font-size:10px;color:#D97706;font-weight:500;margin-bottom:4px;">'+(l.xcLarge ? '青源仓打包图片' : '打包完成照片')+'</div>'+
+                '<div style="font-size:10px;color:#D97706;font-weight:500;margin-bottom:4px;">'+(l.xcLarge ? '清源仓打包图片' : '打包完成照片')+'</div>'+
                 '<div style="display:flex;gap:6px;overflow-x:auto;">';
               var pcDemos = ['#FEF3C7','#FDE68A','#FCD34D'];
               pcDemos.forEach(function(bg, pi){
                 html += '<div style="flex:0 0 80px;height:70px;background:'+bg+';border:1px solid #F59E0B;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:#B45309;">'+
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;margin-bottom:2px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>'+
-                  '<span>'+(l.xcLarge ? '青源仓' : '完成照片')+(pi+1)+'</span>'+
+                  '<span>'+(l.xcLarge ? '清源仓' : '完成照片')+(pi+1)+'</span>'+
                 '</div>';
               });
               html += '</div></div>';
@@ -26061,8 +26152,8 @@ function pkgBoxData(o) {
     boxes.push({
       idx: i,
       boxNo: boxOrderNo + '-' + i,
-      // 所属仓库：优先取完成打包时登记的箱仓库；演示数据按箱序号在青源仓/派力仓间交替
-      warehouse: (((o.packStartBoxes || [])[i - 1] || {}).warehouse) || (i % 2 === 1 ? '青源仓' : '派力仓'),
+      // 所属仓库：优先取完成打包时登记的箱仓库；演示数据按箱序号在清源仓/派力仓间交替
+      warehouse: (((o.packStartBoxes || [])[i - 1] || {}).warehouse) || (i % 2 === 1 ? '清源仓' : '派力仓'),
       parcels: parcelList.length,
       items: itemList.length,
       length: L, width: W, height: H,
@@ -28379,7 +28470,7 @@ function showOrderPickComplete(id) {
   var mixTip = document.getElementById('orderPickMixTip');
   if (o && pkgWhOf(o)==='混合仓') {
     mixTip.style.display = '';
-    mixTip.textContent = '当前订单为混合仓，有'+(o.qty||0)+'个包裹在青源仓，有'+(o.xcQty||0)+'个包裹在派力仓！';
+    mixTip.textContent = '当前订单为混合仓，有'+(o.qty||0)+'个包裹在清源仓，有'+(o.xcQty||0)+'个包裹在派力仓！';
   } else {
     mixTip.style.display = 'none';
   }
@@ -29762,8 +29853,8 @@ var TRD_CHAT_SCRIPTS = [
     { side: 'cust', time: '08/17 17:02', type: 'text', text: '你好，我这边有个包裹一直没更新，能帮我看看吗？' },
     { side: 'staff', time: '08/17 17:05', type: 'text', text: '您好，请提供一下海鸥订单号，我这边查一下轨迹。' },
     { side: 'cust', time: '08/17 17:07', type: 'text', text: 'XY20250615001' },
-    { side: 'cust', time: '08/17 17:08', type: 'card', title: '订单已支付', amount: '1082.00', sub: '海运普货 · 12.6kg · 青源仓' },
-    { side: 'staff', time: '08/17 17:12', type: 'text', text: '已查到，包裹已入库青源仓，等其余包裹合箱后安排出库。' }
+    { side: 'cust', time: '08/17 17:08', type: 'card', title: '订单已支付', amount: '1082.00', sub: '海运普货 · 12.6kg · 清源仓' },
+    { side: 'staff', time: '08/17 17:12', type: 'text', text: '已查到，包裹已入库清源仓，等其余包裹合箱后安排出库。' }
   ],
   [
     { side: 'cust', time: '08/17 11:38', type: 'text', text: '这个视频里的箱子是我的货吗？' },
@@ -32223,7 +32314,7 @@ var packBoxEditing = -1;          // -1=新增；>=0=编辑已有箱
 var packDialogMode = 'start';     // 'start'=开始打包（待打包/拣货完成）；'complete'=完成打包（打包中/驳回）
 var packBoxSeq = 0;               // 箱号自增序号
 var packBoxTmp = { pack: { files: [], urls: [], names: [] }, seal: { files: [], urls: [], names: [] } };
-var PACK_BOX_WAREHOUSES = ['青源仓', '派力仓'];
+var PACK_BOX_WAREHOUSES = ['清源仓', '派力仓'];
 
 function packBoxNoOf(o, n) {
   var base = (o && (o.xy || o.code)) ? (o.xy || o.code) : 'XY';
@@ -32254,7 +32345,7 @@ function startPackMine(id, mode) {
   var mixTip = document.getElementById('packStartMixTip');
   if (o && o.xcLarge === '是') {
     mixTip.style.display = '';
-    mixTip.textContent = '当前订单为混合仓，打包员注意检查青源仓和派力仓包裹';
+    mixTip.textContent = '当前订单为混合仓，打包员注意检查清源仓和派力仓包裹';
   } else {
     mixTip.style.display = 'none';
   }
@@ -32936,12 +33027,12 @@ function triggerPackStartAi() {
     document.getElementById('packStartAiScanning').style.display = 'none';
     document.getElementById('packStartAiResult').style.display = 'block';
     if (isXc) {
-      // 混合仓：青源仓 + 派力仓 分别识别
+      // 混合仓：清源仓 + 派力仓 分别识别
       packStartItems = [
-        { name:'棉质T恤', qty:2, cat:'普货', image:'IMG_001.jpg', source:'青源仓' },
-        { name:'书籍杂志', qty:5, cat:'普货', image:'IMG_001.jpg', source:'青源仓' },
-        { name:'充电宝', qty:1, cat:'敏货', image:'IMG_002.jpg', source:'青源仓' },
-        { name:'陶瓷餐具', qty:1, cat:'普货', image:'IMG_002.jpg', source:'青源仓' },
+        { name:'棉质T恤', qty:2, cat:'普货', image:'IMG_001.jpg', source:'清源仓' },
+        { name:'书籍杂志', qty:5, cat:'普货', image:'IMG_001.jpg', source:'清源仓' },
+        { name:'充电宝', qty:1, cat:'敏货', image:'IMG_002.jpg', source:'清源仓' },
+        { name:'陶瓷餐具', qty:1, cat:'普货', image:'IMG_002.jpg', source:'清源仓' },
         { name:'香水', qty:2, cat:'敏货', image:'IMG_003.jpg', source:'派力仓' },
         { name:'运动鞋', qty:3, cat:'普货', image:'IMG_003.jpg', source:'派力仓' },
         { name:'桌面摆件', qty:1, cat:'普货', image:'IMG_004.jpg', source:'派力仓' },
@@ -32974,7 +33065,7 @@ function triggerPackStartAi() {
   }, 1500);
 }
 var packStartAiActiveTab = '全部';
-// 图片组分类标签：混合仓按 source（青源仓/派力仓），非混合仓按 pkgCat（华侨包/超大件）
+// 图片组分类标签：混合仓按 source（清源仓/派力仓），非混合仓按 pkgCat（华侨包/超大件）
 function getPsAiGroupCat(iitems) {
   if (!iitems || !iitems.length) return '华侨包';
   var src = iitems[0].source;
@@ -33139,12 +33230,12 @@ function reIdentifyPsAiGroup(iname) {
       { name:'运动鞋', qty:3, cat:'普货', image: iname, source:'派力仓' },
       { name:'桌面摆件', qty:1, cat:'普货', image: iname, source:'派力仓' }
     ];
-  } else if (first.source === '青源仓') {
+  } else if (first.source === '清源仓') {
     fresh = [
-      { name:'棉质T恤', qty:2, cat:'普货', image: iname, source:'青源仓' },
-      { name:'书籍杂志', qty:5, cat:'普货', image: iname, source:'青源仓' },
-      { name:'充电宝', qty:1, cat:'敏货', image: iname, source:'青源仓' },
-      { name:'陶瓷餐具', qty:1, cat:'普货', image: iname, source:'青源仓' }
+      { name:'棉质T恤', qty:2, cat:'普货', image: iname, source:'清源仓' },
+      { name:'书籍杂志', qty:5, cat:'普货', image: iname, source:'清源仓' },
+      { name:'充电宝', qty:1, cat:'敏货', image: iname, source:'清源仓' },
+      { name:'陶瓷餐具', qty:1, cat:'普货', image: iname, source:'清源仓' }
     ];
   } else {
     fresh = [
@@ -33789,13 +33880,13 @@ function confirmOrderPack() {
   if (!currentPackTask) return;
   var o = orderPackages.find(function(p){ return p.id===currentPackTask; });
   if (!o) return;
-  // 青源仓打包箱数
+  // 清源仓打包箱数
   var qyBoxCount = parseInt(document.getElementById('orderPackCompleteQyBoxCount').value, 10);
-  if (!qyBoxCount || qyBoxCount < 1) { alert('请填写青源仓打包箱数'); return; }
+  if (!qyBoxCount || qyBoxCount < 1) { alert('请填写清源仓打包箱数'); return; }
   var reason = document.getElementById('orderPackCompleteReason').value.trim();
   if (!reason) { alert('请填写完成说明'); return; }
   var files = document.getElementById('orderPackCompletePhotos').files;
-  if (!files || files.length===0) { alert('请至少上传一张青源仓打包图片'); return; }
+  if (!files || files.length===0) { alert('请至少上传一张清源仓打包图片'); return; }
   var xcBoxCount = 0, xcPhotosCount = 0;
   if (o.xcLarge==='是') {
     xcBoxCount = parseInt(document.getElementById('orderPackCompleteXcBoxCount').value, 10);
@@ -40189,7 +40280,7 @@ var __whBoxes = (function () {
       for (var k = 0; k < cnt; k++) pkgs.push('SF2611046' + String(1030000 + n * 31 + k));
       out.push({
         no: 'XA2026' + (si === 0 ? '1119' : '1118') + ('00' + (i + 1)).slice(-3),
-        wh: (i % 2 === 0) ? '青源仓' : '银羽仓',
+        wh: (i % 2 === 0) ? '清源仓' : '银羽仓',
         pkgs: pkgs,
         wt: (6 + i * 1.35 + si * 0.7).toFixed(3),
         st: st,

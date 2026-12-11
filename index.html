@@ -2754,36 +2754,39 @@ main > .modal-overlay.show { display: flex !important; }
 <!-- ============ 线上环境视觉皮肤（2026-12-03）============ -->
 <style id="liveUiSkin">
 :root{
-  --primary:#2563EB;
-  --primary-light:#EEF4FF;
-  --primary-dark:#1D4ED8;
-  --accent:#2563EB;
-  --app-gradient:#F6F7F9;
-  --bg:#F6F7F9;
+  --primary:#173D5B;
+  --primary-light:#E7F3FB;
+  --primary-dark:#102F47;
+  --accent:#31B9D0;
+  --app-gradient:linear-gradient(135deg,#E7F3FB 0%,#FDE8EC 100%);
+  --bg:#F5F6FA;
   --card:#FFFFFF;
-  --text:#1F2329;
-  --text-secondary:#5C6370;
-  --text-muted:#8A9099;
-  --border:#E3E7ED;
-  --border-light:#F0F2F5;
-  --radius-xs:3px; --radius-sm:4px; --radius-md:6px; --radius-lg:8px;
-  --sidebar-w:176px;
-  --topbar-h:34px;
+  --text:#1A1A2E;
+  --text-secondary:#6B7280;
+  --text-muted:#9CA3AF;
+  --border:#E5E7EB;
+  --border-light:#F3F4F6;
+  --success:#10B981;
+  --warning:#F59E0B;
+  --danger:#EF4444;
+  --radius-xs:4px; --radius-sm:6px; --radius-md:8px; --radius-lg:12px;
+  --sidebar-w:180px;
+  --topbar-h:32px;
 }
-body{background:#F6F7F9;}
+body{background:#F5F6FA;}
 
 /* ---------- 顶栏 ---------- */
-.top-nav{height:48px;background:#fff;border-bottom:1px solid #EDEFF3;padding:0 16px;gap:0;}
-.top-nav-brand{font-size:14px;font-weight:600;color:#1F2329;margin-right:26px;gap:8px;letter-spacing:0;}
+.top-nav{height:48px;background:#fff;border-bottom:1px solid #EEF0F4;padding:0 16px;gap:0;}
+.top-nav-brand{font-size:14px;font-weight:600;color:#1A1A2E;margin-right:26px;gap:8px;letter-spacing:0;}
 .top-nav-brand .icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#FFF1F0;}
-.top-nav-brand .brand-sub{font-weight:400;color:#8A9099;font-size:13px;}
+.top-nav-brand .brand-sub{font-weight:400;color:#9CA3AF;font-size:13px;}
 .top-nav-items{background:transparent;padding:0;gap:2px;height:48px;align-items:stretch;border-radius:0;}
-.top-nav-item{padding:0 14px;border-radius:0;font-size:13px;font-weight:400;color:#4E5969;gap:6px;}
+.top-nav-item{padding:0 14px;border-radius:0;font-size:13px;font-weight:400;color:#5B6272;gap:6px;}
 .top-nav-item .tn-icon{width:15px;height:15px;}
 .top-nav-item .tn-icon svg{width:15px;height:15px;}
-.top-nav-item:hover{background:#F4F6F9;color:#1F2329;}
-.top-nav-item.active{background:#F2F4F7;color:#1F2329;font-weight:600;}
-.top-nav-item.active::after{left:10px;right:10px;bottom:0;width:auto;transform:none;height:2px;background:#2563EB;border-radius:0;}
+.top-nav-item:hover{background:#F6F7FA;color:#1A1A2E;}
+.top-nav-item.active{background:#F2F4F7;color:#1A1A2E;font-weight:600;}
+.top-nav-item.active::after{left:10px;right:10px;bottom:0;width:auto;transform:none;height:2px;background:#173D5B;border-radius:0;}
 /* 与线上工作台一致的一级菜单顺序：首页 / 客户 / 集运 / 财务 / AI助手 / 经销商 / 配置 */
 .top-nav-items .top-nav-item[data-group="home"]{order:1;}
 .top-nav-items .top-nav-item[data-group="customer"]{order:2;}
@@ -2794,291 +2797,377 @@ body{background:#F6F7F9;}
 .top-nav-items .top-nav-item[data-group="config"]{order:6;}
 
 .top-nav-right{gap:4px;}
-.tn-search{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 10px;background:#F5F6F8;border:1px solid #F0F2F5;border-radius:6px;color:#8A9099;font-size:12px;cursor:pointer;margin-right:6px;min-width:186px;}
-.tn-search:hover{background:#F1F3F6;color:#5C6370;}
+.tn-search{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 10px;background:#F6F7FA;border:1px solid #F3F4F6;border-radius:6px;color:#9CA3AF;font-size:12px;cursor:pointer;margin-right:6px;min-width:186px;}
+.tn-search:hover{background:#F4F5F8;color:#6B7280;}
 .tn-search svg{width:13px;height:13px;flex-shrink:0;}
-.tn-search .kbd{margin-left:auto;font-size:10px;color:#9AA1AB;background:#fff;border:1px solid #E9EBF0;border-radius:3px;padding:1px 4px;line-height:1.2;}
-.tn-divider{width:1px;height:18px;background:#EDEFF3;margin:0 6px;}
-.top-nav-icon{width:30px;height:30px;border-radius:6px;color:#5C6370;}
-.top-nav-icon:hover{background:#F4F6F9;color:#1F2329;}
+.tn-search .kbd{margin-left:auto;font-size:10px;color:#A0A6B0;background:#fff;border:1px solid #ECEEF2;border-radius:3px;padding:1px 4px;line-height:1.2;}
+.tn-divider{width:1px;height:18px;background:#EEF0F4;margin:0 6px;}
+.top-nav-icon{width:30px;height:30px;border-radius:6px;color:#6B7280;}
+.top-nav-icon:hover{background:#F6F7FA;color:#1A1A2E;}
 .top-nav-icon svg{width:16px;height:16px;}
-.role-btn{padding:3px 9px;border-radius:4px;font-size:11px;border-color:transparent;background:#F5F6F8;color:#8A9099;white-space:nowrap;}
-.role-btn:hover{border-color:transparent;color:#2563EB;background:#EEF4FF;}
-.role-btn.active{background:#fff;color:#1F2329;border-color:#E1E5EB;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.05);}
-.notes-toggle{padding:4px 9px;border-radius:4px;border-color:transparent;background:#F5F6F8;font-size:11px;color:#8A9099;}
-.notes-toggle:hover{border-color:transparent;background:#EEF4FF;color:#2563EB;}
+.role-btn{padding:3px 9px;border-radius:4px;font-size:11px;border-color:transparent;background:#F6F7FA;color:#9CA3AF;white-space:nowrap;}
+.role-btn:hover{border-color:transparent;color:#173D5B;background:#E7F3FB;}
+.role-btn.active{background:#fff;color:#1A1A2E;border-color:#E1E5EB;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.05);}
+.notes-toggle{padding:4px 9px;border-radius:4px;border-color:transparent;background:#F6F7FA;font-size:11px;color:#9CA3AF;}
+.notes-toggle:hover{border-color:transparent;background:#E7F3FB;color:#173D5B;}
 
 /* ---------- 侧边栏 ---------- */
-.sidebar{background:#FAFBFC;border-right:1px solid #EDEFF3;width:176px;}
+.sidebar{background:#FAFBFC;border-right:1px solid #EEF0F4;width:176px;}
 .sidebar-nav{padding:8px 0;}
-.nav-group-title{padding:7px 10px;margin:10px 8px 3px;border-radius:5px;font-size:13px;font-weight:500;color:#1F2329;gap:8px;background:#F0F1F3;border:1px solid #EAEBEE;}
-.nav-group-title .nav-icon{display:flex;width:16px;height:16px;align-items:center;justify-content:center;color:#5C6370;flex-shrink:0;}.nav-group-title .nav-icon svg{width:14px;height:14px;}
-.nav-group-title:hover{background:#F1F3F6;color:#1F2329;}
-.nav-group-title.active{background:transparent;color:#1F2329;}
+.nav-group-title{padding:7px 10px;margin:10px 8px 3px;border-radius:5px;font-size:13px;font-weight:500;color:#1A1A2E;gap:8px;background:#F0F1F3;border:1px solid #EAEBEE;}
+.nav-group-title .nav-icon{display:flex;width:16px;height:16px;align-items:center;justify-content:center;color:#6B7280;flex-shrink:0;}.nav-group-title .nav-icon svg{width:14px;height:14px;}
+.nav-group-title:hover{background:#F4F5F8;color:#1A1A2E;}
+.nav-group-title.active{background:transparent;color:#1A1A2E;}
 .nav-group-title.active::before{display:none;}
-.nav-group-title .nav-arrow{width:13px;height:13px;margin-left:auto;color:#9AA1AB;}
-.nav-item{padding:7px 12px;margin:1px 6px;border-radius:5px;font-size:12.5px;color:#4E5969;gap:0;}
+.nav-group-title .nav-arrow{width:13px;height:13px;margin-left:auto;color:#A0A6B0;}
+.nav-item{padding:7px 12px;margin:1px 6px;border-radius:5px;font-size:12.5px;color:#5B6272;gap:0;}
 .nav-item .nav-icon{display:none;}
-.nav-item:hover{background:#F1F3F6;color:#1F2329;}
-.nav-item.active{background:#E8F1FE;color:#2563EB;font-weight:500;}
-.nav-item.active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:16px;background:#2563EB;border-radius:0 2px 2px 0;}
-.nav-item.sub{padding:7px 10px 7px 34px;margin:1px 8px;font-size:13px;color:#1F2329;border-radius:5px;display:flex;align-items:center;gap:0;position:relative;}
-.nav-own-badge,.nav-badge{background:#EDEFF3 !important;color:#8A9099 !important;}
+.nav-item:hover{background:#F4F5F8;color:#1A1A2E;}
+.nav-item.active{background:#E8F1FE;color:#173D5B;font-weight:500;}
+.nav-item.active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:16px;background:#173D5B;border-radius:0 2px 2px 0;}
+.nav-item.sub{padding:7px 10px 7px 34px;margin:1px 8px;font-size:13px;color:#1A1A2E;border-radius:5px;display:flex;align-items:center;gap:0;position:relative;}
+.nav-own-badge,.nav-badge{background:#EEF0F4 !important;color:#9CA3AF !important;}
 
 /* ---------- 面包屑 ---------- */
-.toolbar{height:34px;background:#fff;border-bottom:1px solid #EDEFF3;padding:0 16px;}
+.toolbar{height:34px;background:#fff;border-bottom:1px solid #EEF0F4;padding:0 16px;}
 .breadcrumb{font-size:12px;gap:4px;}
-.breadcrumb .bc-icon{width:16px;height:16px;background:transparent;color:#A8AEB8;}
+.breadcrumb .bc-icon{width:16px;height:16px;background:transparent;color:#ACB2BC;}
 .breadcrumb .bc-icon svg{width:12px;height:12px;}
-.breadcrumb .bc-lv1,.breadcrumb .bc-lv2{color:#8A9099;font-weight:400;}
-.breadcrumb .bc-lv3{color:#1F2329;font-weight:500;}
+.breadcrumb .bc-lv1,.breadcrumb .bc-lv2{color:#9CA3AF;font-weight:400;}
+.breadcrumb .bc-lv3{color:#1A1A2E;font-weight:500;}
 .breadcrumb .bc-sep{color:#C9CDD4;}
 
 /* ---------- 内容区 ---------- */
-.content{background:#F6F7F9;padding:12px 16px 20px;}
+.content{background:#F5F6FA;padding:12px 16px 20px;}
 
 /* ---------- 卡片 ---------- */
 .stat-cards{gap:8px;margin-bottom:12px;}
-.stat-card{padding:11px 12px;border-radius:6px;border:1px solid #EDEFF3;box-shadow:none;background:#fff;}
+.stat-card{padding:11px 12px;border-radius:6px;border:1px solid #EEF0F4;box-shadow:none;background:#fff;}
 .stat-card:hover{box-shadow:none;transform:none;border-color:#DCE2EA;}
-.stat-card .stat-label{font-size:11.5px;color:#8A9099;margin-bottom:3px;font-weight:400;}
-.stat-card .stat-value{font-size:20px;font-weight:600;color:#1F2329;letter-spacing:-.2px;}
-.stat-card .stat-sub{font-size:11px;color:#9AA1AB;margin-top:2px;}
-.dashboard-chart{background:#fff;border:1px solid #EDEFF3 !important;border-radius:6px !important;box-shadow:none !important;}
+.stat-card .stat-label{font-size:11.5px;color:#9CA3AF;margin-bottom:3px;font-weight:400;}
+.stat-card .stat-value{font-size:20px;font-weight:600;color:#1A1A2E;letter-spacing:-.2px;}
+.stat-card .stat-sub{font-size:11px;color:#A0A6B0;margin-top:2px;}
+.dashboard-chart{background:#fff;border:1px solid #EEF0F4 !important;border-radius:6px !important;box-shadow:none !important;}
 
 /* ---------- 页签 ---------- */
-.sub-tab-bar{background:#F5F6F8;border-radius:8px;padding:4px;gap:2px;display:flex;width:-moz-fit-content;width:fit-content;margin-bottom:12px;}
-.sub-tab-item{padding:5px 12px;font-size:12px;border-radius:5px;background:transparent;color:#4E5969;font-weight:400;}
-.sub-tab-item:hover{background:#EBEEF2;color:#1F2329;}
+.sub-tab-bar{background:#F6F7FA;border-radius:8px;padding:4px;gap:2px;display:flex;width:-moz-fit-content;width:fit-content;margin-bottom:12px;}
+.sub-tab-item{padding:5px 12px;font-size:12px;border-radius:5px;background:transparent;color:#5B6272;font-weight:400;}
+.sub-tab-item:hover{background:#EBEEF2;color:#1A1A2E;}
 .sub-tab-item.active{background:#1F2937;color:#fff;font-weight:500;}
-.sub-tab-item .sub-tab-count{background:#E9EBF0;color:#7A8189;font-size:11px;font-weight:500;padding:0 6px;border-radius:9px;line-height:16px;margin-left:4px;}
+.sub-tab-item .sub-tab-count{background:#ECEEF2;color:#7A8189;font-size:11px;font-weight:500;padding:0 6px;border-radius:9px;line-height:16px;margin-left:4px;}
 .sub-tab-item.active .sub-tab-count{background:rgba(255,255,255,.22);color:#fff;}
 
 /* ---------- 表格 ---------- */
-.data-table-wrap{border:1px solid #EDEFF3;border-radius:6px;box-shadow:none;overflow:auto;}
+.data-table-wrap{border:1px solid #EEF0F4;border-radius:6px;box-shadow:none;overflow:auto;}
 .data-table{font-size:12px;}
-.data-table th{background:#F7F8FA;color:#6B7280;font-size:12px;font-weight:500;padding:10px 12px;border-bottom:1px solid #EEF0F3;}
-.data-table td{padding:11px 12px;font-size:12px;color:#1F2329;border-bottom:1px solid #F3F4F7;}
-.data-table tr:hover td{background:#F7FAFF;}
+.data-table th{background:#F7F8FA;color:#6B7280;font-size:12px;font-weight:500;padding:10px 12px;border-bottom:1px solid #F0F2F5;}
+.data-table td{padding:11px 12px;font-size:12px;color:#1A1A2E;border-bottom:1px solid #F5F6F9;}
+.data-table tr:hover td{background:#F5FAFD;}
 .table-header{padding:12px 14px;}
 
 /* ---------- 按钮 ---------- */
-.btn{height:30px;padding:0 12px;border-radius:6px;border-color:#E5E7EB;color:#374151;font-size:12px;font-weight:400;background:#fff;}
-.btn:hover{background:#F7F8FA;border-color:#D9DDE3;color:#111827;}
-.btn-primary{background:#2563EB;border-color:#2563EB;color:#fff;}
-.btn-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff;}
+.btn{height:30px;padding:0 12px;border-radius:6px;border-color:#E5E7EB;color:#3C4351;font-size:12px;font-weight:400;background:#fff;}
+.btn:hover{background:#F7F8FA;border-color:#DDE1E7;color:#1A1A2E;}
+.btn-primary{background:#173D5B;border-color:#173D5B;color:#fff;}
+.btn-primary:hover{background:#102F47;border-color:#102F47;color:#fff;}
 .btn-sm{height:26px;padding:0 9px;font-size:11.5px;border-radius:5px;}
 .btn-ghost{background:transparent;}
 
 /* ---------- 标签 ---------- */
 .tag{border-radius:4px;padding:0 6px;font-size:11px;line-height:19px;font-weight:400;display:inline-block;}
-.tag-blue{background:#EFF4FF;color:#3B6FE0;}
-.tag-green{background:#E9F7F0;color:#12945B;}
+.tag-blue{background:#EEF6FB;color:#3B6FE0;}
+.tag-green{background:#E9F7F0;color:#0E9F6E;}
 .tag-gray{background:#F4F5F7;color:#6B7280;}
-.tag-orange{background:#FFF4E8;color:#D97706;}
+.tag-orange{background:#FFF4E8;color:#E08A00;}
 .tag-purple{background:#F5F0FF;color:#7C5CFC;}
-.tag-yellow{background:#FFFBEB;color:#D97706;}
+.tag-yellow{background:#FFFBEB;color:#E08A00;}
 .tag-red{background:#FEF2F2;color:#DC2626;}
 
 /* ---------- 表单控件 ---------- */
-input[type=text],input[type=number],input[type=date],input[type=datetime-local],select,textarea{border-radius:6px;border-color:#DDE2E9;color:#1F2329;}
-input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#2563EB !important;box-shadow:0 0 0 3px rgba(37,99,235,.08);}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],select,textarea{border-radius:6px;border-color:#DDE2E9;color:#1A1A2E;}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#173D5B !important;box-shadow:0 0 0 3px rgba(37,99,235,.08);}
 
 /* ---------- 集包管理（线上版） ---------- */
 .lp-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px;}
-.lp-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:#1F2329;}
-.lp-title svg{width:16px;height:16px;color:#2563EB;}
+.lp-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:#1A1A2E;}
+.lp-title svg{width:16px;height:16px;color:#173D5B;}
 .lp-stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:14px;}
-.lp-stat{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDEFF3;border-radius:6px;padding:8px 11px;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.lp-stat{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #EEF0F4;border-radius:6px;padding:8px 11px;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
 .lp-stat:hover{border-color:#D7DEE8;box-shadow:0 1px 3px rgba(16,24,40,.05);}
 .lp-stat .ico{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .lp-stat .ico svg{width:14px;height:14px;}
-.lp-stat .num{font-size:17px;font-weight:600;line-height:1.15;color:#1F2329;font-variant-numeric:tabular-nums;}
-.lp-stat .lbl{font-size:11.5px;color:#8A9099;line-height:1.2;margin-top:1px;white-space:nowrap;}
-.lp-tabs{display:inline-flex;gap:2px;background:#F5F6F8;border-radius:8px;padding:4px;margin-bottom:12px;}
-.lp-tab{padding:5px 14px;font-size:12px;color:#4E5969;border-radius:5px;cursor:pointer;user-select:none;white-space:nowrap;}
-.lp-tab:hover{background:#EBEEF2;color:#1F2329;}
+.lp-stat .num{font-size:17px;font-weight:600;line-height:1.15;color:#1A1A2E;font-variant-numeric:tabular-nums;}
+.lp-stat .lbl{font-size:11.5px;color:#9CA3AF;line-height:1.2;margin-top:1px;white-space:nowrap;}
+.lp-tabs{display:inline-flex;gap:2px;background:#F6F7FA;border-radius:8px;padding:4px;margin-bottom:12px;}
+.lp-tab{padding:5px 14px;font-size:12px;color:#5B6272;border-radius:5px;cursor:pointer;user-select:none;white-space:nowrap;}
+.lp-tab:hover{background:#EBEEF2;color:#1A1A2E;}
 .lp-tab.active{background:#1F2937;color:#fff;font-weight:500;}
 .lp-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
 .lp-search{position:relative;display:flex;align-items:center;width:272px;}
-.lp-search svg{position:absolute;left:9px;width:14px;height:14px;color:#9AA1AB;pointer-events:none;}
+.lp-search svg{position:absolute;left:9px;width:14px;height:14px;color:#A0A6B0;pointer-events:none;}
 .lp-search input{width:100%;height:30px;padding:0 10px 0 28px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;}
-.lp-search input::placeholder{color:#A8AEB8;}
-.lp-adv{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#4E5969;cursor:pointer;user-select:none;}
-.lp-adv:hover{border-color:#D9DDE3;color:#1F2329;}
+.lp-search input::placeholder{color:#ACB2BC;}
+.lp-adv{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#5B6272;cursor:pointer;user-select:none;}
+.lp-adv:hover{border-color:#DDE1E7;color:#1A1A2E;}
 .lp-adv svg{width:12px;height:12px;transition:transform .18s;}
 .lp-adv.open svg{transform:rotate(180deg);}
 .lp-toolbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
-.lp-btn{height:30px;padding:0 11px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#374151;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
-.lp-btn:hover{background:#F7F8FA;border-color:#D9DDE3;color:#111827;}
+.lp-btn{height:30px;padding:0 11px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#3C4351;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
+.lp-btn:hover{background:#F7F8FA;border-color:#DDE1E7;color:#1A1A2E;}
 .lp-btn svg{width:13px;height:13px;}
 .lp-btn[disabled]{color:#B7BCC4;background:#FAFBFC;cursor:not-allowed;}
-.lp-btn-primary{background:#2563EB;border-color:#2563EB;color:#fff;}
-.lp-btn-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff;}
+.lp-btn-primary{background:#173D5B;border-color:#173D5B;color:#fff;}
+.lp-btn-primary:hover{background:#102F47;border-color:#102F47;color:#fff;}
 .lp-menu{position:relative;}
 .lp-menu>summary{list-style:none;}
 .lp-menu>summary::-webkit-details-marker{display:none;}
-.lp-menu-pop{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #E9EBF0;border-radius:6px;box-shadow:0 6px 18px rgba(16,24,40,.1);padding:4px;min-width:120px;z-index:120;}
-.lp-menu-pop div{padding:7px 10px;font-size:12px;color:#374151;border-radius:4px;cursor:pointer;}
-.lp-menu-pop div:hover{background:#F5F7FA;color:#2563EB;}
-.lp-adv-panel{background:#fff;border:1px solid #EDEFF3;border-radius:6px;padding:10px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;}
-.lp-adv-panel .fg{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A9099;white-space:nowrap;}
-.lp-adv-panel select,.lp-adv-panel input{height:28px;padding:0 8px;border:1px solid #E5E7EB;border-radius:5px;font-size:12px;outline:none;background:#fff;color:#1F2329;}
+.lp-menu-pop{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #ECEEF2;border-radius:6px;box-shadow:0 6px 18px rgba(16,24,40,.1);padding:4px;min-width:120px;z-index:120;}
+.lp-menu-pop div{padding:7px 10px;font-size:12px;color:#3C4351;border-radius:4px;cursor:pointer;}
+.lp-menu-pop div:hover{background:#F5F7FA;color:#173D5B;}
+.lp-adv-panel{background:#fff;border:1px solid #EEF0F4;border-radius:6px;padding:10px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;}
+.lp-adv-panel .fg{display:flex;align-items:center;gap:6px;font-size:12px;color:#9CA3AF;white-space:nowrap;}
+.lp-adv-panel select,.lp-adv-panel input{height:28px;padding:0 8px;border:1px solid #E5E7EB;border-radius:5px;font-size:12px;outline:none;background:#fff;color:#1A1A2E;}
 .lp-adv-panel input[type=date]{width:132px;}
 .lp-adv-actions{display:flex;gap:8px;margin-left:auto;}
-.lp-table-wrap{background:#fff;border:1px solid #EDEFF3;border-radius:6px;overflow:hidden;}
+.lp-table-wrap{background:#fff;border:1px solid #EEF0F4;border-radius:6px;overflow:hidden;}
 .lp-table{width:100%;border-collapse:collapse;font-size:12px;}
-.lp-table th{background:#F7F8FA;color:#6B7280;font-size:12px;font-weight:500;text-align:left;padding:11px 14px;border-bottom:1px solid #EEF0F3;white-space:nowrap;}
-.lp-table td{padding:12px 14px;border-bottom:1px solid #F3F4F7;color:#1F2329;white-space:nowrap;vertical-align:middle;}
-.lp-table tbody tr:hover td{background:#F7FAFF;}
-.lp-table tbody tr:has(.pkg-check:checked) td{background:#F5F9FF;}
+.lp-table th{background:#F7F8FA;color:#6B7280;font-size:12px;font-weight:500;text-align:left;padding:11px 14px;border-bottom:1px solid #F0F2F5;white-space:nowrap;}
+.lp-table td{padding:12px 14px;border-bottom:1px solid #F5F6F9;color:#1A1A2E;white-space:nowrap;vertical-align:middle;}
+.lp-table tbody tr:hover td{background:#F5FAFD;}
+.lp-table tbody tr:has(.pkg-check:checked) td{background:#F3F9FC;}
 .lp-table tbody tr:last-child td{border-bottom:none;}
-.lp-table .lp-check{width:13px;height:13px;accent-color:#2563EB;opacity:1;transition:opacity .12s;cursor:pointer;}
+.lp-table .lp-check{width:13px;height:13px;accent-color:#173D5B;opacity:1;transition:opacity .12s;cursor:pointer;}
 .lp-table tr:hover .lp-check,.lp-table .lp-check:checked,.lp-table:hover th .lp-check{opacity:1;}
-.lp-btn.is-disabled,.lp-btn.is-disabled:hover{color:#B7BCC4;background:#FAFBFC;border-color:#EDEFF3;cursor:not-allowed;pointer-events:none;}
-.lp-btn-count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin-left:4px;border-radius:8px;background:#2563EB;color:#fff;font-size:10px;font-weight:500;line-height:1;}
+.lp-btn.is-disabled,.lp-btn.is-disabled:hover{color:#B7BCC4;background:#FAFBFC;border-color:#EEF0F4;cursor:not-allowed;pointer-events:none;}
+.lp-btn-count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin-left:4px;border-radius:8px;background:#173D5B;color:#fff;font-size:10px;font-weight:500;line-height:1;}
 .lp-rowbar td:first-child{position:relative;padding-left:18px !important;}
 .lp-rowbar td:first-child::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#F06363;}
-.lp-xy{color:#1F2329;cursor:pointer;font-variant-numeric:tabular-nums;}
-.lp-xy:hover{color:#2563EB;}
+.lp-xy{color:#1A1A2E;cursor:pointer;font-variant-numeric:tabular-nums;}
+.lp-xy:hover{color:#173D5B;}
 .lp-op{display:flex;align-items:center;gap:9px;}
-.lp-link{color:#2563EB;cursor:pointer;font-size:12px;}
+.lp-link{color:#173D5B;cursor:pointer;font-size:12px;}
 .lp-link:hover{text-decoration:underline;}
-.lp-link-muted{color:#8A9099;cursor:pointer;font-size:12px;}
-.lp-link-muted:hover{color:#2563EB;}
+.lp-link-muted{color:#9CA3AF;cursor:pointer;font-size:12px;}
+.lp-link-muted:hover{color:#173D5B;}
 .lp-more{position:relative;display:inline-flex;align-items:center;}
-.lp-more>span{color:#4E5969;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:2px;}
-.lp-more>span svg{width:11px;height:11px;color:#9AA1AB;}
+.lp-more>span{color:#5B6272;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:2px;}
+.lp-more>span svg{width:11px;height:11px;color:#A0A6B0;}
 .lp-more-pop{display:none;position:absolute;right:0;top:100%;padding-top:6px;z-index:130;}
 .lp-more:hover .lp-more-pop{display:block;}
-.lp-more-pop-in{background:#fff;border:1px solid #E9EBF0;border-radius:6px;box-shadow:0 6px 18px rgba(16,24,40,.1);padding:4px;min-width:96px;}
-.lp-more-pop-in div{padding:6px 10px;font-size:12px;color:#374151;border-radius:4px;cursor:pointer;white-space:nowrap;}
-.lp-more-pop-in div:hover{background:#F5F7FA;color:#2563EB;}
-.lp-empty{padding:40px;text-align:center;color:#9AA1AB;font-size:12px;}
+.lp-more-pop-in{background:#fff;border:1px solid #ECEEF2;border-radius:6px;box-shadow:0 6px 18px rgba(16,24,40,.1);padding:4px;min-width:96px;}
+.lp-more-pop-in div{padding:6px 10px;font-size:12px;color:#3C4351;border-radius:4px;cursor:pointer;white-space:nowrap;}
+.lp-more-pop-in div:hover{background:#F5F7FA;color:#173D5B;}
+.lp-empty{padding:40px;text-align:center;color:#A0A6B0;font-size:12px;}
 /* 催办行：线上为左侧红条 + 浅红底 */
 .lp-table tr.urgent-row{background:transparent !important;}
 .lp-table tr.urgent-row td{background:#FFFCFC;}
-.lp-table tr.urgent-row:hover td{background:#F7FAFF;}
+.lp-table tr.urgent-row:hover td{background:#F5FAFD;}
 .lp-table tr.urgent-row td:first-child{padding-left:18px !important;}
 .lp-table tr.urgent-row td:first-child:before{display:none;}
 /* ---------- 批量导入弹窗 ---------- */
 .pi-modal{width:760px;max-width:94vw;padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:88vh;border-radius:10px;}
-.pi-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #EDEFF3;flex-shrink:0;}
-.pi-head h3{margin:0;font-size:15px;font-weight:500;color:#1F2329;}
-.pi-close{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#8A9099;cursor:pointer;}
-.pi-close:hover{background:#F4F6F9;color:#1F2329;}
+.pi-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #EEF0F4;flex-shrink:0;}
+.pi-head h3{margin:0;font-size:15px;font-weight:500;color:#1A1A2E;}
+.pi-close{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#9CA3AF;cursor:pointer;}
+.pi-close:hover{background:#F6F7FA;color:#1A1A2E;}
 .pi-body{padding:18px 20px;overflow-y:auto;flex:1;}
-.pi-tip{font-size:12px;color:#8A9099;line-height:1.7;margin-bottom:12px;}
+.pi-tip{font-size:12px;color:#9CA3AF;line-height:1.7;margin-bottom:12px;}
 .pi-drop{border:1px dashed #CFD5DE;border-radius:8px;background:#FAFBFC;padding:26px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;}
-.pi-drop:hover,.pi-drop.drag{border-color:#2563EB;background:#F5F9FF;}
-.pi-drop .ic{width:34px;height:34px;border-radius:50%;background:#EEF4FF;color:#2563EB;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
-.pi-drop-t{font-size:13px;color:#1F2329;margin-bottom:4px;}
-.pi-drop-s{font-size:12px;color:#9AA1AB;}
+.pi-drop:hover,.pi-drop.drag{border-color:#173D5B;background:#F3F9FC;}
+.pi-drop .ic{width:34px;height:34px;border-radius:50%;background:#E7F3FB;color:#173D5B;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
+.pi-drop-t{font-size:13px;color:#1A1A2E;margin-bottom:4px;}
+.pi-drop-s{font-size:12px;color:#A0A6B0;}
 .pi-row{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;}
-.pi-link{color:#2563EB;cursor:pointer;}
+.pi-link{color:#173D5B;cursor:pointer;}
 .pi-link:hover{text-decoration:underline;}
-.pi-muted{color:#9AA1AB;}
+.pi-muted{color:#A0A6B0;}
 .pi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-.pi-stat{border:1px solid #EDEFF3;border-radius:6px;padding:9px 12px;}
+.pi-stat{border:1px solid #EEF0F4;border-radius:6px;padding:9px 12px;}
 .pi-stat .n{font-size:20px;font-weight:600;line-height:1.25;}
-.pi-stat .l{font-size:11.5px;color:#8A9099;margin-top:2px;}
-.pi-fileinfo{font-size:12px;color:#8A9099;margin-bottom:8px;}
-.pi-wrap{max-height:264px;overflow:auto;border:1px solid #EDEFF3;border-radius:6px;}
+.pi-stat .l{font-size:11.5px;color:#9CA3AF;margin-top:2px;}
+.pi-fileinfo{font-size:12px;color:#9CA3AF;margin-bottom:8px;}
+.pi-wrap{max-height:264px;overflow:auto;border:1px solid #EEF0F4;border-radius:6px;}
 .pi-tbl{width:100%;border-collapse:collapse;font-size:12px;}
-.pi-tbl th{background:#F7F8FA;color:#6B7280;font-weight:500;text-align:left;padding:9px 10px;border-bottom:1px solid #EEF0F3;position:sticky;top:0;}
-.pi-tbl td{padding:9px 10px;border-bottom:1px solid #F3F4F7;vertical-align:top;line-height:1.6;}
+.pi-tbl th{background:#F7F8FA;color:#6B7280;font-weight:500;text-align:left;padding:9px 10px;border-bottom:1px solid #F0F2F5;position:sticky;top:0;}
+.pi-tbl td{padding:9px 10px;border-bottom:1px solid #F5F6F9;vertical-align:top;line-height:1.6;}
 .pi-tbl tr.is-err td{background:#FFFBFB;}
 .pi-badge{display:inline-block;padding:0 6px;border-radius:4px;font-size:11px;line-height:18px;white-space:nowrap;}
 .pi-badge.err{background:#FEF2F2;color:#DC2626;}
-.pi-badge.warn{background:#FFFBEB;color:#D97706;}
-.pi-foot{display:flex;align-items:center;gap:8px;justify-content:flex-end;padding:13px 20px;border-top:1px solid #EDEFF3;background:#fff;flex-shrink:0;}
-.pi-foot .left{margin-right:auto;font-size:12px;color:#8A9099;}
+.pi-badge.warn{background:#FFFBEB;color:#E08A00;}
+.pi-foot{display:flex;align-items:center;gap:8px;justify-content:flex-end;padding:13px 20px;border-top:1px solid #EEF0F4;background:#fff;flex-shrink:0;}
+.pi-foot .left{margin-right:auto;font-size:12px;color:#9CA3AF;}
 .pi-ok{text-align:center;padding:22px 0 8px;}
 .pi-ok .ico{width:52px;height:52px;border-radius:50%;background:#E9F7EF;color:#10B981;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
-.pi-ok-t{font-size:15px;font-weight:500;color:#1F2329;}
-.pi-ok-s{font-size:12.5px;color:#8A9099;margin-top:8px;line-height:1.8;}
+.pi-ok-t{font-size:15px;font-weight:500;color:#1A1A2E;}
+.pi-ok-s{font-size:12.5px;color:#9CA3AF;margin-top:8px;line-height:1.8;}
 /* ---------- 仓库管理（对齐线上） ---------- */
 #page-warehouseList.active{display:flex;flex-direction:column;height:100%;min-height:0;}
 .whl{display:flex;flex-direction:column;height:100%;min-height:0;}
 .whl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;flex-shrink:0;}
 .whl-search{position:relative;display:inline-flex;align-items:center;width:280px;}
-.whl-search svg{position:absolute;left:9px;width:14px;height:14px;color:#9AA1AB;pointer-events:none;}
-.whl-search input{width:100%;height:30px;padding:0 10px 0 29px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;color:#1F2329;}
-.whl-search input::placeholder{color:#A8AEB8;}
+.whl-search svg{position:absolute;left:9px;width:14px;height:14px;color:#A0A6B0;pointer-events:none;}
+.whl-search input{width:100%;height:30px;padding:0 10px 0 29px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;color:#1A1A2E;}
+.whl-search input::placeholder{color:#ACB2BC;}
 .whl-field{display:flex;align-items:center;gap:6px;}
-.whl-field .lbl{font-size:12px;color:#8A9099;white-space:nowrap;}
-.whl-field select{height:30px;padding:0 8px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;color:#1F2329;min-width:108px;}
-.whl-btn{height:30px;padding:0 12px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#374151;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
-.whl-btn:hover{background:#F7F8FA;border-color:#D9DDE3;color:#111827;}
+.whl-field .lbl{font-size:12px;color:#9CA3AF;white-space:nowrap;}
+.whl-field select{height:30px;padding:0 8px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;outline:none;background:#fff;color:#1A1A2E;min-width:108px;}
+.whl-btn{height:30px;padding:0 12px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font-size:12px;color:#3C4351;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
+.whl-btn:hover{background:#F7F8FA;border-color:#DDE1E7;color:#1A1A2E;}
 .whl-btn svg{width:13px;height:13px;}
-.whl-btn-primary{background:#2563EB;border-color:#2563EB;color:#fff;}
-.whl-btn-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff;}
+.whl-btn-primary{background:#173D5B;border-color:#173D5B;color:#fff;}
+.whl-btn-primary:hover{background:#102F47;border-color:#102F47;color:#fff;}
 .whl-body{display:flex;gap:14px;flex:1;min-height:0;align-items:stretch;}
-.whl-left{width:296px;flex-shrink:0;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #EDEFF3;border-radius:6px;overflow:hidden;}
-.whl-left-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #F1F3F6;flex-shrink:0;}
-.whl-left-head .t{font-size:13px;font-weight:500;color:#1F2329;}
-.whl-left-head .c{font-size:11.5px;color:#9AA1AB;}
+.whl-left{width:296px;flex-shrink:0;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #EEF0F4;border-radius:6px;overflow:hidden;}
+.whl-left-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #F4F5F8;flex-shrink:0;}
+.whl-left-head .t{font-size:13px;font-weight:500;color:#1A1A2E;}
+.whl-left-head .c{font-size:11.5px;color:#A0A6B0;}
 .whl-list{flex:1;min-height:0;overflow-y:auto;}
-.wh-card{padding:13px 14px 14px;border-bottom:1px solid #F3F4F7;cursor:pointer;position:relative;transition:background .12s;}
+.wh-card{padding:13px 14px 14px;border-bottom:1px solid #F5F6F9;cursor:pointer;position:relative;transition:background .12s;}
 .wh-card:hover{background:#FAFCFF;}
-.wh-card.on{background:#F5F9FF;box-shadow:inset 0 0 0 1px #BFD5F7;}
-.wh-card.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#2563EB;}
+.wh-card.on{background:#F3F9FC;box-shadow:inset 0 0 0 1px #BFD5F7;}
+.wh-card.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#173D5B;}
 .wh-card.off{opacity:.62;}
 .wh-card-top{display:flex;align-items:center;gap:8px;min-width:0;}
-.wh-card-name{font-size:13.5px;font-weight:500;color:#1F2329;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;}
-.wh-card.on .wh-card-name{color:#1F2329;}
-.wh-card-code{font-size:12px;color:#9AA1AB;white-space:nowrap;flex-shrink:0;}
+.wh-card-name{font-size:13.5px;font-weight:500;color:#1A1A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;}
+.wh-card.on .wh-card-name{color:#1A1A2E;}
+.wh-card-code{font-size:12px;color:#A0A6B0;white-space:nowrap;flex-shrink:0;}
 .wh-card-type{font-size:11px;line-height:19px;padding:0 7px;border-radius:4px;white-space:nowrap;margin-left:auto;flex-shrink:0;font-weight:400;}
-.wh-card-type.self{background:#E9F7F0;color:#12945B;}
+.wh-card-type.self{background:#E9F7F0;color:#0E9F6E;}
 .wh-card-type.coop{background:#FFF4E8;color:#E08A2B;}
 .wh-card-type.store{background:#F3EEFF;color:#7C5CFC;}
 .wh-card-type.virtual{background:#F4F5F7;color:#6B7280;}
-.wh-card-meta{margin-top:6px;font-size:11.5px;color:#9AA1AB;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.wh-card-depts{margin-top:2px;font-size:11.5px;color:#9AA1AB;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.wh-card-meta{margin-top:6px;font-size:11.5px;color:#A0A6B0;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wh-card-depts{margin-top:2px;font-size:11.5px;color:#A0A6B0;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .whl-right{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;}
-.wh-detail{background:#fff;border:1px solid #EDEFF3;border-radius:6px;padding:16px 18px;margin-bottom:14px;flex-shrink:0;}
+.wh-detail{background:#fff;border:1px solid #EEF0F4;border-radius:6px;padding:16px 18px;margin-bottom:14px;flex-shrink:0;}
 .wh-detail-top{display:flex;align-items:center;gap:10px;}
-.wh-detail-name{font-size:15px;font-weight:500;color:#1F2329;line-height:1.4;white-space:nowrap;}
+.wh-detail-name{font-size:15px;font-weight:500;color:#1A1A2E;line-height:1.4;white-space:nowrap;}
 .wh-detail-type{font-size:11px;line-height:19px;padding:0 7px;border-radius:4px;white-space:nowrap;}
 .wh-detail-actions{margin-left:auto;display:flex;gap:14px;flex-shrink:0;align-items:center;}
 .wh-detail-actions span{font-size:12.5px;cursor:pointer;white-space:nowrap;}
-.wh-detail-actions .edit{color:#2563EB;}
+.wh-detail-actions .edit{color:#173D5B;}
 .wh-detail-actions .edit:hover{text-decoration:underline;}
 .wh-detail-actions .del{color:#E5484D;}
 .wh-detail-actions .del:hover{text-decoration:underline;}
-.wh-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px 26px;margin-top:12px;font-size:12.5px;color:#4E5969;line-height:1.7;}
-.wh-detail-meta .k{color:#9AA1AB;}
-.wh-detail-meta .dept{display:inline-block;background:#EFF4FF;color:#3B6FE0;border-radius:4px;padding:0 6px;font-size:11px;line-height:19px;margin-left:2px;}
-.wh-staff{background:#fff;border:1px solid #EDEFF3;border-radius:6px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
-.wh-staff-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #F1F3F6;flex-shrink:0;}
-.wh-staff-head .t{font-size:13px;font-weight:500;color:#1F2329;}
-.wh-staff-head .h{font-size:11.5px;color:#9AA1AB;}
+.wh-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px 26px;margin-top:12px;font-size:12.5px;color:#5B6272;line-height:1.7;}
+.wh-detail-meta .k{color:#A0A6B0;}
+.wh-detail-meta .dept{display:inline-block;background:#EEF6FB;color:#3B6FE0;border-radius:4px;padding:0 6px;font-size:11px;line-height:19px;margin-left:2px;}
+.wh-staff{background:#fff;border:1px solid #EEF0F4;border-radius:6px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+.wh-staff-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #F4F5F8;flex-shrink:0;}
+.wh-staff-head .t{font-size:13px;font-weight:500;color:#1A1A2E;}
+.wh-staff-head .h{font-size:11.5px;color:#A0A6B0;}
 .wh-staff-body{flex:1;min-height:0;overflow:auto;}
 .wh-staff-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;}
-.wh-staff-tbl th{background:#fff;color:#5C6370;font-size:12.5px;font-weight:400;text-align:left;padding:12px 18px;border-bottom:1px solid #F1F3F6;position:sticky;top:0;z-index:1;white-space:nowrap;}
-.wh-staff-tbl td{padding:15px 18px;border-bottom:1px solid #F5F6F8;color:#1F2329;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wh-staff-tbl th{background:#fff;color:#6B7280;font-size:12.5px;font-weight:400;text-align:left;padding:12px 18px;border-bottom:1px solid #F4F5F8;position:sticky;top:0;z-index:1;white-space:nowrap;}
+.wh-staff-tbl td{padding:15px 18px;border-bottom:1px solid #F6F7FA;color:#1A1A2E;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .wh-staff-tbl tbody tr:hover td{background:#FAFCFF;}
 .wh-staff-tbl td.op{white-space:nowrap;overflow:visible;}
-.wh-op-link{font-size:12.5px;cursor:pointer;color:#2563EB;}
+.wh-op-link{font-size:12.5px;cursor:pointer;color:#173D5B;}
 .wh-op-link:hover{text-decoration:underline;}
 .wh-op-link.danger{color:#E5484D;}
-.wh-state-on{color:#12945B;font-size:12.5px;}
-.wh-state-off{color:#9AA1AB;font-size:12.5px;}
+.wh-state-on{color:#0E9F6E;font-size:12.5px;}
+.wh-state-off{color:#A0A6B0;font-size:12.5px;}
 /* AI识别开关 */
-.ai-sw-wrap{display:inline-flex;align-items:center;gap:7px;padding-right:14px;margin-right:2px;border-right:1px solid #EDEFF3;}
-.ai-sw-label{font-size:12.5px;color:#4E5969;white-space:nowrap;}
-.ai-sw-state{font-size:11.5px;color:#9AA1AB;white-space:nowrap;min-width:44px;}
-.ai-sw-state.on{color:#2563EB;}
+.ai-sw-wrap{display:inline-flex;align-items:center;gap:7px;padding-right:14px;margin-right:2px;border-right:1px solid #EEF0F4;}
+.ai-sw-label{font-size:12.5px;color:#5B6272;white-space:nowrap;}
+.ai-sw-state{font-size:11.5px;color:#A0A6B0;white-space:nowrap;min-width:44px;}
+.ai-sw-state.on{color:#173D5B;}
 .ai-sw{position:relative;display:inline-block;width:34px;height:18px;flex-shrink:0;cursor:pointer;margin:0;}
 .ai-sw input{display:none;}
-.ai-sw-slider{position:absolute;inset:0;background:#D9DDE3;border-radius:9px;transition:background .18s;}
+.ai-sw-slider{position:absolute;inset:0;background:#DDE1E7;border-radius:9px;transition:background .18s;}
 .ai-sw-slider::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.18);transition:transform .18s;}
-.ai-sw input:checked + .ai-sw-slider{background:#2563EB;}
+.ai-sw input:checked + .ai-sw-slider{background:#173D5B;}
 .ai-sw input:checked + .ai-sw-slider::after{transform:translateX(16px);}
-.ai-sync-link{font-size:11.5px;color:#2563EB;text-decoration:none;white-space:nowrap;padding:2px 6px;border-radius:4px;background:#EFF4FF;}
+.ai-sync-link{font-size:11.5px;color:#173D5B;text-decoration:none;white-space:nowrap;padding:2px 6px;border-radius:4px;background:#EEF6FB;}
 .ai-sync-link:hover{background:#E0EBFF;}
 @media (max-width:1400px){.lp-stats{grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media (max-width:1440px){.tn-search{display:none;}}
+
+/* 打包池表格：所有单元格默认不换行（打包要求列除外） */
+#orderPackPoolScroller > .data-table td { white-space: nowrap; }
+#orderPackPoolScroller > .data-table td[style*="text-overflow"] { white-space: nowrap; }
+#orderPackPoolScroller > .data-table td.sup-cell { white-space: normal; width: 330px; min-width: 330px; max-width: 330px; }
+#orderPackPoolScroller > .data-table td.sup-cell > div { width: 306px; min-width: 306px; }
+
+/* ===== 打包管理列表：表头吸顶 + 滚动条美化 ===== */
+/* 打包池：复选框 + 海鸥订单号 左侧冻结 */
+#orderPackPoolScroller > .data-table thead th.pk-frz-1,
+#orderPackPoolScroller > .data-table thead th.pk-frz-2 {
+  position: sticky; z-index: 7; background: #F7F8FA;
+}
+#orderPackPoolScroller > .data-table thead th.pk-frz-1 { left: 0; }
+#orderPackPoolScroller > .data-table thead th.pk-frz-2 { left: 37px; box-shadow: 6px 0 8px -6px rgba(15,23,42,.14); }
+
+#orderPackPoolScroller > .data-table tbody td.pk-frz-1,
+#orderPackPoolScroller > .data-table tbody td.pk-frz-2 {
+  position: sticky; z-index: 3; background: #fff;
+}
+#orderPackPoolScroller > .data-table tbody td.pk-frz-1 { left: 0; }
+#orderPackPoolScroller > .data-table tbody td.pk-frz-2 {
+  left: 37px; box-shadow: 6px 0 8px -6px rgba(15,23,42,.12);
+  border-right: 1px solid var(--border-light);
+}
+#orderPackPoolScroller > .data-table tbody tr:hover td.pk-frz-1,
+#orderPackPoolScroller > .data-table tbody tr:hover td.pk-frz-2 { background: #FAFBFC; }
+
+/* 打包池：操作列冻结（横向滚动时始终贴右） */
+#orderPackPoolScroller > .data-table thead th:last-child {
+  position: sticky; right: 0; z-index: 6;
+  background: #F7F8FA;
+  box-shadow: -6px 0 8px -6px rgba(15,23,42,.14);
+  border-left: 1px solid var(--border);
+}
+#orderPackPoolScroller > .data-table tbody td:last-child {
+  position: sticky; right: 0; z-index: 2;
+  background: #fff;
+  box-shadow: -6px 0 8px -6px rgba(15,23,42,.12);
+  border-left: 1px solid var(--border-light);
+}
+#orderPackPoolScroller > .data-table tbody tr:hover td:last-child { background: #FAFBFC; }
+
+/* 打包池：滚动区高度 = 表头 + 10 行左右，横向滚动条始终可见 */
+#orderPackPoolWrap { max-height: none !important; overflow: hidden; }
+#orderPackPoolScroller { max-height: calc(10 * 58px + 34px); overflow-y: auto; }
+#orderPackPoolScroller { overflow-x: auto; }
+#orderPackPoolScroller > .data-table thead th { position: sticky; top: 0; z-index: 3; background: #F7F8FA; }
+#orderPackPoolWrap::-webkit-scrollbar { width: 8px; height: 10px; }
+#orderPackPoolWrap::-webkit-scrollbar-thumb { background: #C9D0DA; border-radius: 5px; }
+#orderPackPoolWrap::-webkit-scrollbar-thumb:hover { background: #A9B3C0; }
+#orderPackPoolWrap::-webkit-scrollbar-track { background: #F3F4F6; }
+
+/* ===== 打包完成：耗材登记（分段按钮 / 纸箱格） ===== */
+.pk-seg { display:inline-flex; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; flex-shrink:0; }
+.pk-seg-btn { min-width:52px; height:30px; padding:0 14px; border:none; background:var(--card); color:var(--text-secondary);
+  font-size:12px; font-family:inherit; cursor:pointer; outline:none; transition:background .15s,color .15s; }
+.pk-seg-btn + .pk-seg-btn { border-left:1px solid var(--border); }
+.pk-seg-btn.active { background:var(--primary-light); color:var(--primary); font-weight:600; }
+.pk-box-cell { position:relative; border:1px solid var(--border); border-radius:var(--radius-md); padding:8px 6px 6px; text-align:center;
+  cursor:pointer; background:var(--card); transition:border-color .15s, background .15s; user-select:none; }
+.pk-box-cell:hover { border-color:var(--primary); }
+.pk-box-cell.on { border-color:var(--primary); background:var(--primary-light); }
+.pk-box-cell .pk-box-spec { font-size:11.5px; color:var(--text); line-height:1.2; white-space:nowrap; }
+.pk-box-cell.on .pk-box-spec { color:var(--primary); }
+.pk-box-cell .pk-box-qty { font-size:10px; color:var(--text-muted); margin-top:2px; height:14px; }
+.pk-box-cell.on .pk-box-qty { color:var(--primary); }
+.pk-box-cell .pk-box-step { display:none; align-items:center; justify-content:center; gap:4px; margin-top:3px; }
+.pk-box-cell.on .pk-box-step { display:flex; }
+.pk-box-step button { width:18px; height:18px; border:1px solid var(--primary); background:var(--card); border-radius:var(--radius-xs);
+  color:var(--primary); font-size:12px; line-height:1; cursor:pointer; padding:0; font-family:inherit; }
+.pk-box-step span { font-size:11px; color:var(--primary); min-width:14px; }
+
+/* ===== 打包完成：图片上传框（主色浅色版） ===== */
+.pk-up-box { display:flex; align-items:center; gap:10px; width:100%; box-sizing:border-box;
+  padding:14px 16px; border:1px dashed var(--primary); border-radius:var(--radius-md); background:var(--primary-light);
+  cursor:pointer; transition:border-color .15s, background .15s, box-shadow .15s; }
+.pk-up-box:hover { border-color:var(--primary-dark); background:var(--primary-light); box-shadow:0 0 0 3px rgba(37,99,235,.07); }
+.pk-up-box:active { background:var(--primary-light); }
+.pk-up-ico { width:22px; height:22px; flex-shrink:0; color:var(--primary); }
+.pk-up-t1 { font-size:12.5px; color:var(--text); }
+.pk-up-t2 { font-size:11px; color:var(--text-muted); }
+.pk-up-thumb { position:relative; display:inline-flex; }
+.pk-up-thumb img { width:52px; height:52px; object-fit:cover; border-radius:var(--radius-sm); border:1px solid var(--border); display:block; }
+.pk-up-del { position:absolute; right:-5px; top:-5px; width:15px; height:15px; border-radius:50%; background:var(--danger);
+  color:#fff; font-size:11px; line-height:15px; text-align:center; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -8039,7 +8128,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
             <button class="btn btn-sm" onclick="showToast('导出成功！')" style="border:1px solid var(--border);"><svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 导出</button>
           </div>
         </div>
-        <div class="data-table-wrap"><div style="overflow-x:auto;"><table class="data-table data-table--compact" style="min-width:1280px;"><thead><tr><th style="width:26px;"><input type="checkbox" onclick="toggleAllPackCheckboxes(this)" title="全选"></th><th>海鸥订单号</th><th>类型</th><th>仓库</th><th>活动</th><th>海鸥ID</th><th>状态</th><th>国家</th><th>线路</th><th>分包</th><th>打包员</th><th>分配时间</th><th>打木箱</th><th>打包要求</th><th>海鸥状态</th><th>创建时间</th><th>完成时间</th><th>操作</th></tr></thead><tbody id="orderPackPoolList"></tbody></table></div></div>
+        <div class="data-table-wrap" id="orderPackPoolWrap" style="max-height:calc(100vh - 290px);"><div id="orderPackPoolScroller" class="tbl-scroll-x" style="overflow-x:auto;"><table class="data-table data-table--compact" style="min-width:1950px;"><thead><tr><th class="pk-frz-1" style="width:37px;min-width:37px;padding-left:6px;padding-right:6px;"><input type="checkbox" onclick="toggleAllPackCheckboxes(this)" title="全选"></th><th class="pk-frz-2" style="width:120px;min-width:120px;">海鸥订单号</th><th style="width:80px;min-width:80px;">海鸥ID</th><th style="width:80px;min-width:80px;">状态</th><th>集包类型</th><th style="width:60px;">国家</th><th style="width:110px;">线路</th><th style="width:70px;">认领人</th><th style="width:70px;">打包员</th><th style="width:120px;">分配时间</th><th style="width:60px;">打木箱</th><th style="width:140px;">客服备注</th><th style="width:200px;min-width:200px;max-width:200px;">打包要求</th><th style="width:330px;min-width:330px;max-width:330px;">打包耗材</th><th>创建时间</th><th style="width:150px;min-width:150px;">所属公司</th><th>完成时间</th><th style="width:110px;min-width:110px;">操作</th></tr></thead><tbody id="orderPackPoolList"></tbody></table></div><div id="orderPackPoolPager"></div></div>
       </div>
     </div>
 
@@ -8080,7 +8169,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
     <div class="modal-overlay" id="packStartModal" style="z-index:2100;"><div class="modal" style="width:560px;max-height:84vh;overflow-y:auto;">
       <h3 id="packStartTitle">开始打包</h3>
       <button type="button" class="modal-close-x" onclick="hidePackStart()" title="关闭" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-      <div style="margin-bottom:8px;font-size:12px;color:var(--text-secondary);" id="packStartInfo"></div>
+      <div style="display:none;margin-bottom:8px;font-size:12px;color:var(--text-secondary);" id="packStartInfo"></div>
       <div id="packStartAddGoodsArea" style="display:none;margin-bottom:10px;padding:10px 12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;">
         <div style="font-size:11px;font-weight:600;color:#9A3412;margin-bottom:6px;display:flex;align-items:center;gap:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>加货单</div>
         <div style="font-size:12px;color:#7C2D12;margin-bottom:6px;">加货单号：<b id="packStartAddGoodsXy" style="color:#9A3412;">&#8212;</b></div>
@@ -8095,14 +8184,111 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
         </div>
         <div id="packStartParcelList" style="border:1px solid var(--border);border-radius:8px;padding:8px;background:#FBFDFF;max-height:332px;overflow-y:auto;margin-bottom:12px;"></div>
       </div>
-      <!-- 打包完成：按箱（箱号 + 箱内物品） -->
-      <div id="packStartBoxArea">
-        <div id="pkgFineTip" class="pkg-fine-tip" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>精细装箱已开启：新增箱号时需按物品逐件勾选，箱内件数与包裹明细一致后提交。</span></div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-          <span style="font-size:13px;font-weight:600;">打包箱数 <span id="packStartBoxTotal" style="color:var(--text-muted);font-weight:600;">共 0</span></span>
-          <button class="btn btn-primary btn-sm" onclick="openPackBoxModal(-1)" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;"><svg style="width:12px;height:12px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增箱号</button>
+      <!-- 打包完成：装箱明细已移除，箱数统一由「纸箱规格」维护 -->
+      <div id="packStartBoxArea" style="display:none;">
+        <div id="pkgFineTip" class="pkg-fine-tip" style="display:none;"></div>
+        <div id="packStartBoxList" style="display:none;"></div>
+      </div>
+      <!-- ===== 打包完成：耗材与工时登记 ===== -->
+      <div id="packDoneSupplies" style="margin-bottom:12px;">
+        <!-- 纸箱规格（可多选，可填数量） -->
+        <div style="font-size:12px;font-weight:600;margin-bottom:6px;">纸箱规格 <span style="color:var(--danger);">*</span> <span style="font-size:10px;color:var(--text-muted);font-weight:400;">可多选</span></div>
+        <div id="packDoneBoxGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px;"></div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">合计 <span id="packDoneBoxSum" style="font-weight:700;color:#166534;">0</span> 箱</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px;">胶带（卷）<span style="color:var(--danger);">*</span></div>
+            <input type="number" min="0" id="packDoneTape" value="0" oninput="packDoneRecalc()" style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px;">长护角条（条）<span style="color:var(--danger);">*</span></div>
+            <input type="number" min="0" id="packDoneCorner" value="0" oninput="packDoneRecalc()" style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+          </div>
         </div>
-        <div id="packStartBoxList" style="border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px;"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px;">贴标（张）<span style="color:var(--danger);">*</span></div>
+            <input type="number" min="0" id="packDoneLabel" value="0" oninput="packDoneRecalc()" style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px;">工时（分钟）<span style="color:var(--danger);">*</span></div>
+            <input type="number" min="0" id="packDoneMinutes" value="0" oninput="packDoneRecalc()" style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+          </div>
+        </div>
+
+        <!-- 木箱/木托：切换「长宽高」「合页」显隐 -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:600;">木箱/木托<span style="color:var(--danger);">*</span></span>
+          <div class="pk-seg" id="packDoneWoodSeg" style="margin-left:auto;">
+            <button type="button" class="pk-seg-btn active" data-val="否" onclick="setPackDoneWood('否')">不使用</button>
+            <button type="button" class="pk-seg-btn" data-val="是" onclick="setPackDoneWood('是')">使用</button>
+          </div>
+        </div>
+
+        <div id="packDoneWoodExtra" style="display:none;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:600;white-space:nowrap;">尺寸</span>
+            <span style="font-size:11px;color:var(--text-muted);">长</span>
+            <input type="number" min="0" id="packDoneWoodL" value="0" placeholder="0" style="width:64px;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+            <span style="font-size:11px;color:var(--text-muted);">cm</span>
+            <span style="font-size:11px;color:var(--text-muted);">宽</span>
+            <input type="number" min="0" id="packDoneWoodW" value="0" placeholder="0" style="width:64px;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+            <span style="font-size:11px;color:var(--text-muted);">cm</span>
+            <span style="font-size:11px;color:var(--text-muted);">高</span>
+            <input type="number" min="0" id="packDoneWoodH" value="0" placeholder="0" style="width:64px;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+            <span style="font-size:11px;color:var(--text-muted);">cm</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px;">合页（个）<span style="color:var(--danger);">*</span></div>
+            <input type="number" min="0" id="packDoneHinge" value="0" oninput="packDoneRecalc()" style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;">
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:600;">客户原因封箱后拆箱分拣<span style="color:var(--danger);">*</span></span>
+          <div class="pk-seg" id="packDoneReopenSeg" style="margin-left:auto;">
+            <button type="button" class="pk-seg-btn active" data-val="否" onclick="setPackDoneSeg('packDoneReopenSeg','否')">否</button>
+            <button type="button" class="pk-seg-btn" data-val="是" onclick="setPackDoneSeg('packDoneReopenSeg','是')">是</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:600;">是否租用叉车<span style="color:var(--danger);">*</span></span>
+          <div class="pk-seg" id="packDoneForkliftSeg" style="margin-left:auto;">
+            <button type="button" class="pk-seg-btn active" data-val="否" onclick="setPackDoneSeg('packDoneForkliftSeg','否')">否</button>
+            <button type="button" class="pk-seg-btn" data-val="是" onclick="setPackDoneSeg('packDoneForkliftSeg','是')">是</button>
+          </div>
+        </div>
+
+        <!-- 装箱图片 -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px;">装箱图片 <span style="color:var(--danger);">*</span></div>
+          <div id="packDonePackPhotoPrev" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;"></div>
+          <label for="packDonePackPhotoInput" class="pk-up-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pk-up-ico"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span style="display:flex;flex-direction:column;gap:2px;">
+              <span class="pk-up-t1">点击上传装箱图片</span>
+              <span class="pk-up-t2">支持 JPG/PNG</span>
+            </span>
+          </label>
+          <input type="file" id="packDonePackPhotoInput" accept="image/jpeg,image/png" multiple style="display:none;" onchange="packDonePhotoChange(this,'pack')">
+        </div>
+
+        <!-- 封箱图片 -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px;">封箱图片 <span style="color:var(--danger);">*</span></div>
+          <div id="packDoneSealPhotoPrev" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;"></div>
+          <label for="packDoneSealPhotoInput" class="pk-up-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pk-up-ico"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span style="display:flex;flex-direction:column;gap:2px;">
+              <span class="pk-up-t1">点击上传封箱图片</span>
+              <span class="pk-up-t2">支持 JPG/PNG</span>
+            </span>
+          </label>
+          <input type="file" id="packDoneSealPhotoInput" accept="image/jpeg,image/png" multiple style="display:none;" onchange="packDonePhotoChange(this,'seal')">
+        </div>
       </div>
       <div id="packStartReasonWrap" style="margin-bottom:12px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">完成说明 <span style="color:var(--danger);">*</span></label><textarea id="packStartReason" placeholder="请填写完成说明，如：外箱已加固，封箱完整，标签清晰，可进入出库交接。" style="width:100%;height:70px;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;resize:vertical;font-family:inherit;"></textarea></div>
       <div id="packStartFooter" style="position:sticky;bottom:-24px;z-index:6;display:flex;gap:8px;justify-content:flex-end;align-items:center;margin:10px -24px -24px;padding:12px 24px 14px;background:var(--card);border-top:1px solid var(--border-light);border-radius:0 0 var(--radius-lg) var(--radius-lg);"><span id="packStartAiHint" style="margin-right:auto;font-size:11px;color:#D97706;font-weight:600;"></span><button class="btn btn-sm" onclick="openPackImgDownload()" title="下载本单打包相关图片" style="border:1px solid var(--border);display:inline-flex;align-items:center;gap:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>下载</button><button class="btn btn-sm" onclick="hidePackStart()">取消</button><button class="btn btn-sm" id="packStartAiBtn" onclick="triggerParcelAiRecognize()" style="display:none;align-items:center;gap:4px;border:1px solid var(--primary);color:var(--primary);background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>AI识别</button><button class="btn btn-primary btn-sm" id="packStartSubmitBtn" onclick="submitPackStart()">确认提交</button></div>
@@ -24864,7 +25050,7 @@ function renderOrderVoidList() {
         '<td rowspan="'+n+'">'+(o.voidOperator||'')+'</td><td rowspan="'+n+'">'+(o.createdAt||'')+'</td><td rowspan="'+n+'">'+(o.voidAt||'')+'</td>'+
         '<td rowspan="'+n+'" style="white-space:nowrap;"><button class="btn btn-sm btn-primary" onclick="restoreFromVoid('+o.id+')">恢复</button> <button class="btn btn-sm" onclick="deleteFromVoid('+o.id+')">删除</button></td></tr>';
       }
-      return '<tr><td style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td></tr>';
+      return '<tr><td class="pk-frz-1"></td><td class="pk-frz-2" style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td><td colspan="16"></td></tr>';
     });
   }).join('');
   document.getElementById('orderVoidList').innerHTML = html || '<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:30px;">暂无作废工单</td></tr>';
@@ -25625,7 +25811,6 @@ function showOrderPkgDetail(id) {
       // 顶部：海鸥订单号 + 状态
       '<div class="pkg-top-head">'+
         '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">'+
-          '<span class="pkg-top-xy" title="'+showXy+'">'+showXy+'</span>'+
           (o.splitNo ?
             '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:#E7F3FB;border:1px solid #A7F3D0;border-radius:12px;font-size:11px;color:#173D5B;font-weight:600;white-space:nowrap;flex-shrink:0;">'+
               '<svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'+
@@ -25713,7 +25898,7 @@ function showOrderPkgDetail(id) {
       '<div class="sub-tab-bar" id="pkgDetailTabBar" style="margin:18px 0 12px;">'+
         '<span class="sub-tab-item" onclick="switchPkgDetailTab(\'customer\',this)">客户要求</span>'+
         '<span class="sub-tab-item active" onclick="switchPkgDetailTab(\'package\',this)">包裹清单</span>'+
-        '<span class="sub-tab-item" onclick="switchPkgDetailTab(\'packing\',this)">打包明细</span>'+
+
         '<span class="sub-tab-item" onclick="switchPkgDetailTab(\'flow\',this)">流转节点</span>'+
         '<span class="sub-tab-item" onclick="switchPkgDetailTab(\'log\',this)">操作日志</span>'+
         '<span class="sub-tab-item" onclick="switchPkgDetailTab(\'finance\',this)">财务明细</span>'+
@@ -25721,8 +25906,7 @@ function showOrderPkgDetail(id) {
       '<div id="pkgDetailTabContent" class="pkg-detail-tab-content"></div>'+
       // 财务明细：核款记录 + 收款记录（restructurePkgDetail 会自动移入 data-panel="finance"）
       buildPkgFinanceSecHtml(o)+
-      // 打包明细：按箱的装箱清单（restructurePkgDetail 会自动移入 data-panel="packing"）
-      buildPkgPackingSecHtml(o)+
+      // 打包明细已移除（耗材与工时登记改到「流转节点 · 打包」节点展示）
       // 客户要求
       '<div data-sec="customer" style="font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;">'+
         '<svg class="ico" style="width:15px;height:15px;color:var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'+
@@ -26918,6 +27102,330 @@ function pkgFlowTypeText(o) {
   return (o.type === '拼团' || o.type === '普通') ? '常规' : (o.type || '—');
 }
 // 节点明细 HTML
+
+// ===== 流转节点 · 打包节点：耗材与工时登记（只读展示） =====
+// ===== 流转节点 · 打包节点：耗材与工时登记（可填写，样式对齐 H5 打包完成弹窗） =====
+var PKG_SUP_BOX_SPECS = ['25×25×25','40×30×30','40×40×40','50×35×30','50×40×40','60×40×40','60×50×40','60×50×50','70×50×50'];
+
+function pkgSupState(o) {
+  if (!o.packSupForm) {
+    var sup = o.packDoneSupplies || {};
+    var qty = {};
+    (sup.boxes || []).forEach(function(b){ qty[b.spec] = b.qty; });
+    o.packSupForm = {
+      qty: qty,
+      tape: (sup.tape != null ? sup.tape : ''),
+      corner: (sup.corner != null ? sup.corner : ''),
+      label: (sup.label != null ? sup.label : ''),
+      minutes: (sup.minutes != null ? sup.minutes : ''),
+      wood: sup.wood || '否',
+      lwh: sup.woodLWH ? sup.woodLWH.slice() : ['', '', ''],
+      hinge: (sup.hinge != null && sup.hinge !== 0) ? sup.hinge : '',
+      reopenSort: sup.reopenSort || '否',
+      forklift: sup.forklift || '否',
+      photos: {
+        pack: (o.packDonePhotos && o.packDonePhotos.pack ? o.packDonePhotos.pack.slice() : []),
+        seal: (o.packDonePhotos && o.packDonePhotos.seal ? o.packDonePhotos.seal.slice() : [])
+      }
+    };
+  }
+  return o.packSupForm;
+}
+function pkgSupTotal(o) {
+  var st = pkgSupState(o), t = 0;
+  Object.keys(st.qty).forEach(function(k){ t += (st.qty[k] || 0); });
+  return t;
+}
+function pkgSupBoxClick(oid, spec) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  var st = pkgSupState(o);
+  if (!st.qty[spec]) st.qty[spec] = 1; else delete st.qty[spec];
+  pkgSupMarkDirty(oid); pkgSupRefresh(oid);
+}
+function pkgSupBoxStep(oid, spec, d) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  var st = pkgSupState(o);
+  var v = (st.qty[spec] || 0) + d;
+  if (v <= 0) delete st.qty[spec]; else st.qty[spec] = v;
+  pkgSupMarkDirty(oid); pkgSupRefresh(oid);
+}
+function pkgSupSetWood(oid, v) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  pkgSupState(o).wood = v;
+  pkgSupMarkDirty(oid); pkgSupRefresh(oid);
+}
+function pkgSupSetYN(oid, key, v) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  pkgSupState(o)[key] = v;
+  pkgSupMarkDirty(oid); pkgSupRefresh(oid);
+}
+function pkgSupSetNum(oid, key, v) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  pkgSupState(o)[key] = (v === '' ? '' : Number(v));
+  pkgSupMarkDirty(oid);
+}
+function pkgSupSetLWH(oid, i, v) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  pkgSupState(o).lwh[i] = (v === '' ? '' : Number(v));
+  pkgSupMarkDirty(oid);
+}
+function pkgSupRefresh(oid) {
+  var box = document.getElementById('pkgFlowDetail_' + oid);
+  if (!box) return;
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  // 只重绘底部耗材区，避免整块闪烁
+  var area = box.querySelector('#pkgSupArea_' + oid);
+  if (area) area.innerHTML = pkgSupInnerHtml(o);
+}
+
+function pkgSupSegHtml(oid, cur, opts, onclickFn) {
+  return '<div class="pk-seg" style="margin-left:auto;">'
+    + opts.map(function(op){
+        return '<button type="button" class="pk-seg-btn' + (cur === op ? ' active' : '') + '" '
+          + 'onclick="' + onclickFn + '(\'' + oid + '\',\'' + op + '\')">'
+          + (op === '否' ? (opts.length === 2 && opts[0] === '否' && opts[1] === '是' ? '否' : op) : op)
+          + '</button>';
+      }).join('')
+    + '</div>';
+}
+
+function pkgSupInnerHtml(o) {
+  var oid = o.id;
+  var st = pkgSupState(o);
+  var isWood = st.wood === '是';
+  var total = pkgSupTotal(o);
+
+  var h = '';
+
+  // 纸箱规格九宫格
+  h += '<div style="font-size:12px;font-weight:600;margin-bottom:6px;">纸箱规格 <span style="color:var(--danger);">*</span>'
+    + '<span style="font-size:11px;color:var(--text-muted);font-weight:400;margin-left:4px;">可多选</span></div>';
+  h += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">';
+  PKG_SUP_BOX_SPECS.forEach(function(sp){
+    var q = st.qty[sp] || 0;
+    var on = q > 0;
+    h += '<div onclick="pkgSupBoxClick(' + oid + ',\'' + sp + '\')" '
+      + 'style="border:1.5px solid ' + (on ? 'var(--primary)' : 'var(--border)') + ';background:' + (on ? 'var(--primary-light)' : '#fff') + ';'
+      + 'border-radius:8px;padding:8px 2px;text-align:center;cursor:pointer;user-select:none;">'
+      + '<div style="font-size:12px;color:' + (on ? 'var(--primary)' : 'var(--text)') + ';white-space:nowrap;">' + sp + '</div>'
+      + (on
+          ? '<div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;" onclick="event.stopPropagation()">'
+            + '<button type="button" onclick="pkgSupBoxStep(' + oid + ',\'' + sp + '\',-1)" style="width:17px;height:17px;border:1px solid var(--border);background:#fff;border-radius:4px;color:var(--primary);font-size:11px;line-height:1;cursor:pointer;padding:0;">−</button>'
+            + '<span style="font-size:11px;font-weight:700;color:var(--primary);min-width:12px;">' + q + '</span>'
+            + '<button type="button" onclick="pkgSupBoxStep(' + oid + ',\'' + sp + '\',1)" style="width:17px;height:17px;border:1px solid var(--border);background:#fff;border-radius:4px;color:var(--primary);font-size:11px;line-height:1;cursor:pointer;padding:0;">+</button>'
+            + '</div>'
+          : '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">—</div>')
+      + '</div>';
+  });
+  h += '</div>';
+  h += '<div id="pkgSupSum_' + oid + '" style="font-size:12px;color:var(--primary);margin:8px 0 12px;">合计 ' + total + ' 箱</div>';
+
+  // 胶带 / 长护角条
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">'
+    + pkgSupNumField('胶带（卷）', oid, 'tape', st.tape)
+    + pkgSupNumField('长护角条（条）', oid, 'corner', st.corner)
+    + '</div>';
+  // 贴标 / 工时
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">'
+    + pkgSupNumField('贴标（张）', oid, 'label', st.label)
+    + pkgSupNumField('工时（分钟）', oid, 'minutes', st.minutes)
+    + '</div>';
+
+  // 木箱/木托
+  h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">'
+    + '<span style="font-size:12px;font-weight:600;">木箱/木托 <span style="color:var(--danger);">*</span></span>'
+    + '<div class="pk-seg" style="margin-left:auto;">'
+    +   '<button type="button" class="pk-seg-btn' + (st.wood === '否' ? ' active' : '') + '" onclick="pkgSupSetWood(' + oid + ',\'否\')">不使用</button>'
+    +   '<button type="button" class="pk-seg-btn' + (st.wood === '是' ? ' active' : '') + '" onclick="pkgSupSetWood(' + oid + ',\'是\')">使用</button>'
+    + '</div></div>';
+
+  // 长宽高 + 合页（仅使用木箱时显示）
+  if (isWood) {
+    h += '<div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;">'
+      + '<span style="font-size:12px;color:var(--text-secondary);">长</span>'
+      + pkgSupDimInput(oid, 0, st.lwh[0], '')
+      + '<span style="font-size:11px;color:var(--text-muted);">cm</span>'
+      + '<span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">宽</span>'
+      + pkgSupDimInput(oid, 1, st.lwh[1], '')
+      + '<span style="font-size:11px;color:var(--text-muted);">cm</span>'
+      + '<span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">高</span>'
+      + pkgSupDimInput(oid, 2, st.lwh[2], '')
+      + '<span style="font-size:11px;color:var(--text-muted);">cm</span>'
+      + '</div>';
+    h += '<div style="margin-bottom:10px;">'
+      + '<div style="font-size:12px;font-weight:600;margin-bottom:4px;">合页（个）<span style="color:var(--danger);">*</span></div>'
+      + '<input type="number" min="0" value="' + (st.hinge === '' ? '' : st.hinge) + '" placeholder="0" '
+      + 'oninput="pkgSupSetNum(' + oid + ',\'hinge\',this.value)" '
+      + 'style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;">'
+      + '</div>';
+  }
+
+  // 拆箱分拣 / 叉车
+  h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">'
+    + '<span style="font-size:12px;font-weight:600;">客户原因封箱后拆箱分拣 <span style="color:var(--danger);">*</span></span>'
+    + '<div class="pk-seg" style="margin-left:auto;">'
+    +   '<button type="button" class="pk-seg-btn' + (st.reopenSort === '否' ? ' active' : '') + '" onclick="pkgSupSetYN(' + oid + ',\'reopenSort\',\'否\')">否</button>'
+    +   '<button type="button" class="pk-seg-btn' + (st.reopenSort === '是' ? ' active' : '') + '" onclick="pkgSupSetYN(' + oid + ',\'reopenSort\',\'是\')">是</button>'
+    + '</div></div>';
+  h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">'
+    + '<span style="font-size:12px;font-weight:600;">租用叉车 <span style="color:var(--danger);">*</span></span>'
+    + '<div class="pk-seg" style="margin-left:auto;">'
+    +   '<button type="button" class="pk-seg-btn' + (st.forklift === '否' ? ' active' : '') + '" onclick="pkgSupSetYN(' + oid + ',\'forklift\',\'否\')">否</button>'
+    +   '<button type="button" class="pk-seg-btn' + (st.forklift === '是' ? ' active' : '') + '" onclick="pkgSupSetYN(' + oid + ',\'forklift\',\'是\')">是</button>'
+    + '</div></div>';
+
+  // 装箱图片上传
+  h += '<div style="margin-bottom:12px;">'
+    + '<div style="font-size:12px;font-weight:600;margin-bottom:5px;">装箱图片 <span style="color:var(--danger);">*</span></div>'
+    + pkgSupPhotoPrevHtml(oid, 'pack', st.photos.pack)
+    + '<label for="pkgSupPackInput_' + oid + '" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:14px 16px;border:1px dashed var(--primary);border-radius:var(--radius-md);background:var(--primary-light);cursor:pointer;">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0;color:var(--primary);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+    +   '<span style="display:flex;flex-direction:column;gap:2px;">'
+    +     '<span style="font-size:12.5px;font-weight:600;color:var(--text);">点击上传装箱图片</span>'
+    +     '<span style="font-size:11px;color:var(--text-muted);">支持 JPG/PNG</span>'
+    +   '</span>'
+    + '</label>'
+    + '<input type="file" id="pkgSupPackInput_' + oid + '" accept="image/jpeg,image/png" multiple style="display:none;" onchange="pkgSupPhotoChange(' + oid + ',\'pack\',this)">'
+    + '</div>';
+
+  // 封箱图片上传
+  h += '<div style="margin-bottom:4px;">'
+    + '<div style="font-size:12px;font-weight:600;margin-bottom:5px;">封箱图片 <span style="color:var(--danger);">*</span></div>'
+    + pkgSupPhotoPrevHtml(oid, 'seal', st.photos.seal)
+    + '<label for="pkgSupSealInput_' + oid + '" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:14px 16px;border:1px dashed var(--primary);border-radius:var(--radius-md);background:var(--primary-light);cursor:pointer;">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0;color:var(--primary);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+    +   '<span style="display:flex;flex-direction:column;gap:2px;">'
+    +     '<span style="font-size:12.5px;font-weight:600;color:var(--text);">点击上传封箱图片</span>'
+    +     '<span style="font-size:11px;color:var(--text-muted);">支持 JPG/PNG</span>'
+    +   '</span>'
+    + '</label>'
+    + '<input type="file" id="pkgSupSealInput_' + oid + '" accept="image/jpeg,image/png" multiple style="display:none;" onchange="pkgSupPhotoChange(' + oid + ',\'seal\',this)">'
+    + '</div>';
+
+  // 保存按钮（右侧对齐）
+  h += '<div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">'
+    + '<span id="pkgSupDirty_' + oid + '" style="font-size:11px;color:var(--warning);' + (o.packSupDirty ? '' : 'display:none;') + '">有未保存的修改</span>'
+    + '<button type="button" class="btn btn-primary btn-sm" onclick="pkgSupSave(' + oid + ')" style="display:inline-flex;align-items:center;gap:5px;padding:5px 14px;">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'
+    +   '保存'
+    + '</button>'
+    + '</div>';
+
+  return h;
+}
+
+// 保存耗材与工时登记到订单
+function pkgSupSave(oid) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  var st = pkgSupState(o);
+  var errs = [];
+  if (!pkgSupTotal(o)) errs.push('请选择纸箱规格并填写数量');
+  if (st.tape === '' || st.tape == null) errs.push('请填写胶带卷数');
+  if (st.corner === '' || st.corner == null) errs.push('请填写长护角条数量');
+  if (st.label === '' || st.label == null) errs.push('请填写贴标张数');
+  if (st.minutes === '' || st.minutes == null) errs.push('请填写工时');
+  if (st.wood === '是') {
+    if (!+st.lwh[0] || !+st.lwh[1] || !+st.lwh[2]) errs.push('使用木箱/木托时请填写长宽高');
+    if (st.hinge === '' || st.hinge == null) errs.push('使用木箱/木托时请填写合页数量');
+  }
+  if (!st.photos.pack.length) errs.push('请上传装箱图片');
+  if (!st.photos.seal.length) errs.push('请上传封箱图片');
+  if (errs.length) { alert(errs[0]); return; }
+
+  o.packDoneSupplies = pkgSupCollect(o);
+  o.packDonePhotos = {
+    pack: st.photos.pack.map(function(ph){ return { name: ph.name, url: ph.url }; }),
+    seal: st.photos.seal.map(function(ph){ return { name: ph.name, url: ph.url }; })
+  };
+  o.packSupDirty = false;
+  pkgSupRefresh(oid);
+  if (typeof showToast === 'function') showToast('耗材与工时登记已保存');
+}
+// 标记为有未保存修改
+function pkgSupMarkDirty(oid) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  o.packSupDirty = true;
+  var el = document.getElementById('pkgSupDirty_' + oid);
+  if (el) el.style.display = '';
+}
+
+// 图片预览条
+function pkgSupPhotoPrevHtml(oid, kind, list) {
+  if (!list || !list.length) return '<div style="display:none;"></div>';
+  return '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">'
+    + list.map(function(ph, i){
+        return '<span style="position:relative;display:inline-flex;">'
+          + '<img src="' + ph.url + '" title="' + ph.name + '" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border);display:block;">'
+          + '<span onclick="pkgSupDelPhoto(' + oid + ',\'' + kind + '\',' + i + ')" title="删除" style="position:absolute;right:-5px;top:-5px;width:15px;height:15px;border-radius:50%;background:var(--danger);color:#fff;font-size:11px;line-height:15px;text-align:center;cursor:pointer;">&#215;</span>'
+          + '</span>';
+      }).join('')
+    + '</div>';
+}
+// 上传
+function pkgSupPhotoChange(oid, kind, input) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o || !input.files || !input.files.length) return;
+  var st = pkgSupState(o);
+  Array.prototype.forEach.call(input.files, function(f){
+    if (!/^image\/(jpeg|png)$/.test(f.type)) return;
+    var rd = new FileReader();
+    rd.onload = function(ev){ st.photos[kind].push({ name: f.name, url: ev.target.result }); pkgSupMarkDirty(oid); pkgSupRefresh(oid); };
+    rd.readAsDataURL(f);
+  });
+  input.value = '';
+}
+// 删除
+function pkgSupDelPhoto(oid, kind, i) {
+  var o = orderPackages.find(function(x){ return x.id === oid; });
+  if (!o) return;
+  pkgSupState(o).photos[kind].splice(i, 1);
+  pkgSupMarkDirty(oid); pkgSupRefresh(oid);
+}
+
+function pkgSupNumField(label, oid, key, val) {
+  return '<div>'
+    + '<div style="font-size:12px;font-weight:600;margin-bottom:4px;">' + label + ' <span style="color:var(--danger);">*</span></div>'
+    + '<input type="number" min="0" value="' + (val === '' || val == null ? '' : val) + '" placeholder="0" '
+    + 'oninput="pkgSupSetNum(' + oid + ',\'' + key + '\',this.value)" '
+    + 'style="width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;">'
+    + '</div>';
+}
+function pkgSupDimInput(oid, i, val, ph) {
+  return '<input type="number" min="0" value="' + (val === '' || val == null ? '' : val) + '" placeholder="0" '
+    + 'oninput="pkgSupSetLWH(' + oid + ',' + i + ',this.value)" '
+    + 'style="width:56px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;">';
+}
+
+function pkgFlowSuppliesHtml(o) {
+  return '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">'
+    + '<div id="pkgSupArea_' + o.id + '">' + pkgSupInnerHtml(o) + '</div>'
+    + '</div>';
+}
+
+// 提交时收集表单数据
+function pkgSupCollect(o) {
+  var st = pkgSupState(o);
+  var boxes = [];
+  PKG_SUP_BOX_SPECS.forEach(function(sp){ if (st.qty[sp]) boxes.push({ spec: sp, qty: st.qty[sp] }); });
+  return {
+    boxes: boxes, boxTotal: pkgSupTotal(o),
+    tape: st.tape || 0, corner: st.corner || 0, label: st.label || 0, minutes: st.minutes || 0,
+    wood: st.wood,
+    woodLWH: st.wood === '是' ? [+st.lwh[0] || 0, +st.lwh[1] || 0, +st.lwh[2] || 0] : null,
+    hinge: st.wood === '是' ? (+st.hinge || 0) : 0,
+    reopenSort: st.reopenSort, forklift: st.forklift
+  };
+}
+
 function pkgFlowDetailHtml(o, key, state) {
   var due = (o.dueDate || '').replace('T', ' ');
   var oid = o.id;
@@ -27004,41 +27512,9 @@ function pkgFlowDetailHtml(o, key, state) {
         fShotGroup('装箱图片', 'load') + fShotGroup('封箱图片', 'seal') +
       '</div>' +
     '</div>';
-    // —— 打包明细列表（与「订单管理 · 打包明细」同口径：序号/箱号/长/宽/高/体积周长/体积/体积重/实重/密度）——
-    var fDetailSec = '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
-        '<span style="font-size:12px;font-weight:600;color:var(--text);">打包明细</span>' +
-        '<span style="font-size:11px;color:var(--text-muted);">共 ' + fBoxes.length + ' 箱</span>' +
-      '</div>' +
-      (fBoxes.length
-        ? '<div class="pkg-step-scroll"><table class="pkg-step-table"><thead><tr>' +
-          '<th style="text-align:center;">序号</th><th>箱号</th>' +
-          '<th style="text-align:right;" title="长（cm）">长</th>' +
-          '<th style="text-align:right;" title="宽（cm）">宽</th>' +
-          '<th style="text-align:right;" title="高（cm）">高</th>' +
-          '<th style="text-align:right;" title="体积周长（cm）＝ 长 ＋ 2×(宽 ＋ 高)">体积周长</th>' +
-          '<th style="text-align:right;" title="体积（m³）＝ 长×宽×高 ÷ 1000000">体积</th>' +
-          '<th style="text-align:right;" title="体积重（kg）＝ 长×宽×高 ÷ 6000">体积重</th>' +
-          '<th style="text-align:right;" title="实重（kg）">实重</th>' +
-          '<th style="text-align:right;" title="密度（kg/m³）＝ 实重 ÷ 体积">密度</th>' +
-          '</tr></thead><tbody>' +
-          fBoxes.map(function(b){
-            return '<tr>' +
-              '<td style="text-align:center;">' + b.idx + '</td>' +
-              '<td style="white-space:nowrap;font-weight:600;">' + b.boxNo + '</td>' +
-              '<td style="text-align:right;">' + b.length + '</td>' +
-              '<td style="text-align:right;">' + b.width + '</td>' +
-              '<td style="text-align:right;">' + b.height + '</td>' +
-              '<td style="text-align:right;">' + b.girth + '</td>' +
-              '<td style="text-align:right;">' + b.volume.toFixed(3) + '</td>' +
-              '<td style="text-align:right;">' + b.volWeight.toFixed(2) + '</td>' +
-              '<td style="text-align:right;">' + b.realWeight.toFixed(2) + '</td>' +
-              '<td style="text-align:right;">' + b.density.toFixed(1) + '</td>' +
-            '</tr>';
-          }).join('') + '</tbody></table></div>'
-        : '<div style="color:var(--text-muted);font-size:12px;padding:4px 0;">暂无打包明细</div>') +
-    '</div>';
-    return packBase + packReqRow + packNoteRow + fShotSec + fDetailSec;
+    // —— 耗材与工时登记（只读展示，来源于 H5「打包完成」提交的数据）——
+    var fSupSec = pkgFlowSuppliesHtml(o);
+    return packBase + packReqRow + packNoteRow + fShotSec + fSupSec;
   }
   if (key === 'split') {
     var spRes = o.splitResult || '';
@@ -28624,11 +29100,11 @@ function renderOrderQcList() {
           '<td rowspan="'+n+'">'+(o.haioId||'—')+'</td>'+
           '<td rowspan="'+n+'">'+orderPkgTypeTag(o)+'</td>'+ '<td rowspan="'+n+'">'+orderPkgWhTag(o)+'</td>'+
           '<td rowspan="'+n+'">'+country+'</td>'+
-          '<td rowspan="'+n+'">'+(o.route||'')+'</td>'+
+          '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.route||'')+'</td>'+
           '<td rowspan="'+n+'">'+(o.packer||o.assignee||'—')+'</td>'+
-          '<td rowspan="'+n+'">'+woodenBox+'</td>'+
+          '<td rowspan="'+n+'" style="white-space:nowrap;">'+woodenBox+'</td>'+
           '<td rowspan="'+n+'" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+demand+'</td>'+
-          '<td rowspan="'+n+'">'+haioStatus+'</td>'+
+          '<td rowspan="'+n+'" style="white-space:nowrap;">'+haioStatus+'</td>'+
           '<td rowspan="'+n+'">'+doneAt+'</td>'+
           '<td rowspan="'+n+'">'+(photos?('<span style="color:var(--primary);cursor:pointer;text-decoration:underline;" onclick="previewPackPhotos('+o.id+')">'+photos+'张</span>'):'—')+'</td>'+
           '<td rowspan="'+n+'">'+stTag+'</td>'+
@@ -30231,7 +30707,92 @@ function wrapMoreActions(actsHtml, uid) {
     '<span id="'+uid+'" style="display:none;position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);padding:4px 0;z-index:100;min-width:80px;white-space:nowrap;">'+hidden+'</span></span>';
 }
 
+// ===== 打包耗材列（列表页展示，格式：标签：数值 单位，两列排布） =====
+// ===== 所属公司（按订单归属稳定取值，非随机） =====
+var PKG_COMPANIES = ['虾远国际物流', '虾远海外仓', '虾远供应链', '派力仓事业部'];
+function pkgCompanyOf(o) {
+  if (o.company) return o.company;
+  if (!o.__company) {
+    // 用订单 id 做稳定散列，保证同一订单每次渲染结果一致
+    var seed = (o.id || 0) + (o.xy ? o.xy.length : 0);
+    o.__company = PKG_COMPANIES[Math.abs(seed) % PKG_COMPANIES.length];
+  }
+  return o.__company;
+}
+
+function pkgSuppliesCell(o) {
+  var sup = o && o.packDoneSupplies;
+  if (!sup || !sup.boxTotal) {
+    return '<span style="color:var(--text-muted);font-size:11px;">未登记</span>';
+  }
+  var isWood = sup.wood === '是';
+  var lwh = sup.woodLWH || [];
+  var items = [
+    ['纸箱', sup.boxTotal, '箱'],
+    ['胶带', sup.tape || 0, '卷'],
+    ['护角条', sup.corner || 0, '条'],
+    ['贴标', sup.label || 0, '张'],
+    ['工时', sup.minutes || 0, '分钟'],
+    ['木箱', isWood ? '使用' : '不使用', '']
+  ];
+  if (isWood && lwh.length === 3) {
+    items.push(['尺寸', lwh[0] + '×' + lwh[1] + '×' + lwh[2], 'cm']);
+    items.push(['合页', sup.hinge || 0, '个']);
+  }
+  items.push(['分拣', sup.reopenSort || '否', '']);
+  items.push(['叉车', sup.forklift || '否', '']);
+
+  // 11px 字号 · 标签 38px 右对齐 · 值不折行；尺寸行给宽裕的独立列宽
+  var cells = items.map(function(it){
+    return '<div style="display:flex;align-items:baseline;line-height:17px;white-space:nowrap;">'
+      + '<span style="display:inline-block;width:44px;flex-shrink:0;text-align:left;color:var(--text-secondary);font-size:11px;">' + it[0] + '：</span>'
+      + '<span style="color:var(--text);font-size:11px;">' + it[1] + '</span>'
+      + (it[2] ? '<span style="color:var(--text-muted);font-size:10px;margin-left:4px;">' + it[2] + '</span>' : '')
+      + '</div>';
+  }).join('');
+
+  // 两列各 132px（标签38 + 值94），间距 12px；总宽 276px < 单元格 310px
+  return '<div style="display:grid;grid-template-columns:150px 128px;gap:2px 10px;">' + cells + '</div>';
+}
+
+function seedPackSuppliesData() {
+  var DEMO = [
+    { boxTotal: 3, boxes: [{spec:'50×40×40',qty:2},{spec:'60×50×40',qty:1}], tape:2, corner:4, label:6, minutes:45,
+      wood:'否', woodLWH:null, hinge:0, reopenSort:'否', forklift:'否' },
+    { boxTotal: 5, boxes: [{spec:'60×50×50',qty:3},{spec:'50×40×40',qty:2}], tape:3, corner:2, label:8, minutes:78,
+      wood:'是', woodLWH:[120,80,90], hinge:4, reopenSort:'是', forklift:'是' },
+    { boxTotal: 2, boxes: [{spec:'40×30×30',qty:2}], tape:1, corner:0, label:2, minutes:28,
+      wood:'否', woodLWH:null, hinge:0, reopenSort:'否', forklift:'否' },
+    { boxTotal: 4, boxes: [{spec:'50×35×30',qty:4}], tape:2, corner:6, label:4, minutes:62,
+      wood:'是', woodLWH:[100,60,70], hinge:2, reopenSort:'否', forklift:'否' }
+  ];
+  var pool = orderPackages.filter(function(o){
+    return !o.void;
+  });
+  // 客服备注演示数据（与耗材同步补充）
+  var NOTES = ['客户要求加固，易碎品轻放', '加急，客户催过两次', '按原包装不要拆', '客户备注：下午3点前必须发出', ''];
+  pool.forEach(function(o, i){
+    if (!o.custReply && NOTES[i % NOTES.length]) o.custReply = NOTES[i % NOTES.length];
+  });
+
+  pool.forEach(function(o, i){
+    if (o.packDoneSupplies) return;                 // 已有数据不覆盖
+    if (i % 5 === 4) return;                        // 每 5 条留 1 条「未登记」，体现空态
+    var d = DEMO[i % DEMO.length];
+    o.packDoneSupplies = {
+      boxes: d.boxes.slice(), boxTotal: d.boxTotal,
+      tape: d.tape, corner: d.corner, label: d.label, minutes: d.minutes,
+      wood: d.wood,
+      woodLWH: d.woodLWH ? d.woodLWH.slice() : null,
+      hinge: d.hinge, reopenSort: d.reopenSort, forklift: d.forklift
+    };
+  });
+}
+
+var currentPackPage = 0;
+
 function renderOrderPackPool() {
+  if (typeof seedPackSuppliesData === 'function') seedPackSuppliesData();
   var filterStatus = getId('orderPackFilterStatus');
   var filterSubLead = getId('orderPackFilterSubLead');
   var filterPacker = getId('orderPackFilterPacker');
@@ -30277,7 +30838,17 @@ function renderOrderPackPool() {
   if (createdTo) list = list.filter(function(o){ return o.createdAt <= createdTo+' 23:59:59'; });
   if (doneFrom) list = list.filter(function(o){ var d=o.packDoneAt||''; return d && d>=doneFrom; });
   if (doneTo) list = list.filter(function(o){ var d=o.packDoneAt||''; return d && d<=doneTo+' 23:59:59'; });
-  var html = list.map(function(o){
+
+  // ===== 分页：每页 10 条，保证横向滚动条始终在视野内 =====
+  var totalCount = list.length;
+  var pageSize = 10;
+  var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  if (currentPackPage > totalPages - 1) currentPackPage = totalPages - 1;
+  if (currentPackPage < 0) currentPackPage = 0;
+  var pageStart = currentPackPage * pageSize;
+  var pageList = list.slice(pageStart, pageStart + pageSize);
+
+  var html = pageList.map(function(o){
     var td = timeDiffLabel(o.pickedAt||o.createdAt);
     var acts = '';
     // Super admin can handle exceptions; others see locked text
@@ -30341,17 +30912,71 @@ function renderOrderPackPool() {
     return orderExpandRows(o, function(entry, idx, n){
       var xy = orderXyCellHtml(entry);
       if (idx === 0) {
-        return '<tr><td rowspan="'+n+'"><input type="checkbox" class="pack-check" value="'+o.id+'" data-status="'+o.status+'"></td>'+
-        '<td style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td><td rowspan="'+n+'">'+orderPkgTypeTag(o)+'</td><td rowspan="'+n+'">'+orderPkgWhTag(o)+'</td><td rowspan="'+n+'" style="white-space:nowrap;">'+orderActivityTag(isPkgTuan(o)?'拼团':'常规')+'</td><td rowspan="'+n+'">'+(o.haioId||'')+'</td><td rowspan="'+n+'">'+packStatus(o)+'</td><td rowspan="'+n+'" style="white-space:nowrap;">'+country+'</td><td rowspan="'+n+'">'+(o.route||'')+'</td>'+
-        '<td rowspan="'+n+'">'+subLead+'</td><td rowspan="'+n+'">'+packer+'</td><td rowspan="'+n+'">'+assignedAt+'</td><td rowspan="'+n+'">'+woodenBox+'</td>'+
+        return '<tr><td class="pk-frz-1" rowspan="'+n+'"><input type="checkbox" class="pack-check" value="'+o.id+'" data-status="'+o.status+'"></td>'+
+        '<td class="pk-frz-2" style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.haioId||'')+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+packStatus(o)+'</td>'+
+        '<td rowspan="'+n+'">'+orderPkgTypeTag(o)+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+country+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.route||'')+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.claimedBy||o.subLead||'')+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+packer+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+assignedAt+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+woodenBox+'</td>'+
+        '<td rowspan="'+n+'" style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="'+(o.custReply||'')+'">'+(o.custReply||'')+'</td>'+
         '<td rowspan="'+n+'" style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(stripHtml(o.demand)||'')+'</td>'+
-        '<td rowspan="'+n+'">'+haioStatus+'</td><td rowspan="'+n+'">'+o.createdAt+'</td><td rowspan="'+n+'">'+packDone+'</td>'+
+        '<td rowspan="'+n+'" class="sup-cell">'+pkgSuppliesCell(o)+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+o.createdAt+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+pkgCompanyOf(o)+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+packDone+'</td>'+
         '<td rowspan="'+n+'" nowrap>'+acts+'</td></tr>';
       }
       return '<tr><td style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td></tr>';
     });
   }).join('');
   document.getElementById('orderPackPoolList').innerHTML = html || '<tr><td colspan="18" style="text-align:center;color:var(--text-muted);padding:30px;">暂无待打包工单</td></tr>';
+  renderPackPager(totalCount, totalPages);
+}
+
+// 打包池分页器
+function renderPackPager(total, totalPages) {
+  var box = document.getElementById('orderPackPoolPager');
+  if (!box) return;
+  if (total === 0) { box.innerHTML = ''; return; }
+  var pageSize = 10;
+  var from = currentPackPage * pageSize + 1;
+  var to = Math.min((currentPackPage + 1) * pageSize, total);
+
+  // 页码按钮（最多显示 7 个）
+  var nums = [];
+  var start = Math.max(0, currentPackPage - 3);
+  var end = Math.min(totalPages - 1, start + 6);
+  start = Math.max(0, end - 6);
+  for (var i = start; i <= end; i++) nums.push(i);
+
+  var btnStyle = function(active){
+    return 'min-width:28px;height:28px;padding:0 8px;border:1px solid ' + (active ? 'var(--primary)' : 'var(--border)')
+      + ';background:' + (active ? 'var(--primary)' : '#fff') + ';color:' + (active ? '#fff' : 'var(--text-secondary)')
+      + ';border-radius:var(--radius-sm);font-size:12px;cursor:pointer;font-family:inherit;'
+      + (active ? '' : '');
+  };
+
+  var h = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid var(--border-light);background:#fff;">';
+  h += '<span style="font-size:12px;color:var(--text-muted);">共 <b style="color:var(--text);">' + total + '</b> 条 · 第 ' + (currentPackPage + 1) + '/' + totalPages + ' 页 · 显示 ' + from + '-' + to + '</span>';
+  h += '<div style="display:flex;align-items:center;gap:4px;">';
+  h += '<button type="button" style="' + btnStyle(false) + (currentPackPage === 0 ? 'opacity:.4;cursor:not-allowed;' : '') + '"' + (currentPackPage === 0 ? ' disabled' : '') + ' onclick="gotoPackPage(' + (currentPackPage - 1) + ')">上一页</button>';
+  nums.forEach(function(n){
+    h += '<button type="button" style="' + btnStyle(n === currentPackPage) + '" onclick="gotoPackPage(' + n + ')">' + (n + 1) + '</button>';
+  });
+  h += '<button type="button" style="' + btnStyle(false) + '" ' + (currentPackPage >= totalPages - 1 ? 'disabled' : '') + ' onclick="gotoPackPage(' + (currentPackPage + 1) + ')">下一页</button>';
+  h += '</div></div>';
+  box.innerHTML = h;
+}
+
+// 翻页
+function gotoPackPage(n) {
+  currentPackPage = n;
+  renderOrderPackPool();
 }
 function assignOrderPack(id, assignee) {
   if (!assignee) return;
@@ -32332,6 +32957,151 @@ function clonePackBox(b) {
     sealFiles: (b.sealFiles || []).slice(), sealUrls: (b.sealUrls || []).slice(), sealNames: (b.sealNames || []).slice()
   };
 }
+
+// ========== 打包完成：耗材与工时登记 ==========
+var PACK_DONE_BOX_SPECS = ['25×25×25','40×30×30','40×40×40','50×35×30','50×40×40','60×40×40','60×50×40','60×50×50','70×50×50'];
+var packDoneBoxQty = {};      // { 规格: 数量 }
+var packDoneWood = '否';
+
+function packDoneRenderBoxGrid() {
+  var grid = document.getElementById('packDoneBoxGrid');
+  if (!grid) return;
+  grid.innerHTML = PACK_DONE_BOX_SPECS.map(function(spec){
+    var q = packDoneBoxQty[spec] || 0;
+    var on = q > 0;
+    return '<div class="pk-box-cell' + (on ? ' on' : '') + '" data-spec="' + spec + '" onclick="packDoneToggleBox(this.dataset.spec)">'
+      + '<div class="pk-box-spec">' + spec + '</div>'
+      + '<div class="pk-box-qty">' + (on ? (q + ' 箱') : '—') + '</div>'
+      + '<div class="pk-box-step" onclick="event.stopPropagation()">'
+      +   '<button type="button" onclick="packDoneStepBox(\'' + spec + '\',-1)">−</button>'
+      +   '<span>' + q + '</span>'
+      +   '<button type="button" onclick="packDoneStepBox(\'' + spec + '\',1)">+</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+  packDoneRecalc();
+}
+function packDoneToggleBox(spec) {
+  if (!packDoneBoxQty[spec]) packDoneBoxQty[spec] = 1;
+  else delete packDoneBoxQty[spec];
+  packDoneRenderBoxGrid();
+}
+function packDoneStepBox(spec, delta) {
+  var v = (packDoneBoxQty[spec] || 0) + delta;
+  if (v <= 0) delete packDoneBoxQty[spec];
+  else packDoneBoxQty[spec] = v;
+  packDoneRenderBoxGrid();
+}
+function packDoneBoxTotal() {
+  var t = 0;
+  Object.keys(packDoneBoxQty).forEach(function(k){ t += packDoneBoxQty[k]; });
+  return t;
+}
+function packDoneRecalc() {
+  var el = document.getElementById('packDoneBoxSum');
+  if (el) el.textContent = packDoneBoxTotal();
+  // 与「打包箱数」列表联动
+  if (typeof syncPackBoxesFromSpecs === 'function') syncPackBoxesFromSpecs();
+}
+function setPackDoneWood(v) {
+  packDoneWood = v;
+  var seg = document.getElementById('packDoneWoodSeg');
+  if (seg) {
+    Array.prototype.forEach.call(seg.querySelectorAll('.pk-seg-btn'), function(b){
+      b.classList.toggle('active', b.getAttribute('data-val') === v);
+    });
+  }
+  var extra = document.getElementById('packDoneWoodExtra');
+  if (extra) extra.style.display = (v === '是') ? '' : 'none';
+}
+function setPackDoneSeg(segId, v) {
+  var seg = document.getElementById(segId);
+  if (!seg) return;
+  Array.prototype.forEach.call(seg.querySelectorAll('.pk-seg-btn'), function(b){
+    b.classList.toggle('active', b.getAttribute('data-val') === v);
+  });
+}
+function getPackDoneSeg(segId) {
+  var seg = document.getElementById(segId);
+  if (!seg) return '否';
+  var on = seg.querySelector('.pk-seg-btn.active');
+  return on ? on.getAttribute('data-val') : '否';
+}
+
+// ========== 打包完成：装箱 / 封箱图片上传 ==========
+var packDonePhotos = { pack: [], seal: [] };   // [{name, url}]
+
+function packDonePhotoChange(input, kind) {
+  var files = input.files;
+  if (!files || !files.length) return;
+  for (var i = 0; i < files.length; i++) {
+    (function(f){
+      if (!/^image\/(jpeg|png)$/.test(f.type)) return;
+      var rd = new FileReader();
+      rd.onload = function(ev){
+        packDonePhotos[kind].push({ name: f.name, url: ev.target.result });
+        packDoneRenderPhoto(kind);
+      };
+      rd.readAsDataURL(f);
+    })(files[i]);
+  }
+  input.value = '';
+}
+function packDoneRenderPhoto(kind) {
+  var wrap = document.getElementById(kind === 'pack' ? 'packDonePackPhotoPrev' : 'packDoneSealPhotoPrev');
+  if (!wrap) return;
+  var list = packDonePhotos[kind] || [];
+  wrap.innerHTML = list.map(function(ph, i){
+    return '<span class="pk-up-thumb"><img src="' + ph.url + '" title="' + ph.name + '">'
+      + '<span class="pk-up-del" onclick="packDoneRemovePhoto(\'' + kind + '\',' + i + ')" title="删除">&#215;</span></span>';
+  }).join('');
+}
+function packDoneRemovePhoto(kind, i) {
+  if (!packDonePhotos[kind]) return;
+  packDonePhotos[kind].splice(i, 1);
+  packDoneRenderPhoto(kind);
+}
+function packDoneResetPhotos() {
+  packDonePhotos = { pack: [], seal: [] };
+  packDoneRenderPhoto('pack');
+  packDoneRenderPhoto('seal');
+}
+
+function packDoneResetForm() {
+  packDoneBoxQty = {};
+  packStartBoxes = [];
+  packDoneResetPhotos();
+  setPackDoneWood('否');
+  ['packDoneTape','packDoneCorner','packDoneLabel','packDoneMinutes','packDoneHinge',
+   'packDoneWoodL','packDoneWoodW','packDoneWoodH'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = 0;
+  });
+  setPackDoneSeg('packDoneReopenSeg', '否');
+  setPackDoneSeg('packDoneForkliftSeg', '否');
+  packDoneRenderBoxGrid();
+}
+function packDoneCollect() {
+  var boxLines = [];
+  PACK_DONE_BOX_SPECS.forEach(function(sp){
+    if (packDoneBoxQty[sp]) boxLines.push({ spec: sp, qty: packDoneBoxQty[sp] });
+  });
+  var num = function(id){ var el = document.getElementById(id); var v = el ? parseFloat(el.value) : 0; return isNaN(v) ? 0 : v; };
+  return {
+    boxes: boxLines,
+    boxTotal: packDoneBoxTotal(),
+    tape: num('packDoneTape'),
+    corner: num('packDoneCorner'),
+    label: num('packDoneLabel'),
+    minutes: num('packDoneMinutes'),
+    wood: packDoneWood,
+    woodLWH: packDoneWood === '是' ? [num('packDoneWoodL'), num('packDoneWoodW'), num('packDoneWoodH')] : null,
+    hinge: packDoneWood === '是' ? num('packDoneHinge') : 0,
+    reopenSort: getPackDoneSeg('packDoneReopenSeg'),
+    forklift: getPackDoneSeg('packDoneForkliftSeg')
+  };
+}
+
 function startPackMine(id, mode) {
   packDialogMode = (mode === 'complete') ? 'complete' : 'start';
   currentPackStartId = id;
@@ -32340,6 +33110,12 @@ function startPackMine(id, mode) {
   if (stTitle) stTitle.textContent = (packDialogMode === 'complete') ? '打包完成' : '开始打包';
   var stBtn = document.getElementById('packStartSubmitBtn');
   if (stBtn) stBtn.textContent = (packDialogMode === 'complete') ? '确认完成' : '确认提交';
+  // 耗材与工时登记：仅「打包完成」显示
+  var supWrap = document.getElementById('packDoneSupplies');
+  if (supWrap) {
+    supWrap.style.display = (packDialogMode === 'complete') ? '' : 'none';
+    if (packDialogMode === 'complete') packDoneResetForm();
+  }
   var o = orderPackages.find(function(p){ return p.id===id; });
   document.getElementById('packStartInfo').textContent = '海鸥订单号：'+(o?(o.xy||''):'');
   var mixTip = document.getElementById('packStartMixTip');
@@ -32386,7 +33162,8 @@ function startPackMine(id, mode) {
     renderPackStartParcelList();
   } else {
     if (parcelArea) parcelArea.style.display = 'none';
-    if (boxArea) boxArea.style.display = '';
+    // 装箱明细已移除，箱数由「纸箱规格」维护；此区块始终隐藏
+    if (boxArea) boxArea.style.display = 'none';
     if (aiBtn) aiBtn.style.display = 'none';
     var aiHintEl = document.getElementById('packStartAiHint');
     if (aiHintEl) aiHintEl.textContent = '';
@@ -32619,32 +33396,112 @@ function removePackStartParcelPhoto(i, pi) {
 // 「打包完成」弹框：箱号表格
 function renderPackStartBoxList() {
   if (typeof pkgFineSyncTip === 'function') pkgFineSyncTip();
+  renderPackBoxRows();
+}
+
+// 只负责画箱列表，避免递归
+function renderPackBoxRows() {
   var wrap = document.getElementById('packStartBoxList');
   if (!wrap) return;
   var tot = document.getElementById('packStartBoxTotal');
   if (tot) tot.textContent = '共 ' + packStartBoxes.length;
   if (!packStartBoxes.length) {
-    wrap.innerHTML = '<div style="padding:22px 12px;text-align:center;color:var(--text-muted);font-size:12px;">暂无装箱记录，请点击右侧「新增箱号」开始装箱</div>';
+    wrap.innerHTML = '<div style="padding:22px 12px;text-align:center;color:var(--text-muted);font-size:12px;">暂无箱子，请在上方「纸箱规格」中勾选规格</div>';
     return;
   }
-  var grid = 'grid-template-columns:1.4fr .9fr 132px;';
-  var head = '<div style="display:grid;' + grid + 'align-items:center;gap:8px;padding:8px 12px;background:#F8FAFC;border-bottom:1px solid var(--border);font-size:11px;color:var(--text-muted);font-weight:600;">' +
-    '<span>箱号</span><span>物品</span><span style="text-align:right;">操作</span></div>';
-  var rows = packStartBoxes.map(function(b, i){
-    return '<div style="display:grid;' + grid + 'align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border-light);font-size:12px;">' +
-      '<span style="font-weight:600;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.no + '</span>' +
-      '<span style="color:var(--text);">' + b.itemList.length + '</span>' +
-      '<span style="display:flex;gap:6px;justify-content:flex-end;">' +
-        '<button class="btn btn-sm" onclick="openPackBoxModal(' + i + ')" style="font-size:11px;padding:3px 10px;background:#ECFDF5;color:#15803D;border:1px solid #BBF7D0;">编辑</button>' +
-        '<button class="btn btn-sm" onclick="removePackStartBox(' + i + ')" style="font-size:11px;padding:3px 10px;background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;">删除</button>' +
-      '</span></div>';
-  }).join('');
-  wrap.innerHTML = head + rows;
+  // 按规格分组（保持规格选择顺序）
+  var order = [], groups = {};
+  PACK_DONE_BOX_SPECS.forEach(function(sp){ if (!groups[sp]) groups[sp] = []; });
+  packStartBoxes.forEach(function(b, idx){
+    var sp = b.boxSpec || '未指定';
+    if (!groups[sp]) { groups[sp] = []; order.push(sp); }
+    groups[sp].push({ box: b, idx: idx });
+  });
+  var specs = PACK_DONE_BOX_SPECS.filter(function(sp){ return (groups[sp] || []).length; });
+
+  var html = '';
+  specs.forEach(function(sp){
+    var list = groups[sp] || [];
+    var items = 0;
+    list.forEach(function(x){ items += ((x.box.itemList || []).length); });
+    var open = !!packBoxGroupOpen[sp];
+    var arrow = open ? '▾' : '▸';
+    // 分组头
+    html += '<div onclick="toggleSpecGroup(\'' + sp + '\')" style="display:flex;align-items:center;gap:8px;padding:9px 12px;'
+      + 'background:' + (open ? '#F0F8F3' : '#F8FAFC') + ';border-bottom:1px solid var(--border);cursor:pointer;user-select:none;">'
+      + '<span style="width:12px;color:' + (open ? '#166534' : '#94A3B8') + ';font-size:11px;flex-shrink:0;">' + arrow + '</span>'
+      + '<span style="font-size:12.5px;font-weight:700;color:#166534;">' + sp + '</span>'
+      + '<span style="font-size:11px;color:var(--text-muted);background:#fff;border:1px solid var(--border);border-radius:10px;padding:1px 8px;">' + list.length + ' 箱</span>'
+      + '<span style="margin-left:auto;font-size:11.5px;color:var(--text-muted);">共 ' + items + ' 件</span>'
+      + '</div>';
+    if (!open) return;
+    // 展开后的每箱明细
+    list.forEach(function(x){
+      var b = x.box, idx = x.idx;
+      html += '<div style="display:grid;grid-template-columns:1.3fr 66px 132px;align-items:center;gap:8px;padding:8px 12px 8px 32px;'
+        + 'border-bottom:1px solid var(--border-light);font-size:12px;background:#FCFDFC;">'
+        + '<span style="font-weight:600;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.no + '</span>'
+        + '<span style="color:var(--text);">' + ((b.itemList || []).length) + ' 件</span>'
+        + '<span style="display:flex;gap:6px;justify-content:flex-end;">'
+        +   '<button class="btn btn-sm" onclick="openPackBoxModal(' + idx + ')" style="font-size:11px;padding:3px 10px;background:#ECFDF5;color:#15803D;border:1px solid #BBF7D0;">编辑</button>'
+        +   '<button class="btn btn-sm" onclick="removePackStartBox(' + idx + ')" style="font-size:11px;padding:3px 10px;background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;">删除</button>'
+        + '</span></div>';
+    });
+  });
+  wrap.innerHTML = html;
 }
+
+// 分组展开状态（按规格记忆）
+var packBoxGroupOpen = {};
+function toggleSpecGroup(sp) {
+  packBoxGroupOpen[sp] = !packBoxGroupOpen[sp];
+  renderPackBoxRows();
+}
+
+// 依据「纸箱规格」勾选数量自动生成/回收箱号（合并后的唯一数据源）
+var packBoxSyncing = false;
+function syncPackBoxesFromSpecs() {
+  if (packBoxSyncing) return;
+  if (typeof packDoneBoxQty === 'undefined' || !packDoneBoxQty) return;
+  packBoxSyncing = true;
+  var next = [];
+  var pool = {};
+  packStartBoxes.forEach(function(b){
+    var k = b.boxSpec || '';
+    (pool[k] = pool[k] || []).push(b);
+  });
+  PACK_DONE_BOX_SPECS.forEach(function(sp){
+    var q = packDoneBoxQty[sp] || 0;
+    var arr = pool[sp] || [];
+    for (var n = 0; n < q; n++) {
+      if (arr[n]) next.push(arr[n]);
+      else next.push({
+        no: '', boxSpec: sp, warehouse: PACK_BOX_WAREHOUSES[0],
+        picks: {}, itemList: [],
+        packFiles: [], packUrls: [], packNames: [],
+        sealFiles: [], sealUrls: [], sealNames: []
+      });
+    }
+  });
+  next.forEach(function(b, i){ b.no = 'BOX-' + String(i + 1).padStart(3, '0'); });
+  packStartBoxes = next;
+  packBoxSyncing = false;
+  renderPackBoxRows();
+}
+
 function removePackStartBox(i) {
   if (i < 0 || i >= packStartBoxes.length) return;
+  var sp = packStartBoxes[i].boxSpec;
   packStartBoxes.splice(i, 1);
-  renderPackStartBoxList();
+  // 同步回「纸箱规格」数量，保持两边一致
+  if (sp && typeof packDoneBoxQty !== 'undefined' && packDoneBoxQty[sp]) {
+    packDoneBoxQty[sp] -= 1;
+    if (packDoneBoxQty[sp] <= 0) delete packDoneBoxQty[sp];
+    if (typeof packDoneRenderBoxGrid === 'function') packDoneRenderBoxGrid();
+  }
+  // 删除后重编箱号，保证连续
+  packStartBoxes.forEach(function(b, k){ b.no = 'BOX-' + String(k + 1).padStart(3, '0'); });
+  renderPackBoxRows();
 }
 // ---- 选择装箱物品（二级弹框） ----
 function buildPackBoxPool(o) {
@@ -33460,7 +34317,14 @@ function submitPackStart() {
     return;
   }
   if (!reason) { alert('请填写完成说明'); return; }
-  if (!packStartBoxes.length) { alert('请先点击「新增箱号」完成装箱'); return; }
+  // ——— 耗材与工时登记校验（纸箱规格即箱数来源）———
+  var sup = packDoneCollect();
+  if (!sup.boxTotal) { alert('请选择纸箱规格并填写数量'); return; }
+  if (sup.wood === '是' && (!sup.woodLWH[0] || !sup.woodLWH[1] || !sup.woodLWH[2])) {
+    alert('使用木箱/木托时请填写长宽高尺寸'); return;
+  }
+  if (!packDonePhotos.pack.length) { alert('请上传装箱图片'); return; }
+  if (!packDonePhotos.seal.length) { alert('请上传封箱图片'); return; }
   var photoCount = 0, itemCount = 0;
   packStartBoxes.forEach(function(b){
     photoCount += (b.packFiles.length + b.packNames.length + b.sealFiles.length + b.sealNames.length);
@@ -33492,6 +34356,11 @@ function submitPackStart() {
     o.packCompleteQyBoxCount = qyBoxCount;
     o.packCompleteXcBoxCount = xcBoxCount;
     o.packCompleteXcPhotos = xcPhotos;
+    o.packDoneSupplies = sup;   // 纸箱规格/胶带/护角条/贴标/工时/木箱/合页/拆箱分拣/叉车
+    o.packDonePhotos = {
+      pack: packDonePhotos.pack.map(function(ph){ return { name: ph.name, url: ph.url }; }),
+      seal: packDonePhotos.seal.map(function(ph){ return { name: ph.name, url: ph.url }; })
+    };
     hidePackStart();
     renderOrderPackPool(); renderOrderPackStats();
     showToast('已提交完成审核，等待主管审核：' + o.code + ' · 共 ' + o.packBoxCount + ' 箱');

@@ -5,6 +5,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
+<meta name="offline-version" content="built 2026-12-14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23173D5B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 fill=%27%23fff%27 text-anchor=%27middle%27 font-family=%27sans-serif%27%3E%E8%9D%A6%3C/text%3E%3C/svg%3E">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2634,8 +2636,7 @@ main > .modal-overlay.show { display: flex !important; }
 </style>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Cache-Control" content="no-cache"/><meta http-equiv="Expires" content="0"/><script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
-<script>
+<meta http-equiv="Cache-Control" content="no-cache"/><meta http-equiv="Expires" content="0"/><script>
 (function(){
   try{
     var beacon=new BeaconAction({
@@ -3086,8 +3087,17 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
 /* 打包池表格：所有单元格默认不换行（打包要求列除外） */
 #orderPackPoolScroller > .data-table td { white-space: nowrap; }
 #orderPackPoolScroller > .data-table td[style*="text-overflow"] { white-space: nowrap; }
-#orderPackPoolScroller > .data-table td.sup-cell { white-space: normal; width: 330px; min-width: 330px; max-width: 330px; }
-#orderPackPoolScroller > .data-table td.sup-cell > div { width: 306px; min-width: 306px; }
+#orderPackPoolScroller > .data-table td.sup-cell { white-space: normal; width: 190px; min-width: 190px; max-width: 190px; }
+#orderPackPoolScroller > .data-table td.sup-cell > div { width: max-content; }
+#orderPackPoolScroller > .data-table td.work-cell { width: 270px; min-width: 270px; max-width: 270px; }
+#orderPackPoolScroller > .data-table td.work-cell > div { width: max-content; }
+#orderPackPoolScroller > .data-table td.time-cell { width: 196px; min-width: 196px; max-width: 196px; }
+/* 集包类型 / 所属公司：压缩多余的右侧留白（自动布局下 width 只是建议值，用内层 block 锁死内容区） */
+#orderPackPoolScroller > .data-table td.pkg-type-cell { padding-right: 8px; }
+#orderPackPoolScroller > .data-table td.pkg-type-cell,
+#orderPackPoolScroller > .data-table th.pkg-type-th { width: 66px; min-width: 66px; max-width: 66px; padding-left: 12px; padding-right: 8px; }
+#orderPackPoolScroller > .data-table td.pkg-co-cell,
+#orderPackPoolScroller > .data-table th.pkg-co-th { width: 106px; min-width: 106px; max-width: 106px; padding-left: 12px; padding-right: 6px; }
 
 /* ===== 打包管理列表：表头吸顶 + 滚动条美化 ===== */
 /* 打包池：复选框 + 海鸥订单号 左侧冻结 */
@@ -8128,7 +8138,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
             <button class="btn btn-sm" onclick="showToast('导出成功！')" style="border:1px solid var(--border);"><svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 导出</button>
           </div>
         </div>
-        <div class="data-table-wrap" id="orderPackPoolWrap" style="max-height:calc(100vh - 290px);"><div id="orderPackPoolScroller" class="tbl-scroll-x" style="overflow-x:auto;"><table class="data-table data-table--compact" style="min-width:1950px;"><thead><tr><th class="pk-frz-1" style="width:37px;min-width:37px;padding-left:6px;padding-right:6px;"><input type="checkbox" onclick="toggleAllPackCheckboxes(this)" title="全选"></th><th class="pk-frz-2" style="width:120px;min-width:120px;">海鸥订单号</th><th style="width:80px;min-width:80px;">海鸥ID</th><th style="width:80px;min-width:80px;">状态</th><th>集包类型</th><th style="width:60px;">国家</th><th style="width:110px;">线路</th><th style="width:70px;">认领人</th><th style="width:70px;">打包员</th><th style="width:120px;">分配时间</th><th style="width:60px;">打木箱</th><th style="width:140px;">客服备注</th><th style="width:200px;min-width:200px;max-width:200px;">打包要求</th><th style="width:330px;min-width:330px;max-width:330px;">打包耗材</th><th>创建时间</th><th style="width:150px;min-width:150px;">所属公司</th><th>完成时间</th><th style="width:110px;min-width:110px;">操作</th></tr></thead><tbody id="orderPackPoolList"></tbody></table></div><div id="orderPackPoolPager"></div></div>
+        <div class="data-table-wrap" id="orderPackPoolWrap" style="max-height:calc(100vh - 290px);"><div id="orderPackPoolScroller" class="tbl-scroll-x" style="overflow-x:auto;"><table class="data-table data-table--compact" style="min-width:1660px;"><thead><tr><th class="pk-frz-1" style="width:37px;min-width:37px;padding-left:6px;padding-right:6px;"><input type="checkbox" onclick="toggleAllPackCheckboxes(this)" title="全选"></th><th class="pk-frz-2" style="width:132px;min-width:132px;">订单号/ID</th><th style="width:72px;min-width:72px;">状态</th><th class="pkg-type-th">集包类型</th><th class="pkg-co-th">所属公司</th><th style="width:104px;min-width:104px;">线路信息</th><th style="width:96px;min-width:96px;">处理人</th><th style="width:96px;">客服备注</th><th style="width:180px;min-width:180px;max-width:180px;">打包要求</th><th style="width:190px;min-width:190px;max-width:190px;">打包耗材</th><th style="width:270px;min-width:270px;max-width:270px;">作业内容</th><th style="width:196px;min-width:196px;">时间</th><th style="width:110px;min-width:110px;">操作</th></tr></thead><tbody id="orderPackPoolList"></tbody></table></div><div id="orderPackPoolPager"></div></div>
       </div>
     </div>
 
@@ -24843,7 +24853,7 @@ function renderOrderPkgList() {
         return '<tr'+trCls+'><td rowspan="'+n+'"><input type="checkbox" class="pkg-check lp-check" value="'+o.id+'" onchange="updatePkgBatchState()"></td>'+
         '<td rowspan="'+n+'" class="lp-xy" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td>'+
         '<td rowspan="'+n+'" style="color:'+(isPkgTuan(o)?'#D97706':'#4B5563')+';">'+(isPkgTuan(o)?'拼团':'常规')+'</td>'+
-        '<td rowspan="'+n+'">'+orderPkgTypeTag(o)+'</td>'+
+        '<td rowspan="'+n+'" class="pkg-type-cell">'+orderPkgTypeTag(o)+'</td>'+
         '<td rowspan="'+n+'">'+orderPkgWhTag(o)+'</td>'+
         '<td rowspan="'+n+'">'+o.code+'</td>'+
         '<td rowspan="'+n+'">'+(o.qty||0)+'</td>'+
@@ -25050,7 +25060,7 @@ function renderOrderVoidList() {
         '<td rowspan="'+n+'">'+(o.voidOperator||'')+'</td><td rowspan="'+n+'">'+(o.createdAt||'')+'</td><td rowspan="'+n+'">'+(o.voidAt||'')+'</td>'+
         '<td rowspan="'+n+'" style="white-space:nowrap;"><button class="btn btn-sm btn-primary" onclick="restoreFromVoid('+o.id+')">恢复</button> <button class="btn btn-sm" onclick="deleteFromVoid('+o.id+')">删除</button></td></tr>';
       }
-      return '<tr><td class="pk-frz-1"></td><td class="pk-frz-2" style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td><td colspan="16"></td></tr>';
+      return '<tr><td class="pk-frz-1"></td><td class="pk-frz-2" style="cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')"><span style="color:var(--primary);">'+xy+'</span></td><td colspan="13"></td></tr>';
     });
   }).join('');
   document.getElementById('orderVoidList').innerHTML = html || '<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:30px;">暂无作废工单</td></tr>';
@@ -29077,7 +29087,7 @@ function renderOrderQcList() {
   if (qcTab) list = list.filter(function(o){ return o.qcStatus===qcTab; });
   if (qcSearch) list = list.filter(function(o){ return (o.xy||'').toLowerCase().indexOf(qcSearch)>=0 || (o.xpd||'').toLowerCase().indexOf(qcSearch)>=0 || (o.haioId||'').toLowerCase().indexOf(qcSearch)>=0; });
   var tb = document.getElementById('orderQcList');
-  if (!list.length) { tb.innerHTML = '<tr><td colspan="15" style="text-align:center;color:var(--text-muted);padding:24px;">暂无待质检的打包完成订单</td></tr>'; return; }
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:24px;">暂无待质检的打包完成订单</td></tr>'; return; }
   tb.innerHTML = list.map(function(o){
     var country = o.country || '—';
     var doneAt = o.packDoneAt || o.updatedAt || '—';
@@ -29102,8 +29112,7 @@ function renderOrderQcList() {
           '<td rowspan="'+n+'">'+country+'</td>'+
           '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.route||'')+'</td>'+
           '<td rowspan="'+n+'">'+(o.packer||o.assignee||'—')+'</td>'+
-          '<td rowspan="'+n+'" style="white-space:nowrap;">'+woodenBox+'</td>'+
-          '<td rowspan="'+n+'" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+demand+'</td>'+
+            '<td rowspan="'+n+'" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+demand+'</td>'+
           '<td rowspan="'+n+'" style="white-space:nowrap;">'+haioStatus+'</td>'+
           '<td rowspan="'+n+'">'+doneAt+'</td>'+
           '<td rowspan="'+n+'">'+(photos?('<span style="color:var(--primary);cursor:pointer;text-decoration:underline;" onclick="previewPackPhotos('+o.id+')">'+photos+'张</span>'):'—')+'</td>'+
@@ -30720,7 +30729,53 @@ function pkgCompanyOf(o) {
   return o.__company;
 }
 
+// 统一渲染一组「标签：值 单位」为两列 grid
+var PKG_KV_CELL = function(items){
+  var cells = items.map(function(it){
+    return '<div style="display:flex;align-items:baseline;line-height:17px;white-space:nowrap;">'
+      + '<span style="display:inline-block;width:48px;flex-shrink:0;text-align:left;color:var(--text-secondary);font-size:11px;">' + it[0] + '：</span>'
+      + '<span style="color:var(--text);font-size:11px;">' + it[1] + '</span>'
+      + (it[2] ? '<span style="color:var(--text-muted);font-size:10px;margin-left:4px;">' + it[2] + '</span>' : '')
+      + '</div>';
+  }).join('');
+  // 两列均按内容自适应（max-content），列间距 20px：整组紧凑左对齐
+  return '<div style="display:grid;grid-template-columns:max-content max-content;gap:3px 28px;justify-content:start;">' + cells + '</div>';
+};
+
+// 时间列：创建 / 分配 / 完成 三行竖排，未完成显示横线
+function pkgTimeCell(createdAt, assignedAt, doneAt) {
+  var rows = [
+    ['创建时间', createdAt],
+    ['分配时间', assignedAt],
+    ['完成时间', doneAt]
+  ];
+  var h = rows.map(function(r){
+    var v = r[1] ? String(r[1]) : '—';
+    var color = r[1] ? 'var(--text)' : 'var(--text-muted)';
+    return '<div style="display:flex;align-items:baseline;line-height:17px;white-space:nowrap;">'
+      + '<span style="display:inline-block;width:58px;flex-shrink:0;color:var(--text-secondary);font-size:11px;">' + r[0] + '</span>'
+      + '<span style="color:' + color + ';font-size:11px;">' + v + '</span>'
+      + '</div>';
+  }).join('');
+  return '<div style="display:flex;flex-direction:column;gap:1px;">' + h + '</div>';
+}
+
+// 打包耗材：仅物资类
 function pkgSuppliesCell(o) {
+  var sup = o && o.packDoneSupplies;
+  if (!sup || !sup.boxTotal) {
+    return '<span style="color:var(--text-muted);font-size:11px;">未登记</span>';
+  }
+  return PKG_KV_CELL([
+    ['纸箱', sup.boxTotal, '箱'],
+    ['胶带', sup.tape || 0, '卷'],
+    ['护角条', sup.corner || 0, '条'],
+    ['贴标', sup.label || 0, '张']
+  ]);
+}
+
+// 作业内容：工时 / 尺寸 / 分拣 / 木箱 / 合页 / 叉车
+function pkgWorkCell(o) {
   var sup = o && o.packDoneSupplies;
   if (!sup || !sup.boxTotal) {
     return '<span style="color:var(--text-muted);font-size:11px;">未登记</span>';
@@ -30728,31 +30783,14 @@ function pkgSuppliesCell(o) {
   var isWood = sup.wood === '是';
   var lwh = sup.woodLWH || [];
   var items = [
-    ['纸箱', sup.boxTotal, '箱'],
-    ['胶带', sup.tape || 0, '卷'],
-    ['护角条', sup.corner || 0, '条'],
-    ['贴标', sup.label || 0, '张'],
     ['工时', sup.minutes || 0, '分钟'],
-    ['木箱', isWood ? '使用' : '不使用', '']
+    ['尺寸', (isWood && lwh.length === 3) ? (lwh[0] + '×' + lwh[1] + '×' + lwh[2]) : '—', (isWood && lwh.length === 3) ? 'cm' : ''],
+    ['分拣', sup.reopenSort || '否', ''],
+    ['木箱', isWood ? '使用' : '不使用', ''],
+    ['合页', (isWood && lwh.length === 3) ? (sup.hinge || 0) : '—', (isWood && lwh.length === 3) ? '个' : ''],
+    ['叉车', sup.forklift || '否', '']
   ];
-  if (isWood && lwh.length === 3) {
-    items.push(['尺寸', lwh[0] + '×' + lwh[1] + '×' + lwh[2], 'cm']);
-    items.push(['合页', sup.hinge || 0, '个']);
-  }
-  items.push(['分拣', sup.reopenSort || '否', '']);
-  items.push(['叉车', sup.forklift || '否', '']);
-
-  // 11px 字号 · 标签 38px 右对齐 · 值不折行；尺寸行给宽裕的独立列宽
-  var cells = items.map(function(it){
-    return '<div style="display:flex;align-items:baseline;line-height:17px;white-space:nowrap;">'
-      + '<span style="display:inline-block;width:44px;flex-shrink:0;text-align:left;color:var(--text-secondary);font-size:11px;">' + it[0] + '：</span>'
-      + '<span style="color:var(--text);font-size:11px;">' + it[1] + '</span>'
-      + (it[2] ? '<span style="color:var(--text-muted);font-size:10px;margin-left:4px;">' + it[2] + '</span>' : '')
-      + '</div>';
-  }).join('');
-
-  // 两列各 132px（标签38 + 值94），间距 12px；总宽 276px < 单元格 310px
-  return '<div style="display:grid;grid-template-columns:150px 128px;gap:2px 10px;">' + cells + '</div>';
+  return PKG_KV_CELL(items);
 }
 
 function seedPackSuppliesData() {
@@ -30913,28 +30951,38 @@ function renderOrderPackPool() {
       var xy = orderXyCellHtml(entry);
       if (idx === 0) {
         return '<tr><td class="pk-frz-1" rowspan="'+n+'"><input type="checkbox" class="pack-check" value="'+o.id+'" data-status="'+o.status+'"></td>'+
-        '<td class="pk-frz-2" style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.haioId||'')+'</td>'+
+        '<td class="pk-frz-2" rowspan="'+n+'" style="cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+
+          '<div style="display:flex;flex-direction:column;gap:1px;line-height:17px;">'+
+            '<span style="color:var(--primary);white-space:nowrap;">'+xy+'</span>'+
+            '<span style="color:var(--text-muted);font-size:10px;white-space:nowrap;">ID '+(o.haioId||'—')+'</span>'+
+          '</div>'+
+        '</td>'+
         '<td rowspan="'+n+'" style="white-space:nowrap;">'+packStatus(o)+'</td>'+
         '<td rowspan="'+n+'">'+orderPkgTypeTag(o)+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+country+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.route||'')+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+(o.claimedBy||o.subLead||'')+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+packer+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+assignedAt+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+woodenBox+'</td>'+
+        '<td rowspan="'+n+'" class="pkg-co-cell" style="white-space:nowrap;">'+pkgCompanyOf(o)+'</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+
+          '<div style="display:flex;flex-direction:column;gap:1px;line-height:17px;">'+
+            '<span style="color:var(--text);font-size:11px;">'+(country||'—')+'</span>'+
+            '<span style="color:var(--text-muted);font-size:10px;">'+(o.route||'—')+'</span>'+
+          '</div>'+
+        '</td>'+
+        '<td rowspan="'+n+'" style="white-space:nowrap;">'+
+          '<div style="display:flex;flex-direction:column;gap:1px;line-height:17px;">'+
+            '<span><span style="color:var(--text-secondary);font-size:11px;">认领 </span><span style="color:var(--text);font-size:11px;">'+(o.claimedBy||o.subLead||'—')+'</span></span>'+
+            '<span><span style="color:var(--text-secondary);font-size:11px;">打包 </span><span style="color:var(--text);font-size:11px;">'+(packer||'—')+'</span></span>'+
+          '</div>'+
+        '</td>'+
         '<td rowspan="'+n+'" style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="'+(o.custReply||'')+'">'+(o.custReply||'')+'</td>'+
         '<td rowspan="'+n+'" style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(stripHtml(o.demand)||'')+'</td>'+
         '<td rowspan="'+n+'" class="sup-cell">'+pkgSuppliesCell(o)+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+o.createdAt+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+pkgCompanyOf(o)+'</td>'+
-        '<td rowspan="'+n+'" style="white-space:nowrap;">'+packDone+'</td>'+
+        '<td rowspan="'+n+'" class="sup-cell work-cell">'+pkgWorkCell(o)+'</td>'+
+        '<td rowspan="'+n+'" class="time-cell">'+pkgTimeCell(o.createdAt, assignedAt, packDone)+'</td>'+
         '<td rowspan="'+n+'" nowrap>'+acts+'</td></tr>';
       }
       return '<tr><td style="color:var(--primary);cursor:pointer;" onclick="showOrderPkgDetail('+o.id+')">'+xy+'</td></tr>';
     });
   }).join('');
-  document.getElementById('orderPackPoolList').innerHTML = html || '<tr><td colspan="18" style="text-align:center;color:var(--text-muted);padding:30px;">暂无待打包工单</td></tr>';
+  document.getElementById('orderPackPoolList').innerHTML = html || '<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:30px;">暂无待打包工单</td></tr>';
   renderPackPager(totalCount, totalPages);
 }
 
@@ -37416,7 +37464,7 @@ function xlRenderInvTable() {
         routeCells + '</tr>');
     });
   });
-  tb.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="15" style="text-align:center;color:var(--text-muted);padding:30px;">没有符合条件的库存明细</td></tr>';
+  tb.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:30px;">没有符合条件的库存明细</td></tr>';
 }
 function xlInvCheckOrder(cb) {
   var id = parseInt(cb.getAttribute('data-id'), 10);

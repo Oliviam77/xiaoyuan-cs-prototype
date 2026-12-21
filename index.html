@@ -3145,6 +3145,65 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
 #orderPackPoolWrap::-webkit-scrollbar-thumb:hover { background: #A9B3C0; }
 #orderPackPoolWrap::-webkit-scrollbar-track { background: #F3F4F6; }
 
+/* ===== 编辑物品名称底部弹窗 ===== */
+.parcel-bottom-sheet { position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:560px; max-width:100%; background:#fff; border-radius:0;
+  padding:18px 20px 20px; box-shadow:0 -8px 30px rgba(0,0,0,.14); box-sizing:border-box; }
+.parcel-bs-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.parcel-bs-head h4 { font-size:15px; font-weight:700; color:var(--text); }
+.parcel-bs-close { width:26px; height:26px; border-radius:50%; border:none; background:#F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#6B7280; }
+.parcel-bs-close svg { width:14px; height:14px; }
+.parcel-bs-no { font-size:12px; color:var(--text); margin-bottom:10px; }
+.parcel-bs-input { width:100%; height:38px; padding:0 10px; border:1px solid #E5E7EB; border-radius:10px; font-size:12px; outline:none; font-family:inherit; }
+.parcel-bs-input:focus { border-color:var(--primary); }
+.parcel-bs-row { display:flex; align-items:center; justify-content:space-between; margin:12px 0 16px; }
+.parcel-bs-chip { font-size:12px; padding:5px 10px; border-radius:8px; cursor:pointer; }
+.parcel-bs-row .parcel-bs-chip:first-child { background:var(--primary-light); color:var(--primary); font-weight:600; }
+.parcel-bs-row .parcel-bs-chip:last-child { background:#fff; border:1px solid #E5E7EB; color:var(--text-secondary); }
+.parcel-bs-btns { display:flex; gap:12px; }
+.parcel-bs-btn { flex:1; height:38px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; border:1px solid transparent; }
+.parcel-bs-btn.cancel { background:#fff; border-color:transparent; color:var(--text); }
+.parcel-bs-btn.ok { background:var(--primary); border-color:var(--primary); color:#fff; }
+.parcel-bs-btn.ok:hover { background:var(--primary-dark); border-color:var(--primary-dark); }
+
+/* 开始打包：集包包裹筛选分段（全部 / 无品名） */
+.pk-parcel-seg-btn { font-size:11px; border:none; cursor:pointer; border-radius:6px; padding:4px 14px; font-family:inherit; background:transparent; color:var(--text-secondary); }
+.pk-parcel-seg-btn.active { background:var(--primary-light); color:var(--primary); font-weight:600; }
+
+/* ===== 开始打包：拆包图片上传框（绿色系） ===== */
+.pk-xc-upload { display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box;
+  padding:14px 16px; border:1px dashed #A9C3D6; border-radius:10px; background:var(--primary-light); cursor:pointer; }
+.pk-xc-upload:hover { border-color:var(--primary); background:#DCEBF6; }
+.pk-xc-up-ico { width:34px; height:34px; border-radius:8px; background:#D2E4F1; color:var(--primary);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.pk-xc-up-ico svg { width:18px; height:18px; }
+.pk-xc-up-txt { display:flex; flex-direction:column; gap:2px; }
+.pk-xc-up-txt b { font-size:13px; font-weight:600; color:var(--text); }
+.pk-xc-up-txt small { font-size:11px; color:var(--text-secondary); }
+.pk-xc-thumb { position:relative; width:52px; height:52px; border-radius:6px; overflow:hidden; border:1px solid var(--border); }
+.pk-xc-thumb img { width:52px; height:52px; object-fit:cover; display:block; }
+.pk-xc-thumb .pk-xc-del { position:absolute; right:2px; top:2px; width:15px; height:15px; border-radius:50%;
+  background:var(--danger); color:#fff; font-size:11px; line-height:15px; text-align:center; cursor:pointer; }
+
+/* 包裹卡片 */
+.pkg-parcel-card { border:1px solid #D9E6E0; border-radius:10px; padding:10px 12px; margin-bottom:10px; background:#fff; }
+.pkg-parcel-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pkg-parcel-badge { width:20px; height:20px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:#fff; flex-shrink:0; }
+.pkg-parcel-badge.pu { background:var(--primary); }
+.pkg-parcel-badge.mi { background:#D9483B; }
+.pkg-parcel-no { font-size:13px; font-weight:600; color:var(--text); }
+.pkg-parcel-sel-wrap { position:relative; display:inline-flex; align-items:center; }
+.pkg-parcel-sel-wrap > select.pkg-parcel-sel { padding-right:16px; }
+.pkg-parcel-sel-arrow { position:absolute; right:5px; top:50%; transform:translateY(-52%); font-size:9px; line-height:1; pointer-events:none; }
+.pkg-parcel-sel.wh + .pkg-parcel-sel-arrow { color:#A96A1E; }
+.pkg-parcel-sel.tp + .pkg-parcel-sel-arrow { color:var(--primary); }
+.pkg-parcel-sel { font-size:11px; border-radius:6px; padding:2px 6px; border:1px solid transparent; outline:none; cursor:pointer;
+  font-family:inherit; -webkit-appearance:none; appearance:none; }
+.pkg-parcel-sel.wh { background:#FDF3E3; color:#A96A1E; border-color:#F3DDB8; }
+.pkg-parcel-sel.tp { background:var(--primary-light); color:var(--primary); border-color:#A9C3D6; }
+.pkg-parcel-meta { display:flex; align-items:center; gap:8px; margin:8px 0; font-size:11px; color:var(--text-secondary); }
+.pkg-parcel-meta .edit { margin-left:auto; color:var(--primary); font-weight:600; cursor:pointer; }
+
 /* ===== 打包完成：耗材登记（分段按钮 / 纸箱格） ===== */
 .pk-seg { display:inline-flex; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; flex-shrink:0; }
 .pk-seg-btn { min-width:52px; height:30px; padding:0 14px; border:none; background:var(--card); color:var(--text-secondary);
@@ -8180,19 +8239,46 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
       <h3 id="packStartTitle">开始打包</h3>
       <button type="button" class="modal-close-x" onclick="hidePackStart()" title="关闭" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       <div style="display:none;margin-bottom:8px;font-size:12px;color:var(--text-secondary);" id="packStartInfo"></div>
-      <div id="packStartAddGoodsArea" style="display:none;margin-bottom:10px;padding:10px 12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;">
-        <div style="font-size:11px;font-weight:600;color:#9A3412;margin-bottom:6px;display:flex;align-items:center;gap:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>加货单</div>
-        <div style="font-size:12px;color:#7C2D12;margin-bottom:6px;">加货单号：<b id="packStartAddGoodsXy" style="color:#9A3412;">&#8212;</b></div>
-        <div id="packStartAddGoodsPhotos" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      </div>
       <div style="display:none;margin-bottom:10px;padding:8px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;font-size:12px;color:#1D4ED8;line-height:1.6;" id="packStartMixTip"></div>
-      <!-- 开始打包：包裹数 + 按包裹上传对应照片 -->
+      <!-- 开始打包：清源仓/派力仓拆包图片上传 -->
+      <div id="packStartXcUpload" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">清源仓拆包图片 <span style="color:var(--danger);">*</span></div>
+        <label for="packStartXcInput" class="pk-xc-upload">
+          <span class="pk-xc-up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+          <span class="pk-xc-up-txt"><b>点击上传清源仓拆包图片</b><small>支持 JPG/PNG</small></span>
+        </label>
+        <input type="file" id="packStartXcInput" accept="image/jpeg,image/png" multiple style="display:none;" onchange="onPackStartXcBoxPhoto(this,'xc')">
+        <div id="packStartXcPreview" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+      </div>
+      <div id="packStartPlUpload" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">派力仓拆包图片 <span style="color:var(--danger);">*</span></div>
+        <label for="packStartPlInput" class="pk-xc-upload">
+          <span class="pk-xc-up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+          <span class="pk-xc-up-txt"><b>点击上传派力仓拆包图片</b><small>支持 JPG/PNG</small></span>
+        </label>
+        <input type="file" id="packStartPlInput" accept="image/jpeg,image/png" multiple style="display:none;" onchange="onPackStartXcBoxPhoto(this,'pl')">
+        <div id="packStartPlPreview" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+      </div>
+      <!-- 开始打包：集包包裹列表 -->
       <div id="packStartParcelArea" style="display:none;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-          <span style="font-size:13px;font-weight:600;">包裹数 <span id="packStartParcelTotal" style="color:var(--text-muted);font-weight:600;">共 0</span></span>
-          <span id="packStartParcelStat" style="margin-left:auto;font-size:11px;color:var(--text-muted);"></span>
+          <span style="font-size:13px;font-weight:600;">集包包裹</span>
+          <span style="margin-left:auto;display:inline-flex;align-items:center;gap:2px;background:#F3F5F4;border-radius:8px;padding:2px;">
+            <button type="button" id="packStartSegAll" onclick="setPackStartParcelFilter('all')" style="font-size:11px;border:none;cursor:pointer;border-radius:6px;padding:4px 14px;font-family:inherit;background:var(--primary-light);color:var(--primary);font-weight:600;">全部</button>
+            <button type="button" id="packStartSegNoName" onclick="setPackStartParcelFilter('noname')" style="font-size:11px;border:none;cursor:pointer;border-radius:6px;padding:4px 14px;font-family:inherit;background:transparent;color:var(--text-secondary);">无品名</button>
+          </span>
         </div>
-        <div id="packStartParcelList" style="border:1px solid var(--border);border-radius:8px;padding:8px;background:#FBFDFF;max-height:332px;overflow-y:auto;margin-bottom:12px;"></div>
+        <!-- 搜索框 + 扫码按钮 -->
+        <div id="packStartSearchRow" style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+          <div style="position:relative;flex:1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="packStartParcelSearch" type="text" placeholder="搜索包裹号 / 快递单号" oninput="renderPackStartParcelList()" style="width:100%;height:34px;padding:0 10px 0 30px;border:1px solid var(--border);border-radius:8px;font-size:12px;outline:none;font-family:inherit;">
+          </div>
+          <button type="button" id="packStartScanBtn" onclick="openPackScanModal()" title="扫码识别编号" style="width:34px;height:34px;border:1px solid #A9C3D6;border-radius:8px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--primary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="11" y1="7" x2="11" y2="17"/><line x1="13.5" y1="7" x2="13.5" y2="17"/><line x1="16" y1="7" x2="16" y2="17"/></svg>
+          </button>
+        </div>
+        <div id="packStartParcelList" style="margin-bottom:12px;"></div>
       </div>
       <!-- 打包完成：装箱明细已移除，箱数统一由「纸箱规格」维护 -->
       <div id="packStartBoxArea" style="display:none;">
@@ -8301,8 +8387,55 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
         </div>
       </div>
       <div id="packStartReasonWrap" style="margin-bottom:12px;"><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;">完成说明 <span style="color:var(--danger);">*</span></label><textarea id="packStartReason" placeholder="请填写完成说明，如：外箱已加固，封箱完整，标签清晰，可进入出库交接。" style="width:100%;height:70px;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;resize:vertical;font-family:inherit;"></textarea></div>
-      <div id="packStartFooter" style="position:sticky;bottom:-24px;z-index:6;display:flex;gap:8px;justify-content:flex-end;align-items:center;margin:10px -24px -24px;padding:12px 24px 14px;background:var(--card);border-top:1px solid var(--border-light);border-radius:0 0 var(--radius-lg) var(--radius-lg);"><span id="packStartAiHint" style="margin-right:auto;font-size:11px;color:#D97706;font-weight:600;"></span><button class="btn btn-sm" onclick="openPackImgDownload()" title="下载本单打包相关图片" style="border:1px solid var(--border);display:inline-flex;align-items:center;gap:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>下载</button><button class="btn btn-sm" onclick="hidePackStart()">取消</button><button class="btn btn-sm" id="packStartAiBtn" onclick="triggerParcelAiRecognize()" style="display:none;align-items:center;gap:4px;border:1px solid var(--primary);color:var(--primary);background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>AI识别</button><button class="btn btn-primary btn-sm" id="packStartSubmitBtn" onclick="submitPackStart()">确认提交</button></div>
+      <div id="packStartFooter" style="position:sticky;bottom:-24px;z-index:6;display:flex;gap:8px;justify-content:flex-end;align-items:center;margin:10px -24px -24px;padding:12px 24px 14px;background:var(--card);border-top:1px solid var(--border-light);border-radius:0 0 var(--radius-lg) var(--radius-lg);"><span id="packStartAiHint" style="margin-right:auto;font-size:11px;color:#D97706;font-weight:600;"></span><button class="btn btn-sm" onclick="hidePackStart()">取消</button><button class="btn btn-sm" onclick="savePackStartDraft()">保存</button><button class="btn btn-sm" onclick="openPackImgDownload()" title="下载本单打包相关图片" style="border:1px solid var(--border);display:inline-flex;align-items:center;gap:4px;">下载</button><button class="btn btn-sm" id="packStartAiBtn" onclick="triggerParcelAiRecognize()" style="display:none;align-items:center;gap:4px;border:1px solid var(--primary);color:var(--primary);background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>AI识别</button><button class="btn btn-primary btn-sm" id="packStartSubmitBtn" onclick="submitPackStart()">完成</button></div>
     </div></div>
+
+    <!-- 扫码识别编号弹窗 -->
+    <div class="modal-overlay" id="packScanModal" style="z-index:2200;">
+      <div class="modal" style="width:460px;max-height:86vh;overflow-y:auto;">
+        <h3 style="margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:6px;">扫码识别编号</h3>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">上传或拍摄包裹面单 / 条码图片，自动识别快递单号</div>
+        <div id="packScanDrop" style="border:1px dashed #A9C3D6;border-radius:10px;background:var(--primary-light);padding:18px 14px;text-align:center;cursor:pointer;" onclick="document.getElementById('packScanFile').click()">
+          <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:10px;background:#D2E4F1;color:var(--primary);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="10.5" y1="8" x2="10.5" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);">点击上传条形码 / 面单图片</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">支持 JPG / PNG，可多张上传</div>
+          <div id="packScanThumbs" style="display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;"></div>
+        </div>
+        <input type="file" id="packScanFile" accept="image/*" multiple style="display:none;" onchange="onPackScanFileChange(this)">
+        <div id="packScanStatus" style="display:none;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:var(--primary);font-weight:600;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><circle cx="12" cy="12" r="9" opacity=".3"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>
+          正在识别条形码…
+        </div>
+        <div id="packScanResult" style="display:none;margin-top:12px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:#fff;">
+          <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">识别结果</div>
+          <div id="packScanCode" style="font-size:15px;font-weight:700;color:var(--primary);word-break:break-all;"></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" class="btn btn-sm" onclick="closePackScanModal()">取消</button>
+          <button type="button" class="btn btn-sm" id="packScanRetryBtn" style="display:none;border:1px solid var(--primary);color:var(--primary);background:#fff;" onclick="document.getElementById('packScanFile').click()">重新上传</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 编辑物品名称底部弹窗 -->
+    <div class="modal-overlay" id="parcelNameEditModal" style="z-index:2300;">
+      <div class="parcel-bottom-sheet">
+        <div class="parcel-bs-head">
+          <h4>编辑物品名称</h4>
+          <button type="button" class="parcel-bs-close" onclick="closeParcelItemNameEdit()" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="parcelNameEditNo" class="parcel-bs-no">—</div>
+        <input type="text" id="parcelNameEditInput" placeholder="请输入物品名称" class="parcel-bs-input">
+        <div class="parcel-bs-btns" style="margin-top:16px;">
+          <button type="button" class="parcel-bs-btn cancel" onclick="closeParcelItemNameEdit()">取消</button>
+          <button type="button" class="parcel-bs-btn ok" onclick="confirmParcelItemNameEdit()">保存</button>
+        </div>
+      </div>
+    </div>
 
     <!-- 仓库新增 / 编辑弹框 -->
     <div class="modal-overlay" id="warehouseModal" style="z-index:2150;">
@@ -11153,7 +11286,7 @@ function switchRole(role, el) {
       tabs.forEach(function(t){ t.classList.remove('active'); });
       var found = false;
       tabs.forEach(function(t){ if(t.textContent.trim()==='待打包'){t.classList.add('active');found=true;} });
-      if (found) { currentPackStage = 'pendingPack'; }
+      if (found) { currentPackStage = 'pendingPack'; saveLastView({ page: 'orderPack', packStage: 'pendingPack' }); syncPackStageTab(); }
     }
     renderOrderPackPool(); renderOrderPackStats();
   }
@@ -11178,6 +11311,46 @@ function switchRole(role, el) {
   redrawActivePageForScope();
   var labels = { super: '超管（全部可见）', manager: '主管（本部门）', employee: '员工（本人指派）', agent: '代理商（' + (orgOvShortName(roleCompanyScope()) || '本主体') + '，仅本公司数据）' };
   showToast('已切换：' + labels[role]);
+  // 记住当前身份：刷新/重开时恢复（sessionStorage 按标签页保留）
+  try { sessionStorage.setItem('whRole', role); } catch (e) {}
+  saveLastView({ role: role });
+}
+
+// 启动时按上次选择的身份回放（重绘按钮显隐/高亮，不弹切换 toast）
+function restoreRole(role) {
+  if (!role || role === currentRole) return;
+  var el = document.getElementById('roleBtn' + role.charAt(0).toUpperCase() + role.slice(1));
+  currentRole = role;
+  if (el) {
+    document.querySelectorAll('.role-btn').forEach(function(b){ b.classList.remove('active'); });
+    el.classList.add('active');
+  }
+  var isEmp = (role === 'employee');
+  var isAgent = (role === 'agent');
+  var deptSel = document.getElementById('ticketFilterDept');
+  if (deptSel) { deptSel.style.display = (role === 'super') ? '' : 'none'; deptSel.value = 'all'; }
+  currentFilterDept = 'all';
+  ['trainingDeptFilterWrap','extTrainingDeptFilterWrap','attrTrainDeptFilterWrap'].forEach(function(id){
+    var w = document.getElementById(id);
+    if (w) w.style.display = (role === 'super') ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-super-only').forEach(function(n){ n.style.display = (role === 'super') ? '' : 'none'; });
+  ['tag','dashboard','group'].forEach(function(p){
+    var nav = document.querySelector('[data-page="'+p+'"]');
+    if (nav) nav.style.display = isEmp ? 'none' : '';
+  });
+  document.querySelectorAll('.pack-btn-super').forEach(function(b){ b.style.display = (role==='super') ? '' : 'none'; });
+  document.querySelectorAll('.pick-btn-super').forEach(function(b){ b.style.display = (role==='super') ? '' : 'none'; });
+  document.querySelectorAll('.pack-btn-manager').forEach(function(b){ b.style.display = (role==='manager') ? '' : 'none'; });
+  document.querySelectorAll('.pkg-batch-btn').forEach(function(b){ b.style.display = (role==='super'||role==='manager') ? '' : 'none'; });
+  if (typeof applyTicketColSuperVisibility === 'function') applyTicketColSuperVisibility();
+  applyTopNavRoleVisibility();
+  applyAgentFilterVisibility();
+  var activeTop = document.querySelector('.top-nav-item.active');
+  applyNavGroup(activeTop ? activeTop.getAttribute('data-group') : 'home');
+  if (isAgent && currentNavGroup === 'org') switchTopNav('config');
+  if (typeof orgState !== 'undefined' && orgState) { orgState.cid = 0; orgState.deptId = 0; }
+  if (typeof orgDeptFilter !== 'undefined' && orgDeptFilter) { orgDeptFilter.cid = 0; orgDeptFilter.kw = ''; }
 }
 
 // ========== PAGE NAVIGATION ==========
@@ -13080,11 +13253,19 @@ function switchTopNav(group, el) {
   showPage(defPage);
 }
 
+var currentPageId = '';
+function saveLastView(patch) {
+  try {
+    var st = JSON.parse(sessionStorage.getItem('whLastView') || '{}') || {};
+    if (patch) for (var k in patch) st[k] = patch[k];
+    sessionStorage.setItem('whLastView', JSON.stringify(st));
+  } catch (e) {}
+}
 function showPage(pageId) {
+  currentPageId = pageId;
+  saveLastView({ page: pageId });
   dismissLogPopup();
   if (pageId === 'whTransfers' && typeof whRefreshTransferCounts === 'function') setTimeout(whRefreshTransferCounts, 0);
-  // Save current page for refresh recovery
-  localStorage.setItem('currentPage', pageId);
   // Hide all pages
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   // Show selected page
@@ -13155,6 +13336,7 @@ function showPage(pageId) {
   if (pageId === 'orderPick') { renderOrderPickStats(); renderOrderPickPool(); }
   if (pageId === 'orderPack') { 
     updatePackTabsByRole();
+    syncPackStageTab();
     renderPackStatusFilter();
     renderOrderPackStats(); renderOrderPackPool();
   }
@@ -26199,11 +26381,12 @@ function showOrderPkgDetail(id) {
   }
   // 重组为「基本信息 + Tab」结构；除「包裹分单」外默认展示「客户要求」Tab
   restructurePkgDetail();
-  var _curPage = localStorage.getItem('currentPage') || '';
+  var _curPage = (typeof currentPageId !== 'undefined' && currentPageId) || '';
   var _defaultTab = (_curPage === 'orderGoodsAudit' || _curPage === 'orderMerge') ? 'package' : 'customer';
   var _defaultTabEl = document.querySelector('#pkgDetailTabBar .sub-tab-item[onclick*="'+_defaultTab+'"]');
   switchPkgDetailTab(_defaultTab, _defaultTabEl || document.querySelector('#pkgDetailTabBar .sub-tab-item'));
   document.getElementById('orderPkgDrawer').classList.add('show');
+  saveLastView({ drawerId: o.id });
 }
 
 // ===== 详情页「财务明细」Tab：核款记录 + 收款记录 =====
@@ -28749,6 +28932,7 @@ function getStatusFlowLabel(o) {
 }
 function hideOrderPkgDrawer() {
   document.getElementById('orderPkgDrawer').classList.remove('show');
+  saveLastView({ drawerId: null });
   var footerEl = document.getElementById('drawerPkgFooter');
   if (footerEl) { footerEl.innerHTML = ''; footerEl.style.display = 'none'; }
 }
@@ -29006,10 +29190,18 @@ function confirmOrderPick() {
 
 // ========== PAGE: 打包管理 ==========
 var currentPackStage = 'all';
+function syncPackStageTab() {
+  document.querySelectorAll('#orderPackPoolPanel .sub-tab-item').forEach(function(t){
+    var oc = t.getAttribute('onclick') || '';
+    var isAct = oc.indexOf("switchPackStage('" + currentPackStage + "'") >= 0;
+    t.classList.toggle('active', isAct && t.style.display !== 'none');
+  });
+}
 function switchPackStage(stage, el) {
   currentPackStage = stage;
-  document.querySelectorAll('#orderPackPoolPanel .sub-tab-item').forEach(function(t){ t.classList.remove('active'); });
-  el.classList.add('active');
+  saveLastView({ page: 'orderPack', packStage: stage });
+  syncPackStageTab();
+  if (el && el.style.display !== 'none') el.classList.add('active');
   renderPackStatusFilter();
   renderOrderPackPool(); renderOrderPackStats();
 }
@@ -31018,6 +31210,7 @@ function renderPackPager(total, totalPages) {
   });
   h += '<button type="button" style="' + btnStyle(false) + '" ' + (currentPackPage >= totalPages - 1 ? 'disabled' : '') + ' onclick="gotoPackPage(' + (currentPackPage + 1) + ')">下一页</button>';
   h += '</div></div>';
+  if (!h) h = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:12px;">没有符合条件的包裹</div>';
   box.innerHTML = h;
 }
 
@@ -33157,7 +33350,7 @@ function startPackMine(id, mode) {
   var stTitle = document.getElementById('packStartTitle');
   if (stTitle) stTitle.textContent = (packDialogMode === 'complete') ? '打包完成' : '开始打包';
   var stBtn = document.getElementById('packStartSubmitBtn');
-  if (stBtn) stBtn.textContent = (packDialogMode === 'complete') ? '确认完成' : '确认提交';
+  if (stBtn) stBtn.textContent = (packDialogMode === 'complete') ? '确认完成' : '完成';
   // 耗材与工时登记：仅「打包完成」显示
   var supWrap = document.getElementById('packDoneSupplies');
   if (supWrap) {
@@ -33173,21 +33366,6 @@ function startPackMine(id, mode) {
   } else {
     mixTip.style.display = 'none';
   }
-  // 加货单展示（有加货单号的订单显示）
-  var addGoodsArea = document.getElementById('packStartAddGoodsArea');
-  if (o && o.addGoodsXy) {
-    addGoodsArea.style.display = '';
-    document.getElementById('packStartAddGoodsXy').textContent = o.addGoodsXy;
-    var addPhotos = o.addGoodsPhotos || [];
-    document.getElementById('packStartAddGoodsPhotos').innerHTML = addPhotos.map(function(name){
-      return '<div style="width:56px;height:56px;background:#FFEDD5;border:1px solid #FED7AA;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;" title="'+name+'">'+
-        '<svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" style="width:18px;height:18px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'+
-        '<div style="font-size:8px;color:#9A3412;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+name+'</div>'+
-      '</div>';
-    }).join('');
-  } else {
-    addGoodsArea.style.display = 'none';
-  }
   // 按入口切换内容区：「开始打包」= 包裹数 + 按包裹上传对应照片；「打包完成」= 按箱（箱号 + 箱内物品）
   var parcelArea = document.getElementById('packStartParcelArea');
   var boxArea = document.getElementById('packStartBoxArea');
@@ -33197,16 +33375,32 @@ function startPackMine(id, mode) {
     if (boxArea) boxArea.style.display = 'none';
     packStartParcelState = packStartInitParcels(o);
     packStartAiReset();
-    if (aiBtn) aiBtn.style.display = 'inline-flex';
+    if (aiBtn) aiBtn.style.display = 'none';   // 按新截图：底部不显示 AI识别按钮
     // 回填已上传的包裹照片（重新打开时）
     var savedParcels = (o && o.packStartParcels) ? o.packStartParcels : [];
     packStartParcelState.forEach(function(p){
       var sv = savedParcels.filter(function(s){ return s.express === p.express; })[0];
       if (sv) {
         p.type = sv.type || p.type;
+        p.warehouse = sv.warehouse || p.warehouse || '清源仓';
         p.photos = (sv.photos || []).map(function(ph){ return { name: ph.name, url: ph.url }; });
+        // 草稿里保存过的物品名称（含清空后的「无名品」）回填，避免重开弹窗后回到旧名称
+        var namesSrc = (sv.itemsNames && sv.itemsNames.length) ? sv.itemsNames.join('、') : (typeof sv.items === 'string' ? sv.items : '');
+        if (namesSrc) {
+          var savedNames = String(namesSrc).split('、').map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+          if (savedNames.length) {
+            p.items.forEach(function(it, k){ it.name = savedNames[k] !== undefined ? savedNames[k] : savedNames[savedNames.length - 1]; });
+          }
+        }
       }
     });
+    // 重置拆包图片上传区（有草稿则回填）
+    if (o && o.packStartXcPhotos) packStartXcPhotos = { xc: (o.packStartXcPhotos.xc || []).slice(), pl: (o.packStartXcPhotos.pl || []).slice() };
+    else packStartXcPhotos = { xc: [], pl: [] };
+    renderPackStartXcPreview('xc');
+    renderPackStartXcPreview('pl');
+    var sw = document.getElementById('packStartParcelSearch');
+    if (sw) sw.value = '';
     renderPackStartParcelList();
   } else {
     if (parcelArea) parcelArea.style.display = 'none';
@@ -33289,12 +33483,12 @@ function packStartInitParcels(o) {
   (o.packItems || []).forEach(function(it){
     var key = it.image || '未分组';
     if (!groups[key]) {
-      groups[key] = { key: key, express: getImgGroupNo(o.id, key), items: [], type: '华侨包', photos: [] };
+      groups[key] = { key: key, express: getImgGroupNo(o.id, key), items: [], type: '华侨包', warehouse: '清源仓', photos: [] };
       order.push(groups[key]);
     }
     groups[key].items.push(it);
   });
-  if (!order.length) order.push({ key:'未分组', express:'—', items: [], type:'华侨包', photos: [] });
+  if (!order.length) order.push({ key:'未分组', express:'—', items: [], type:'华侨包', warehouse:'清源仓', photos: [] });
   return order;
 }
 function packStartParcelPhotoCount() {
@@ -33307,42 +33501,59 @@ function renderPackStartParcelList() {
   var uploaded = packStartParcelState.filter(function(p){ return (p.photos || []).length > 0; }).length;
   var photoCnt = packStartParcelPhotoCount();
   var totEl = document.getElementById('packStartParcelTotal');
-  if (totEl) totEl.textContent = '共 ' + totalParcels;
-  var statEl = document.getElementById('packStartParcelStat');
-  if (statEl) statEl.innerHTML = '<span style="color:' + (uploaded === totalParcels ? '#16A34A' : '#D97706') + ';font-weight:600;">已上传 ' + uploaded + '/' + totalParcels + '</span> 个包裹 · 共 ' + photoCnt + ' 张照片';
+  if (totEl) totEl.textContent = totalParcels;
+  // 新截图：标题右侧为「全部 / 无品名」筛选分段，不再显示已上传统计
   if (!totalParcels) {
     box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">该订单暂无包裹数据</div>';
     return;
   }
+  var kw = (document.getElementById('packStartParcelSearch') && document.getElementById('packStartParcelSearch').value || '').trim().toLowerCase();
   var h = '';
   packStartParcelState.forEach(function(p, i){
+    if (kw && String(p.express || '').toLowerCase().indexOf(kw) < 0) return;
+    // 「无品名」筛选：只显示没有物品名称的包裹
+    var isNoName = !p.items.some(function(it){ return String(it.name || '').trim() && String(it.name).trim() !== '无名品'; });
+    if (packStartParcelFilter === 'noname' && !isNoName) return;
     var qty = p.items.reduce(function(n, it){ return n + (it.qty || 1); }, 0);
-    var names = p.items.map(function(it){ return it.name + '×' + (it.qty || 1); }).join('、') || '—';
-    var isBig = p.type === '超大件';
-    var tColor = isBig ? '#D97706' : '#16A34A';
-    var tBg = isBig ? '#FEF3C7' : '#E7F3FB';
+    var names = isNoName ? '无名品' : p.items.map(function(it){ return it.name + '×' + (it.qty || 1); }).join('、');
+    var cat0 = p.cat || (p.items[0] && (p.items[0].cat || '')) || '';
+    var isMi = (cat0 === '敏货');
+    var wh = p.warehouse || '清源仓';
     var hasPhoto = (p.photos || []).length > 0;
-    h += '<div style="border:1px solid ' + (hasPhoto ? '#BBF7D0' : 'var(--border)') + ';border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fff;">' +
-      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '<span style="font-size:12px;font-weight:600;color:var(--text);">' + p.express + '</span>' +
-        '<span style="font-size:11px;color:var(--text-muted);">' + p.items.length + ' 项 · ' + qty + ' 件</span>' +
-        '<span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;">' +
-          '<select onchange="setPackStartParcelType(' + i + ',this.value)" title="包裹类型" style="font-size:11px;font-weight:600;color:' + tColor + ';background:' + tBg + ';border:1px solid ' + tColor + ';border-radius:6px;padding:2px 6px;outline:none;cursor:pointer;">' +
+    h += '<div class="pkg-parcel-card">' +
+      '<div class="pkg-parcel-head">' +
+        '<span class="pkg-parcel-badge ' + (isMi ? 'mi' : 'pu') + '">' + (isMi ? '敏' : '普') + '</span>' +
+        '<span class="pkg-parcel-no">' + p.express + '</span>' +
+        '<span style="margin-left:auto;display:inline-flex;gap:6px;">' +
+          '<span class="pkg-parcel-sel-wrap">' +
+          '<select class="pkg-parcel-sel wh" onchange="setPackStartParcelWarehouse(' + i + ',this.value)" title="仓库">' +
+            ['清源仓','派力仓'].map(function(w){ return '<option value="' + w + '"' + (wh === w ? ' selected' : '') + '>' + w + '</option>'; }).join('') +
+          '</select>' +
+          '<span class="pkg-parcel-sel-arrow" aria-hidden="true">▾</span>' +
+          '</span>' +
+          '<span class="pkg-parcel-sel-wrap">' +
+          '<select class="pkg-parcel-sel tp" onchange="setPackStartParcelType(' + i + ',this.value)" title="包裹类型">' +
             PACK_START_TYPES.map(function(t){ return '<option value="' + t + '"' + (p.type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') +
           '</select>' +
+          '<span class="pkg-parcel-sel-arrow" aria-hidden="true">▾</span>' +
+          '</span>' +
         '</span>' +
       '</div>' +
-      '<div style="font-size:11px;color:var(--text-secondary);margin:4px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + names + '">' + names + '</div>' +
+      '<div class="pkg-parcel-meta">' +
+        '<span>' + p.items.length + '项</span>' +
+        '<span>' + qty + '件</span>' +
+        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;" title="' + names + '">' + names + '</span>' +
+        '<span class="edit" onclick="openParcelItemNameEdit(' + i + ')">编辑</span>' +
+      '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;">';
     (p.photos || []).forEach(function(ph, pi){
-      h += '<div style="position:relative;width:62px;height:62px;border-radius:6px;overflow:hidden;border:1px solid var(--border);">' +
-        '<img src="' + ph.url + '" alt="" style="width:62px;height:62px;object-fit:cover;display:block;background:#F1F5F9;">' +
-        '<span onclick="removePackStartParcelPhoto(' + i + ',' + pi + ')" title="删除" style="position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--danger);color:#fff;font-size:11px;line-height:15px;text-align:center;cursor:pointer;">×</span>' +
+      h += '<div class="pk-xc-thumb" style="width:72px;height:72px;">' +
+        '<img src="' + ph.url + '" alt="" style="width:72px;height:72px;object-fit:cover;display:block;background:#F1F5F9;">' +
+        '<span class="pk-xc-del" onclick="removePackStartParcelPhoto(' + i + ',' + pi + ')" title="删除">×</span>' +
       '</div>';
     });
-    h += '<label style="width:62px;height:62px;border:1px dashed ' + (hasPhoto ? 'var(--border)' : '#F59E0B') + ';border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:2px;color:' + (hasPhoto ? 'var(--text-muted)' : '#D97706') + ';background:' + (hasPhoto ? '#fff' : '#FFFBEB') + ';">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;"><path d="M12 5v14"/><path d="M5 12h14"/></svg>' +
-      '<span style="font-size:9px;">上传照片</span>' +
+    h += '<label class="pk-xc-thumb" style="width:72px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:3px;border:1px dashed #A9C3D6;background:var(--primary-light);color:var(--primary);border-radius:8px;">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>' +
       '<input type="file" accept="image/*" multiple style="display:none;" onchange="onPackStartParcelFileChange(this,' + i + ')">' +
     '</label>';
     h += '</div>';
@@ -33376,7 +33587,242 @@ function renderPackStartParcelList() {
   });
   box.innerHTML = h;
 }
-// ===== 开始打包：AI 识别结果可编辑（修改 / 删除 / 新增） =====
+// ===== 开始打包：保存草稿（定义在下方 submitPackStart 附近，保持唯一） =====
+
+// ===== 开始打包：包裹筛选（全部 / 无品名） =====
+var packStartParcelFilter = 'all';
+
+function setPackStartParcelFilter(mode) {
+  packStartParcelFilter = mode;
+  var all = document.getElementById('packStartSegAll');
+  var nn = document.getElementById('packStartSegNoName');
+  if (all && nn) {
+    var on = 'font-size:11px;border:none;cursor:pointer;border-radius:6px;padding:4px 14px;font-family:inherit;background:var(--primary-light);color:var(--primary);font-weight:600;';
+    var off = 'font-size:11px;border:none;cursor:pointer;border-radius:6px;padding:4px 14px;font-family:inherit;background:transparent;color:var(--text-secondary);';
+    all.setAttribute('style', mode === 'noname' ? off : on);
+    nn.setAttribute('style', mode === 'noname' ? on : off);
+  }
+  renderPackStartParcelList();
+}
+
+// ===== 开始打包：清源仓/派力仓拆包图片上传 =====
+var packStartXcPhotos = { xc: [], pl: [] };
+
+function onPackStartXcBoxPhoto(input, which) {
+  var files = input.files || [];
+  for (var k = 0; k < files.length; k++) {
+    (function(f){
+      var reader = new FileReader();
+      reader.onload = function(e){
+        packStartXcPhotos[which].push({ name: f.name, url: e.target.result });
+        renderPackStartXcPreview(which);
+      };
+      reader.readAsDataURL(f);
+    })(files[k]);
+  }
+  input.value = '';
+}
+
+function renderPackStartXcPreview(which) {
+  var el = document.getElementById(which === 'xc' ? 'packStartXcPreview' : 'packStartPlPreview');
+  if (!el) return;
+  var arr = packStartXcPhotos[which] || [];
+  el.innerHTML = arr.map(function(ph, i){
+    return '<div class="pk-xc-thumb">' +
+      '<img src="' + ph.url + '" alt="">' +
+      '<span class="pk-xc-del" onclick="removePackStartXcPhoto(\'' + which + '\',' + i + ')" title="删除">×</span>' +
+    '</div>';
+  }).join('');
+}
+
+function removePackStartXcPhoto(which, i) {
+  if (!packStartXcPhotos[which]) return;
+  packStartXcPhotos[which].splice(i, 1);
+  renderPackStartXcPreview(which);
+}
+
+// ===== 开始打包：包裹仓库切换 =====
+function setPackStartParcelWarehouse(i, v) {
+  if (packStartParcelState[i]) packStartParcelState[i].warehouse = v;
+  renderPackStartParcelList();
+}
+
+// ===== 开始打包：扫码识别编号（先弹窗上传面单/条码图片，识别后填入） =====
+var packScanFiles = [];
+
+function openPackScanModal() {
+  packScanFiles = [];
+  var modal = document.getElementById('packScanModal');
+  if (!modal) return;
+  var file = document.getElementById('packScanFile'); if (file) file.value = '';
+  var thumbs = document.getElementById('packScanThumbs');
+  if (thumbs) { thumbs.innerHTML = ''; thumbs.style.display = 'none'; }
+  var st = document.getElementById('packScanStatus'); if (st) st.style.display = 'none';
+  var res = document.getElementById('packScanResult'); if (res) res.style.display = 'none';
+  var code = document.getElementById('packScanCode'); if (code) code.textContent = '';
+  var retry = document.getElementById('packScanRetryBtn'); if (retry) retry.style.display = 'none';
+  modal.classList.add('show');
+}
+function closePackScanModal() {
+  var modal = document.getElementById('packScanModal');
+  if (modal) modal.classList.remove('show');
+  packScanFiles = [];
+}
+function onPackScanFileChange(input) {
+  var files = input.files || [];
+  if (!files.length) return;
+  var total = files.length, done = 0;
+  packScanFiles = [];
+  var thumbs = document.getElementById('packScanThumbs');
+  if (thumbs) thumbs.innerHTML = '';
+  function renderPackScanThumbs() {
+    if (!thumbs) return;
+    thumbs.style.display = 'flex';
+    thumbs.innerHTML = packScanFiles.map(function (p) {
+      return '<img src="' + p.url + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border);background:#fff;">';
+    }).join('');
+  }
+  for (var i = 0; i < files.length; i++) {
+    (function (f) {
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        packScanFiles.push({ name: f.name, url: e.target.result });
+        renderPackScanThumbs();
+        done++;
+        if (done >= total) simulatePackScanRecognize();
+      };
+      reader.readAsDataURL(f);
+    })(files[i]);
+  }
+}
+function simulatePackScanRecognize() {
+  var st = document.getElementById('packScanStatus');
+  var res = document.getElementById('packScanResult');
+  var retry = document.getElementById('packScanRetryBtn');
+  if (res) res.style.display = 'none';
+  if (retry) retry.style.display = 'none';
+  if (st) st.style.display = 'flex';
+  setTimeout(function () {
+    if (st) st.style.display = 'none';
+    // 演示数据：取当前订单一包里已经出现的快递单号作为“识别结果”；取不到则用占位号
+    var cand = '';
+    (packStartParcelState || []).forEach(function (p) { if (!cand && p.express && p.express !== '—') cand = p.express; });
+    if (!cand) cand = 'SF' + String(Date.now()).slice(-12);
+    var card = document.getElementById('packScanResult');
+    var code = document.getElementById('packScanCode');
+    if (code) code.textContent = cand;
+    if (card) card.style.display = 'block';
+    if (retry) retry.style.display = '';
+    // 识别完成 → 自动填入搜索框并关闭弹窗
+    setTimeout(function () {
+      applyPackScanResult();
+    }, 700);
+  }, 900);
+}
+function applyPackScanResult() {
+  var code = (document.getElementById('packScanCode') || {}).textContent || '';
+  if (!code) return;
+  var input = document.getElementById('packStartParcelSearch');
+  if (input) { input.value = code; }
+  closePackScanModal();
+  if (typeof renderPackStartParcelList === 'function') renderPackStartParcelList();
+  if (typeof showToast === 'function') showToast('已填入识别结果：' + code);
+}
+// 兼容旧调用名
+function packStartScanMock() { openPackScanModal(); }
+
+// ===== 开始打包：编辑物品名称底部弹窗 =====
+var parcelNameEditIdx = -1;
+
+function openParcelItemNameEdit(i) {
+  var p = packStartParcelState[i];
+  if (!p) return;
+  parcelNameEditIdx = i;
+  var modal = document.getElementById('parcelNameEditModal');
+  if (!modal) return;
+  document.getElementById('parcelNameEditNo').textContent = p.express || '—';
+  var inp = document.getElementById('parcelNameEditInput');
+  var names = p.items.map(function(it){ return it.name; }).join('、');
+  inp.value = (names === '无名品' || !names) ? '' : names;
+  modal.classList.add('show');
+  alignParcelSheetToMain();
+}
+if (typeof window !== 'undefined' && !window.__parcelSheetResizeBound) {
+  window.__parcelSheetResizeBound = true;
+  window.addEventListener('resize', function () {
+    var m = document.getElementById('parcelNameEditModal');
+    if (m && m.classList.contains('show')) alignParcelSheetToMain();
+  });
+}
+
+// 让「编辑物品名称」弹窗与主弹窗同宽、底边对齐（读取主弹窗真实位置）
+function alignParcelSheetToMain() {
+  var mainModal = document.querySelector('#packStartModal .modal');
+  var sheet = document.querySelector('#parcelNameEditModal .parcel-bottom-sheet');
+  if (!mainModal || !sheet) return;
+  var r = mainModal.getBoundingClientRect();
+  sheet.style.left = r.left + 'px';
+  sheet.style.transform = 'none';
+  sheet.style.width = r.width + 'px';
+  sheet.style.bottom = (window.innerHeight - r.bottom) + 'px';
+}
+
+function closeParcelItemNameEdit() {
+  var modal = document.getElementById('parcelNameEditModal');
+  if (modal) modal.classList.remove('show');
+  parcelNameEditIdx = -1;
+}
+
+function confirmParcelItemNameEdit() {
+  var p = packStartParcelState[parcelNameEditIdx];
+  var inp = document.getElementById('parcelNameEditInput');
+  var raw = (inp && inp.value || '').trim();
+  if (p) {
+    if (!raw) {
+      // 清空保存 = 删除该包裹的全部物品名称（兜底为「无名品」，避免 qty=0）
+      if (p.items.length) {
+        p.items.forEach(function(it){ it.name = '无名品'; });
+      } else {
+        p.items.push({ name: '无名品', qty: 1, cat: '普货' });
+      }
+    } else {
+      // 支持用顿号/逗号/换行分隔多个物品名；与弹窗回显保持一致，按原物品顺序逐个对应
+      var parts = raw.split(/[、,，\n]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+      if (!parts.length) parts = [raw];
+      if (!p.items.length) {
+        p.items.push({ name: parts[0], qty: 1, cat: '普货' });
+        for (var k = 1; k < parts.length; k++) p.items.push({ name: parts[k], qty: 1, cat: '普货' });
+      } else {
+        if (parts.length === 1) {
+          // 只输入一个名称：视为「整个包裹统一改名」，覆盖到全部物品
+          p.items.forEach(function(it){ it.name = parts[0]; });
+        } else {
+          for (var j = 0; j < p.items.length; j++) {
+            var nm = parts[j] !== undefined ? parts[j] : parts[parts.length - 1];
+            p.items[j].name = nm;
+          }
+          // 名称比原物品多：补成新物品
+          for (var m = p.items.length; m < parts.length; m++) {
+            p.items.push({ name: parts[m], qty: 1, cat: p.items[0] ? (p.items[0].cat || '普货') : '普货', image: p.items[0] ? p.items[0].image : undefined, pkgCat: p.items[0] ? p.items[0].pkgCat : undefined });
+          }
+        }
+      }
+    }
+    // 同步到已生成的 AI 识别结果（若存在），避免「完成」提交时把它覆盖回旧名称
+    if (p.recognized && p.recognized.length) {
+      for (var r = 0; r < p.recognized.length; r++) {
+        var src = p.items[r];
+        if (src) p.recognized[r].name = src.name;
+      }
+      if (typeof packStartSyncRecognizedItems === 'function') packStartSyncRecognizedItems();
+    }
+  }
+  closeParcelItemNameEdit();
+  renderPackStartParcelList();
+  if (typeof showToast === 'function') showToast(raw ? '已保存物品名称' : '已清空物品名称');
+}
+
+// ===== 开始打包：AI 识别结果可编辑（修改 / 删除 / 新增） ===== 
 function packStartSyncRecognizedItems() {
   packStartItems = packStartParcelState.reduce(function(a, p){ return a.concat(p.recognized || []); }, []);
   return packStartItems;
@@ -34299,6 +34745,15 @@ function savePackStartDraft() {
   if (!o) return;
   // 按箱保存草稿：箱号 / 所属仓库 / 勾选物品 / 图片文件名
   o.packStartBoxes = packStartBoxes.map(clonePackBox);
+  // 开始打包（按包裹）草稿：保存物品名称/仓库/类型/照片，重开弹窗可回填
+  o.packStartParcels = packStartParcelState.map(function(p){
+    return { express: p.express, type: p.type, warehouse: p.warehouse || '清源仓', items: p.items.length,
+             itemsNames: p.items.map(function(it){ return it.name; }),
+             photos: (p.photos || []).map(function(ph){ return { name: ph.name, url: ph.url }; }) };
+  });
+  o.packStartXcPhotos = { xc: (packStartXcPhotos && packStartXcPhotos.xc || []).slice(), pl: (packStartXcPhotos && packStartXcPhotos.pl || []).slice() };
+  o.packStartPhotos = packStartParcelState.reduce(function(n, p){ return n + ((p.photos || []).length); }, 0);
+  o.packStartReason = (document.getElementById('packStartReason') || {}).value || '';
   o.packDraftAt = new Date().toISOString().slice(0,16).replace('T',' ');
   hidePackStart();
   renderOrderPackPool(); renderOrderPackStats();
@@ -34337,7 +34792,16 @@ function submitPackStart() {
       alert('请为包裹 ' + missing[0].express + ' 上传对应照片' + (missing.length > 1 ? ('（还有 ' + (missing.length - 1) + ' 个包裹未上传）') : ''));
       return;
     }
-    if (!packStartAiDone) { alert('请先点击「AI识别」识别上传的物品清单'); return; }
+    // 新截图流程：底部无 AI识别 按钮，未识别时直接按已有物品清单提交
+    if (!packStartAiDone && !packStartParcelState.some(function(p){ return (p.recognized || []).length; })) {
+      packStartParcelState.forEach(function(p){
+        p.recognized = (p.items || []).map(function(it){
+          return { name: it.name, qty: it.qty || 1, cat: it.cat || '普货', brand: it.brand || '', cf: it.cf || '否',
+                   image: p.key, pkgCat: p.type };
+        });
+      });
+      packStartAiDone = true;
+    }
     var now0 = new Date().toISOString().slice(0,16).replace('T',' ');
     // 用 AI 识别结果更新订单的包裹清单（物品名称 / 品牌 / 仿牌 / 数量 / 属性）
     var recAll = [];
@@ -34349,7 +34813,8 @@ function submitPackStart() {
     if (recAll.length) o.packItems = recAll;
     o.packAiRecognizedAt = now0;
     o.packStartParcels = packStartParcelState.map(function(p){
-      return { express: p.express, type: p.type, items: p.items.length,
+      return { express: p.express, type: p.type, warehouse: p.warehouse || '清源仓', items: p.items.length,
+               itemsNames: p.items.map(function(it){ return it.name; }),
                photos: (p.photos || []).map(function(ph){ return { name: ph.name, url: ph.url }; }) };
     });
     o.packStartPhotos = packStartParcelPhotoCount();
@@ -40409,13 +40874,40 @@ function hideBootSplash() {
     setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 320);
   }, wait);
 }
-// Restore last page or default to home
-var savedPage = localStorage.getItem('currentPage');
-if (savedPage && document.getElementById('page-'+savedPage)) {
-  showPage(savedPage);
-} else {
-  showPage('home');
+// ===== 刷新/重开恢复上次所在的业务页面（存 sessionStorage，按标签页保留，关闭浏览器后清空） =====
+// 说明：只恢复页面（含打包管理二级 tab、详情抽屉），不恢复未持久化的数据/弹窗；
+// 修复旧版把 currentPage 写进 localStorage 导致“刷新回到上一次停的首页/上一页”的问题。
+function restoreLastPage() {
+  var st = {};
+  try { st = JSON.parse(sessionStorage.getItem('whLastView') || '{}') || {}; } catch (e) { st = {}; }
+  var pid = st.page;
+  if (!pid || !document.getElementById('page-' + pid)) pid = 'home';
+  // URL 带 #page-xxx 时优先（供外链/演示直达）
+  var m = (location.hash || '').match(/page-([A-Za-z]+)/);
+  if (m && document.getElementById('page-' + m[1])) pid = m[1];
+  // 身份：恢复上次选择的角色（超管/主管/员工/代理商），再恢复页面
+  var role = '';
+  try { role = sessionStorage.getItem('whRole') || st.role || ''; } catch (e) { role = st.role || ''; }
+  if (role && ['super','manager','employee','agent'].indexOf(role) >= 0) restoreRole(role);
+  // 打包管理：恢复上次二级 tab（员工角色不可见的 tab 由 syncPackStageTab 自动跳过）
+  if (pid === 'orderPack' && st.packStage && st.packStage !== 'all') {
+    currentPackStage = st.packStage;
+  }
+  showPage(pid);
+  if (pid === 'orderPack') {
+    // showPage 已按 currentPackStage 渲染并同步高亮
+    syncPackStageTab();
+    renderOrderPackPool(); renderOrderPackStats();
+  }
+  // 详情抽屉：刷新前开着就恢复
+  if (st.drawerId) {
+    try {
+      var o = orderPackages.find(function(x){ return x.id === st.drawerId; });
+      if (o) showOrderPkgDetail(st.drawerId);
+    } catch (e) {}
+  }
 }
+restoreLastPage();
 // 首屏页面渲染完成，移除启动加载页
 hideBootSplash();
 // Update log popup: 改为不自动弹出，用户点击「更新日志」菜单时手动查看

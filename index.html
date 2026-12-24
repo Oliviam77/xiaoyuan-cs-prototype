@@ -43459,16 +43459,17 @@ function _pkSheetXml(rows, colWidths) {
     '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
     '<dimension ref="A1:' + _pkColLetter(Math.max(0, maxCols - 1)) + rows.length + '"/>' +
     '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+  xml += '<sheetFormatPr defaultRowHeight="16"/>';
   if (colWidths && colWidths.length) {
     xml += '<cols>' + colWidths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>';
   }
   xml += '<sheetData>';
   rows.forEach(function (r, ri) {
-    xml += '<row r="' + (ri + 1) + '"' + (ri === 0 || ri === 2 ? ' ht="20" customHeight="1"' : '') + '>';
+    xml += '<row r="' + (ri + 1) + '" ht="' + (ri === 2 ? 32 : (ri === 0 ? 24 : 18)) + '" customHeight="1">';
     r.forEach(function (c, ci) {
       var ref = _pkColLetter(ci) + (ri + 1);
       var stName = (c && c.style) ? c.style : (ri === 2 ? 'hd' : (ri === 0 ? 'tt' : ''));
-      var st = (stName === 'tt') ? '1' : (stName === 'hd' ? '2' : '');
+      var st = (stName === 'tt') ? '1' : (stName === 'hd' ? '2' : '3');
       var v = (c && c.v !== undefined && c.v !== null) ? c.v : '';
       if (typeof v === 'number' && isFinite(v)) {
         xml += '<c r="' + ref + '"' + (st ? ' s="' + st + '"' : '') + '><v>' + v + '</v></c>';
@@ -43488,10 +43489,11 @@ function _pkBuildXlsx(rows, colWidths) {
     '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
     '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
     '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-    '<cellXfs count="3">' +
+    '<cellXfs count="4">' +
     '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
     '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   // 注意：Excel 中 fillId=2 需要 fills 里第 3 个 fill（从 0 计）。补上浅蓝填充
   styles = styles.replace('<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>',
@@ -43569,9 +43571,10 @@ function exportOrderPackExcel() {
       { v: wk ? wk.wood : '未登记' }, { v: wk ? wk.hinge : '未登记' }, { v: wk ? wk.forklift : '未登记' },
       { v: o.createdAt || '' }, { v: o.assignedAt || '' }, { v: o.packDoneAt || '' }, { v: o.status === '异常' ? '处理' : '' }]);
   });
-  var widths = [6, 18, 10, 12, 10, 16, 10, 16, 10, 10, 22, 24,
-    12, 12, 13, 12,
-    14, 16, 11, 10, 12, 10,
+  // 列宽按「表头/内容最长字符数 × 2 + 余量」估算，保证打开即可完整显示（与列表口径一致）
+  var widths = [6, 18, 11, 12, 11, 16, 10, 16, 12, 12, 28, 30,
+    21, 21, 23, 21,
+    23, 24, 16, 16, 18, 16,
     18, 18, 18, 8];
   var bytes = _pkBuildXlsx(rows, widths);
   var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });

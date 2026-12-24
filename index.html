@@ -43394,9 +43394,9 @@ setTimeout(function () {
   }
 }, 1000);
 
-// ===== 打包管理：导出 Excel（.xls，SpreadsheetML 2003 XML；无第三方库，Excel/WPS 可直接打开） =====
+// ===== 打包管理：导出 Excel（真正的 .xlsx：OOXML 最小包，手写 zip，无第三方库） =====
 function _pkXmlEsc(v) {
-  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r?\n/g, '&#10;');
 }
 function _pkHtmlToText(h) {
   if (!h) return '';
@@ -43405,7 +43405,6 @@ function _pkHtmlToText(h) {
   return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
 }
 function _pkSupText(o) {
-  // 打包耗材列：从 DOM 解析太脆弱，这里按字段拼（字段不存在时留空）
   var s = o.packDoneSupplies;
   if (!s) return '';
   var parts = [];
@@ -43419,43 +43418,141 @@ function _pkSupText(o) {
   if (s.reopenSort === '是') parts.push('拆箱分拣 是');
   return parts.join('；');
 }
+// —— 手写 zip（store 方式，无需压缩库；xlsx 允许无压缩）——
+var _pkCrcTable = null;
+function _pkCrc32(u8) {
+  if (!_pkCrcTable) {
+    _pkCrcTable = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); _pkCrcTable[n] = c >>> 0; }
+  }
+  var a = 0xFFFFFFFF;
+  for (var i = 0; i < u8.length; i++) a = _pkCrcTable[(a ^ u8[i]) & 0xFF] ^ (a >>> 8);
+  return (a ^ 0xFFFFFFFF) >>> 0;
+}
+function _pkUtf8(str) {
+  if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+  var out = []; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); if (c < 0x80) out.push(c); else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); } } return new Uint8Array(out);
+}
+function _pkZip(files) {
+  // files: [{name, bytes:Uint8Array}]
+  var chunks = [], central = [], offset = 0;
+  function wr(arr) { chunks.push(arr); }
+  function u16(v) { return [v & 255, (v >> 8) & 255]; }
+  function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255]; }
+  files.forEach(function (f) {
+    var nameB = _pkUtf8(f.name), crc = _pkCrc32(f.bytes), size = f.bytes.length;
+    var hdr = [0x50, 0x4B, 0x03, 0x04].concat(u16(20), u16(0), u16(0), u16(0), u16(0), u32(crc), u32(size), u32(size), u16(nameB.length), u16(0));
+    wr(new Uint8Array(hdr)); wr(nameB); wr(f.bytes);
+    central.push({ name: nameB, crc: crc, size: size, offset: offset });
+    offset += hdr.length + nameB.length + size;
+  });
+  var cdStart = offset, cdLen = 0;
+  central.forEach(function (c) {
+    var hdr = [0x50, 0x4B, 0x01, 0x02].concat(u16(20), u16(20), u16(0), u16(0), u16(0), u16(0), u32(c.crc), u32(c.size), u32(c.size), u16(c.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(c.offset));
+    wr(new Uint8Array(hdr)); wr(c.name);
+    cdLen += hdr.length + c.name.length;
+  });
+  wr(new Uint8Array([0x50, 0x4B, 0x05, 0x06].concat(u16(0), u16(0), u16(central.length), u16(central.length), u32(cdLen), u32(cdStart), u16(0))));
+  var total = 0; chunks.forEach(function (c) { total += c.length; });
+  var out = new Uint8Array(total), pos = 0;
+  chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+  return out;
+}
+function _pkColLetter(i) { // 0->A
+  var s = ''; i++;
+  while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+  return s;
+}
+function _pkSheetXml(rows, colWidths) {
+  // rows: [[{v, bold?, style?}, ...], ...]
+  var maxCols = 0; rows.forEach(function (r) { if (r.length > maxCols) maxCols = r.length; });
+  var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<dimension ref="A1:' + _pkColLetter(Math.max(0, maxCols - 1)) + rows.length + '"/>' +
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+  if (colWidths && colWidths.length) {
+    xml += '<cols>' + colWidths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>';
+  }
+  xml += '<sheetData>';
+  rows.forEach(function (r, ri) {
+    xml += '<row r="' + (ri + 1) + '"' + (ri === 0 || ri === 2 ? ' ht="20" customHeight="1"' : '') + '>';
+    r.forEach(function (c, ci) {
+      var ref = _pkColLetter(ci) + (ri + 1);
+      var stName = (c && c.style) ? c.style : (ri === 2 ? 'hd' : (ri === 0 ? 'tt' : ''));
+      var st = (stName === 'tt') ? '1' : (stName === 'hd' ? '2' : '');
+      var v = (c && c.v !== undefined && c.v !== null) ? c.v : '';
+      if (typeof v === 'number' && isFinite(v)) {
+        xml += '<c r="' + ref + '"' + (st ? ' s="' + st + '"' : '') + '><v>' + v + '</v></c>';
+      } else {
+        xml += '<c r="' + ref + '"' + (st ? ' s="' + st + '"' : '') + ' t="inlineStr"><is><t xml:space="preserve">' + _pkXmlEsc(v) + '</t></is></c>';
+      }
+    });
+    xml += '</row>';
+  });
+  xml += '</sheetData></worksheet>';
+  return xml;
+}
+function _pkBuildXlsx(rows, colWidths) {
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><name val="微软雅黑"/></font></fonts>' +
+    '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="3">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  // 注意：Excel 中 fillId=2 需要 fills 里第 3 个 fill（从 0 计）。补上浅蓝填充
+  styles = styles.replace('<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>',
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7F3FB"/><bgColor indexed="64"/></patternFill></fill></fills>');
+  var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="打包管理" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  var sheet = _pkSheetXml(rows, colWidths);
+  return _pkZip([
+    { name: '[Content_Types].xml', bytes: _pkUtf8(ct) },
+    { name: '_rels/.rels', bytes: _pkUtf8(rels) },
+    { name: 'xl/workbook.xml', bytes: _pkUtf8(wb) },
+    { name: 'xl/_rels/workbook.xml.rels', bytes: _pkUtf8(wbRels) },
+    { name: 'xl/styles.xml', bytes: _pkUtf8(styles) },
+    { name: 'xl/worksheets/sheet1.xml', bytes: _pkUtf8(sheet) }
+  ]);
+}
 function exportOrderPackExcel() {
   var list = (typeof getFilteredOrderPackList === 'function') ? getFilteredOrderPackList() : orderPackages.slice();
   if (!list.length) { if (typeof showToast === 'function') showToast('当前筛选条件下没有可导出的数据'); return; }
   var titleMap = { all: '全部', pendingClaim: '待认领', pendingAssign: '待分配', pendingPack: '待打包', packing: '打包中', packed: '打包完成' };
   var title = (titleMap[currentPackStage] || '全部') + ' - ' + list.length + ' 条';
   var cols = ['序号','订单号','海鸥ID','状态','集包类型','所属公司','国家','线路','认领人','打包员','客服备注','打包要求','打包耗材','作业内容','创建时间','分配时间','完成时间','操作'];
-  var rows = list.map(function (o, i) {
+  var rows = [[{ v: '打包管理（' + title + '）', style: 'tt' }], [], cols.map(function (c) { return { v: c, style: 'hd' }; })];
+  list.forEach(function (o, i) {
     var cedar = (typeof pkgCompanyOf === 'function') ? pkgCompanyOf(o) : '';
     var packer = o.packer || o.assignee || '';
     var claimed = o.claimedBy || o.subLead || '';
     var status = (typeof packStatus === 'function') ? _pkHtmlToText(packStatus(o)) : (o.status || '');
-    var sup = _pkSupText(o);
     var work = [];
     if (o.workMinutes) work.push('工时 ' + o.workMinutes + ' 分钟');
     if (o.workSize) work.push('尺寸 ' + o.workSize);
-    return [i + 1, o.xy || o.xpd || '', o.haioId || '', status, (typeof pkgTypeOf === 'function' ? pkgTypeOf(o) : (o.type || '')),
-      cedar, o.country || '', o.route || '', claimed, packer, _pkHtmlToText(o.custReply || ''), _pkHtmlToText(o.demand || ''),
-      sup, work.join('；'), o.createdAt || '', o.assignedAt || '', o.packDoneAt || '', o.status === '异常' ? '处理' : ''];
+    rows.push([{ v: i + 1 }, { v: o.xy || o.xpd || '' }, { v: o.haioId || '' }, { v: status },
+      { v: (typeof pkgTypeOf === 'function' ? pkgTypeOf(o) : (o.type || '')) }, { v: cedar }, { v: o.country || '' }, { v: o.route || '' },
+      { v: claimed }, { v: packer }, { v: _pkHtmlToText(o.custReply || '') }, { v: _pkHtmlToText(o.demand || '') },
+      { v: _pkSupText(o) }, { v: work.join('；') }, { v: o.createdAt || '' }, { v: o.assignedAt || '' }, { v: o.packDoneAt || '' },
+      { v: o.status === '异常' ? '处理' : '' }]);
   });
-  var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n' +
-    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n' +
-    '<Styles><Style ss:ID="hd"><Font ss:Bold="1"/><Interior ss:Color="#E7F3FB" ss:Pattern="Solid"/></Style>' +
-    '<Style ss:ID="tt"><Font ss:Bold="1" ss:Size="13"/></Style></Styles>\n' +
-    '<Worksheet ss:Name="打包管理"><Table>\n' +
-    '<Row><Cell ss:StyleID="tt"><Data ss:Type="String">' + _pkXmlEsc('打包管理（' + title + '）') + '</Data></Cell></Row><Row></Row>\n' +
-    '<Row>' + cols.map(function (c) { return '<Cell ss:StyleID="hd"><Data ss:Type="String">' + _pkXmlEsc(c) + '</Data></Cell>'; }).join('') + '</Row>\n';
-  rows.forEach(function (r) {
-    xml += '<Row>' + r.map(function (v) {
-      var isNum = (typeof v === 'number');
-      return '<Cell><Data ss:Type="' + (isNum ? 'Number' : 'String') + '">' + _pkXmlEsc(v) + '</Data></Cell>';
-    }).join('') + '</Row>\n';
-  });
-  xml += '</Table></Worksheet></Workbook>';
-  var blob = new Blob(['\ufeff' + xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  var widths = [6, 18, 10, 12, 10, 16, 10, 16, 10, 10, 22, 24, 26, 16, 18, 18, 18, 8];
+  var bytes = _pkBuildXlsx(rows, widths);
+  var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   var ts = new Date();
   var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-  var fname = '打包管理-' + (titleMap[currentPackStage] || '全部') + '-' + ts.getFullYear() + pad(ts.getMonth() + 1) + pad(ts.getDate()) + pad(ts.getHours()) + pad(ts.getMinutes()) + '.xls';
+  var fname = '打包管理-' + (titleMap[currentPackStage] || '全部') + '-' + ts.getFullYear() + pad(ts.getMonth() + 1) + pad(ts.getDate()) + pad(ts.getHours()) + pad(ts.getMinutes()) + '.xlsx';
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url; a.download = fname; a.style.display = 'none';
@@ -43465,7 +43562,6 @@ function exportOrderPackExcel() {
   if (typeof showToast === 'function') showToast('已导出 ' + list.length + ' 条，文件已开始下载：' + fname);
   return fname;
 }
-
 </script>
 </body>
 </html>

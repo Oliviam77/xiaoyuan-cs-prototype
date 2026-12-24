@@ -23155,6 +23155,7 @@ function pkgFlowEnsurePack(o) {
   if (!o.packStartAt) o.packStartAt = pkgFlowAddMin(o.pickedAt || o.createdAt || '2026-09-01 09:00', 50 + (i % 60));
   // 分配时间：补齐并保证早于开始打包时间（幂等）
   if (!o.assignedAt) o.assignedAt = pkgFlowAddMin(o.pickedAt || o.createdAt || '2026-09-01 09:00', 20 + (i % 40));
+  o.assignedAt = pkgFlowTimeNorm(o.assignedAt);
   if (o.assignedAt > o.packStartAt) o.assignedAt = pkgFlowAddMin(o.packStartAt, -(5 + (i % 15)));
   // 打包尚未完成的状态（节点为「进行中/未开始」）不补完成时间；其余（节点显示已完成）一律补齐
   if (!o.packDoneAt && ['待开始','待认领','拣货中','拣货完成','待打包','已合单','待分配','打包中'].indexOf(o.status) < 0) {
@@ -43561,6 +43562,9 @@ function exportOrderPackExcel() {
     var packer = o.packer || o.assignee || '';
     var claimed = o.claimedBy || o.subLead || '';
     var status = (typeof packStatus === 'function') ? _pkHtmlToText(packStatus(o)) : (o.status || '');
+    // 分配时间：先做与「打包进度节点」相同的兜底，再按与列表 pkgTimeCell 相同的口径取
+    if (typeof pkgFlowEnsurePack === 'function') { try { pkgFlowEnsurePack(o); } catch (e) {} }
+    var assignedAtShow = o.assignedAt || (o.packer ? o.updatedAt : '') || '';
     var sp = _pkSuppliesParts(o);
     var wk = _pkWorkParts(o);
     rows.push([{ v: i + 1 }, { v: o.xy || o.xpd || '' }, { v: o.haioId || '' }, { v: status },
@@ -43569,7 +43573,7 @@ function exportOrderPackExcel() {
       { v: sp ? sp.boxTotal : '未登记' }, { v: sp ? sp.tape : '未登记' }, { v: sp ? sp.corner : '未登记' }, { v: sp ? sp.label : '未登记' },
       { v: wk ? wk.minutes : '未登记' }, { v: wk ? wk.size : '未登记' }, { v: wk ? wk.reopenSort : '未登记' },
       { v: wk ? wk.wood : '未登记' }, { v: wk ? wk.hinge : '未登记' }, { v: wk ? wk.forklift : '未登记' },
-      { v: o.createdAt || '' }, { v: o.assignedAt || '' }, { v: o.packDoneAt || '' }, { v: o.status === '异常' ? '处理' : '' }]);
+      { v: o.createdAt || '' }, { v: assignedAtShow }, { v: o.packDoneAt || '' }, { v: o.status === '异常' ? '处理' : '' }]);
   });
   // 列宽按「表头/内容最长字符数 × 2 + 余量」估算，保证打开即可完整显示（与列表口径一致）
   var widths = [6, 18, 11, 12, 11, 16, 10, 16, 12, 12, 28, 30,

@@ -43515,28 +43515,64 @@ function _pkBuildXlsx(rows, colWidths) {
     { name: 'xl/worksheets/sheet1.xml', bytes: _pkUtf8(sheet) }
   ]);
 }
+// 打包耗材 / 作业内容：按列拆分后的取值（与列表单元格口径一致；未登记返回 '未登记'）
+function _pkSuppliesParts(o) {
+  var sup = o && o.packDoneSupplies;
+  if (!sup || !sup.boxTotal) return null;
+  return {
+    boxTotal: sup.boxTotal || 0,
+    tape: sup.tape || 0,
+    corner: sup.corner || 0,
+    label: sup.label || 0
+  };
+}
+function _pkWorkParts(o) {
+  var sup = o && o.packDoneSupplies;
+  if (!sup || !sup.boxTotal) return null;
+  var isWood = sup.wood === '是';
+  var lwh = sup.woodLWH || [];
+  var hasLWH = isWood && lwh.length === 3;
+  return {
+    minutes: sup.minutes || 0,
+    size: hasLWH ? (lwh[0] + '×' + lwh[1] + '×' + lwh[2] + 'cm') : '—',
+    reopenSort: sup.reopenSort || '否',
+    wood: isWood ? '使用' : '不使用',
+    hinge: hasLWH ? (sup.hinge || 0) + '个' : '—',
+    forklift: sup.forklift || '否'
+  };
+}
 function exportOrderPackExcel() {
   var list = (typeof getFilteredOrderPackList === 'function') ? getFilteredOrderPackList() : orderPackages.slice();
   if (!list.length) { if (typeof showToast === 'function') showToast('当前筛选条件下没有可导出的数据'); return; }
+  // 保证耗材演示数据已生成，避免未打开过列表时导出为空
+  if (typeof seedPackSuppliesData === 'function') seedPackSuppliesData();
   var titleMap = { all: '全部', pendingClaim: '待认领', pendingAssign: '待分配', pendingPack: '待打包', packing: '打包中', packed: '打包完成' };
   var title = (titleMap[currentPackStage] || '全部') + ' - ' + list.length + ' 条';
-  var cols = ['序号','订单号','海鸥ID','状态','集包类型','所属公司','国家','线路','认领人','打包员','客服备注','打包要求','打包耗材','作业内容','创建时间','分配时间','完成时间','操作'];
+  // 打包耗材 4 项 / 作业内容 6 项 各占一列（列顺序与列表展示一致）
+  var cols = ['序号','订单号','海鸥ID','状态','集包类型','所属公司','国家','线路','认领人','打包员','客服备注','打包要求',
+    '打包耗材-纸箱(箱)','打包耗材-胶带(卷)','打包耗材-护角条(条)','打包耗材-贴标(张)',
+    '作业内容-工时(分钟)','作业内容-尺寸','作业内容-分拣','作业内容-木箱','作业内容-合页','作业内容-叉车',
+    '创建时间','分配时间','完成时间','操作'];
   var rows = [[{ v: '打包管理（' + title + '）', style: 'tt' }], [], cols.map(function (c) { return { v: c, style: 'hd' }; })];
   list.forEach(function (o, i) {
     var cedar = (typeof pkgCompanyOf === 'function') ? pkgCompanyOf(o) : '';
     var packer = o.packer || o.assignee || '';
     var claimed = o.claimedBy || o.subLead || '';
     var status = (typeof packStatus === 'function') ? _pkHtmlToText(packStatus(o)) : (o.status || '');
-    var work = [];
-    if (o.workMinutes) work.push('工时 ' + o.workMinutes + ' 分钟');
-    if (o.workSize) work.push('尺寸 ' + o.workSize);
+    var sp = _pkSuppliesParts(o);
+    var wk = _pkWorkParts(o);
     rows.push([{ v: i + 1 }, { v: o.xy || o.xpd || '' }, { v: o.haioId || '' }, { v: status },
       { v: (typeof pkgTypeOf === 'function' ? pkgTypeOf(o) : (o.type || '')) }, { v: cedar }, { v: o.country || '' }, { v: o.route || '' },
       { v: claimed }, { v: packer }, { v: _pkHtmlToText(o.custReply || '') }, { v: _pkHtmlToText(o.demand || '') },
-      { v: _pkSupText(o) }, { v: work.join('；') }, { v: o.createdAt || '' }, { v: o.assignedAt || '' }, { v: o.packDoneAt || '' },
-      { v: o.status === '异常' ? '处理' : '' }]);
+      { v: sp ? sp.boxTotal : '未登记' }, { v: sp ? sp.tape : '未登记' }, { v: sp ? sp.corner : '未登记' }, { v: sp ? sp.label : '未登记' },
+      { v: wk ? wk.minutes : '未登记' }, { v: wk ? wk.size : '未登记' }, { v: wk ? wk.reopenSort : '未登记' },
+      { v: wk ? wk.wood : '未登记' }, { v: wk ? wk.hinge : '未登记' }, { v: wk ? wk.forklift : '未登记' },
+      { v: o.createdAt || '' }, { v: o.assignedAt || '' }, { v: o.packDoneAt || '' }, { v: o.status === '异常' ? '处理' : '' }]);
   });
-  var widths = [6, 18, 10, 12, 10, 16, 10, 16, 10, 10, 22, 24, 26, 16, 18, 18, 18, 8];
+  var widths = [6, 18, 10, 12, 10, 16, 10, 16, 10, 10, 22, 24,
+    12, 12, 13, 12,
+    14, 16, 11, 10, 12, 10,
+    18, 18, 18, 8];
   var bytes = _pkBuildXlsx(rows, widths);
   var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   var ts = new Date();

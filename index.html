@@ -43374,12 +43374,25 @@ function whExportTable(kind) {
   }[kind];
   if (!cfg) return;
   var headCells = Array.prototype.slice.call(document.querySelectorAll(cfg.head + ' th')).filter(function (th) { return getComputedStyle(th).display !== 'none'; });
+  // 定位复选框列（空表头 + 内含 checkbox），表头与数据行同步剔除
+  var skipCheckIdx = -1;
+  var allHead = Array.prototype.slice.call(document.querySelectorAll(cfg.head + ' th'));
+  for (var hi = 0; hi < allHead.length; hi++) {
+    var th0 = allHead[hi];
+    if (!(th0.textContent || '').trim() && th0.querySelector('input[type=checkbox]')) { skipCheckIdx = hi; break; }
+  }
   var head = headCells.map(function (th) { return (th.textContent || '').trim(); });
+  if (skipCheckIdx >= 0 && headCells.indexOf(allHead[skipCheckIdx]) >= 0) {
+    head.splice(headCells.indexOf(allHead[skipCheckIdx]), 1);
+  }
   var rows = [];
   Array.prototype.slice.call(document.querySelectorAll(cfg.body + ' tr')).forEach(function (tr) {
     if (tr.style.display === 'none') return;
     var cells = Array.prototype.slice.call(tr.querySelectorAll('td')).filter(function (td) { return getComputedStyle(td).display !== 'none'; });
     if (!cells.length) return;
+    if (skipCheckIdx >= 0 && cells[skipCheckIdx] && cells[skipCheckIdx].querySelector('input[type=checkbox]')) {
+      cells.splice(skipCheckIdx, 1);
+    }
     rows.push(cells.map(function (td) {
       var c = td.cloneNode(true);
       Array.prototype.forEach.call(c.querySelectorAll('.wh-box-tag'), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
@@ -43387,17 +43400,30 @@ function whExportTable(kind) {
     }));
   });
   if (!rows.length) { showToast('当前没有可导出的数据'); return; }
-  var csv = '\ufeff' + [head.join(',')]
-    .concat(rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }))
-    .join('\r\n');
-  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  // 导出为真正的 .xlsx（复用打包管理的 OOXML 构建器）
+  var title = cfg.name + ' - ' + rows.length + ' 条';
+  var sheetRows = [[{ v: title + '（' + new Date().toISOString().slice(0, 10) + '）', style: 'tt' }], [], head.map(function (h, i) { return { v: (h || ('列' + (i + 1))), style: 'hd' }; })];
+  rows.forEach(function (r) { sheetRows.push(r.map(function (v) { return { v: v }; })); });
+  var maxCols = head.length;
+  var ws = [];
+  for (var ci = 0; ci < maxCols; ci++) {
+    var len = 0;
+    sheetRows.forEach(function (r) {
+      if (r && r[ci] && r[ci].v !== undefined && r[ci].v !== null) {
+        len = Math.max(len, String(r[ci].v).length);
+      }
+    });
+    ws.push(Math.min(46, Math.max(9, len + 2)));
+  }
+  var bytes = _pkBuildXlsx(sheetRows, ws);
+  var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = cfg.name + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.download = cfg.name + '_' + new Date().toISOString().slice(0, 10) + '.xlsx';
   document.body.appendChild(a);
   a.click();
-  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  showToast('已导出 ' + cfg.name + '（' + rows.length + ' 条）');
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  showToast('已导出 ' + cfg.name + '（' + rows.length + ' 条，.xlsx）');
 }
 </script>
 <script>

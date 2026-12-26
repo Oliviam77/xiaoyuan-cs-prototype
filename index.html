@@ -2669,11 +2669,10 @@ main > .modal-overlay.show { display: flex !important; }
 #page-whTransfers .data-table #whTrActTh{position:sticky;right:0;background:#F8FAFC;box-shadow:-6px 0 8px -6px rgba(15,23,42,.12);z-index:2;}
 
 #page-whPackages .data-table th,#page-whPackages .data-table td{white-space:nowrap;}
-#page-whPackages .data-table td.wh-remark-cell{white-space:normal;}
-#page-whPackages .wh-fit-table{table-layout:fixed;width:100%;font-size:11px;}
+#page-whPackages .wh-fit-table{table-layout:fixed;width:100%;min-width:1380px;font-size:11px;}
 #page-whPackages .wh-fit-table th,#page-whPackages .wh-fit-table td{padding:7px 5px;overflow:hidden;text-overflow:ellipsis;}
 #page-whPackages .wh-fit-table th{font-size:11px;}
-#page-whPackages .wh-fit-table td.wh-remark-cell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#page-whPackages .wh-fit-table td.wh-remark-cell{white-space:normal;word-break:break-all;overflow:hidden;text-overflow:clip;line-height:1.4;}
 #page-whPackages .wh-fit-table td > div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #page-whPackages .wh-fit-table .wh-tag{font-size:10px;padding:0 5px;height:18px;}
 #page-whPackages .wh-fit-table td a{font-size:11px;}
@@ -9722,7 +9721,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
       <div class="data-table-wrap"><div style="overflow-x:auto;">
         <table class="data-table wh-fit-table"><thead><tr>
           <th style="width:34px;"><input type="checkbox" onclick="whToggleAllPkg(this)" title="全选"></th>
-          <th id="whThOrderNo" style="width:104px;">包裹订单号</th><th style="width:36px;">类型</th><th id="whThPallet" style="width:90px;">托盘ID</th><th style="width:58px;">客户ID</th><th style="width:90px;">状态</th><th id="whThLoc" style="width:68px;">货位</th><th id="whThWh" style="width:96px;">所在仓库</th><th id="whThToWh" style="display:none;width:96px;">所在仓库</th><th id="whThEndWh" style="width:98px;">终点仓</th><th id="whThMoveType" style="display:none;width:76px;">移仓类型</th><th id="whThTn" style="width:128px;">发运单号</th><th style="width:94px;">最新轨迹</th><th id="whThFc" style="width:112px;">预报时间</th><th id="whThOp" style="width:44px;">操作人</th><th id="whThTime" style="width:124px;">更新时间</th><th id="whThRemark" style="width:40px;">备注</th><th id="whThAct" style="display:none;width:170px;">操作</th>
+          <th id="whThOrderNo" style="width:100px;">包裹订单号</th><th style="width:36px;">类型</th><th id="whThPallet" style="width:90px;">托盘ID</th><th style="width:56px;">客户ID</th><th style="width:88px;">状态</th><th id="whThLoc" style="width:60px;">货位</th><th id="whThWh" style="width:88px;">所在仓库</th><th id="whThToWh" style="display:none;width:96px;">所在仓库</th><th id="whThEndWh" style="width:96px;">终点仓</th><th id="whThMoveType" style="display:none;width:76px;">移仓类型</th><th id="whThTn" style="width:124px;">发运单号</th><th style="width:94px;">最新轨迹</th><th id="whThFc" style="width:112px;">预报时间</th><th id="whThOp" style="width:44px;">操作人</th><th id="whThTime" style="width:124px;">更新时间</th><th id="whThRemark" style="width:120px;">备注</th><th id="whThAct" style="display:none;width:170px;">操作</th>
         </tr></thead><tbody id="whPkgBody"></tbody></table>
       </div></div>
     </div>

@@ -43364,6 +43364,15 @@ function whBatchAbnormalTransfer() {
       showToast(m === 'recover' ? ('已将 ' + n + ' 个异常移仓单恢复正常') : ('已将 ' + n + ' 个异常移仓单退回起运仓'));
     });
 }
+// 估算文本显示宽度：中文/全角按 2，其余按 1
+function _pkTextWidth(s) {
+  var w = 0;
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    w += (c > 0x2E80 ? 2 : 1);
+  }
+  return w;
+}
 function whExportTable(kind) {
   var cfg = {
     pkg: { body: '#whPkgBody', head: '#page-whPackages thead', name: '仓库包裹' },
@@ -43406,13 +43415,16 @@ function whExportTable(kind) {
   var maxCols = head.length;
   var ws = [];
   for (var ci = 0; ci < maxCols; ci++) {
-    var len = 0;
+    var maxLen = 0;
+    // 列宽：表头与内容分别估算（中文按 2 个字符宽），取较大值 + 余量，避免文字挤在一起
+    var wLen = 0;
     sheetRows.forEach(function (r) {
       if (r && r[ci] && r[ci].v !== undefined && r[ci].v !== null) {
-        len = Math.max(len, String(r[ci].v).length);
+        wLen = Math.max(wLen, _pkTextWidth(String(r[ci].v)));
       }
     });
-    ws.push(Math.min(46, Math.max(9, len + 2)));
+    var headLen = _pkTextWidth(String(head[ci] || ''));
+    ws.push(Math.min(60, Math.max(14, Math.max(wLen, headLen) + 6)));
   }
   var bytes = _pkBuildXlsx(sheetRows, ws);
   var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });

@@ -9670,6 +9670,10 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
           <option value="待发货">待发货</option>
           <option value="异常件">异常件</option>
         </select>
+        <span style="font-size:12px;color:var(--text-secondary);white-space:nowrap;">货位</span>
+        <select id="whLocSel" onchange="whApply()" style="height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:#fff;color:var(--text-secondary);">
+          <option value="all">全部货位</option>
+        </select>
         <span style="font-size:12px;color:var(--text-secondary);white-space:nowrap;">类型</span>
         <select id="whTypeSel" onchange="whApply()" style="height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:#fff;color:var(--text-secondary);">
           <option value="all">全部类型</option>
@@ -11782,6 +11786,7 @@ function whApply() {
   var wh = (document.getElementById('whWhSel') || {}).value || 'all';
   var whType = (document.getElementById('whWhTypeSel') || {}).value || 'wh';
   var tp = (document.getElementById('whTypeSel') || {}).value || 'all';
+  var loc = (document.getElementById('whLocSel') || {}).value || 'all';
   var kw = ((document.getElementById('whKwInput') || {}).value || '').trim();
   var d1 = (document.getElementById('whPkgDateFrom') || {}).value || '';
   var d2 = (document.getElementById('whPkgDateTo') || {}).value || '';
@@ -11799,10 +11804,11 @@ function whApply() {
     var okSt = (st === 'all' || whMainSt(tr.getAttribute('data-status') || '') === st);
     var okWh = (wh === 'all' || whPkgWhByType(tr, whType) === wh);
     var okTp = (tp === 'all' || tr.getAttribute('data-type') === tp);
+    var okLoc = (loc === 'all' || (tr.getAttribute('data-loc') || '') === loc);
     var okKw = !kw || (tr.innerText || '').indexOf(kw) >= 0;
     var day = ((useFc ? (tr.getAttribute('data-fc') || tr.getAttribute('data-time') || '') : (tr.getAttribute('data-time') || ''))).slice(0, 10);
     var okD = (!d1 || (day && day >= d1)) && (!d2 || (day && day <= d2));
-    var show = okSt && okWh && okTp && okKw && okD;
+    var show = okSt && okWh && okTp && okLoc && okKw && okD;
     tr.style.display = show ? '' : 'none';
     if (show) shown++;
   });
@@ -11838,6 +11844,8 @@ function whReset() {
   if (typeof whFillPkgWhOptions === 'function') whFillPkgWhOptions();
   var tp = document.getElementById('whTypeSel');
   if (tp) tp.value = 'all';
+  var locSel = document.getElementById('whLocSel');
+  if (locSel) locSel.value = 'all';
   document.querySelectorAll('#page-whPackages .sub-tab-item').forEach(function(t){ t.classList.remove('active'); });
   var first = document.querySelector('#page-whPackages .sub-tab-item');
   if (first) first.classList.add('active');
@@ -12245,7 +12253,7 @@ function whRowHtml(p) {
   var toCell = (p.st === '移仓中') ? p.toWh : ((p.st === '待发货') ? (p.startWh || p.forecastWh || '—') : '—');
   var locCell = p.loc || '—';
   var cid = p.cid || '—';
-  return '<tr data-id="' + p.no + '" data-status="' + p.st + '" data-wh="' + whCell + '" data-startwh="' + (p.startWh || (p.st === '移仓中' ? p.fromWh : '') || '') + '" data-endwh="' + (p.endWh || p.forecastWh || '') + '" data-type="' + (p.pkgType || '散包') + '" data-time="' + (p.tm || '') + '" data-fc="' + (p.forecastTm || '') + '">'
+  return '<tr data-id="' + p.no + '" data-status="' + p.st + '" data-loc="' + locCell + '" data-wh="' + whCell + '" data-startwh="' + (p.startWh || (p.st === '移仓中' ? p.fromWh : '') || '') + '" data-endwh="' + (p.endWh || p.forecastWh || '') + '" data-type="' + (p.pkgType || '散包') + '" data-time="' + (p.tm || '') + '" data-fc="' + (p.forecastTm || '') + '">'
     + '<td><input type="checkbox" data-sel></td>'
     + '<td><strong><a href="javascript:;" onclick="whOpenDrawer(\'' + p.no + '\')" title="查看包裹详情" style="color:#173D5B;font-weight:600;text-decoration:none;cursor:pointer;">' + p.no + '</a></strong>'
     + (function () {
@@ -12284,7 +12292,21 @@ function whRenderPkgs() {
   whApply();
   if (typeof whRenderOverview === 'function') whRenderOverview();
 }
+function whFillPkgLocOptions() {
+  var sel = document.getElementById('whLocSel');
+  if (!sel) return;
+  var cur = sel.value || 'all';
+  var seen = {}, locs = [];
+  __whPkgs.forEach(function (p) {
+    if (p.loc && p.loc !== '—' && !seen[p.loc]) { seen[p.loc] = 1; locs.push(p.loc); }
+  });
+  locs.sort();
+  sel.innerHTML = '<option value="all">全部货位</option>'
+    + locs.map(function (l) { return '<option value="' + l + '">' + l + '</option>'; }).join('');
+  sel.value = (cur === 'all' || seen[cur]) ? cur : 'all';
+}
 function whRefreshCounts() {
+  if (typeof whFillPkgLocOptions === 'function') whFillPkgLocOptions();
   var map = { all: __whPkgs.length };
   __WH_TABS.forEach(function (st) { map[st] = __whPkgs.filter(function (p) { return whMainSt(p.st) === st; }).length; });
   document.querySelectorAll('#page-whPackages .sub-tab-item').forEach(function (el) {

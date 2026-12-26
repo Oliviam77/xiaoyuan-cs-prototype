@@ -9718,7 +9718,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
       <div class="data-table-wrap"><div style="overflow-x:auto;">
         <table class="data-table wh-fit-table"><thead><tr>
           <th style="width:34px;"><input type="checkbox" onclick="whToggleAllPkg(this)" title="全选"></th>
-          <th id="whThOrderNo" style="width:104px;">包裹订单号</th><th style="width:36px;">类型</th><th id="whThPallet" style="width:90px;">托盘ID</th><th style="width:58px;">客户ID</th><th style="width:90px;">状态</th><th id="whThWh" style="width:96px;">所在仓库</th><th id="whThToWh" style="display:none;width:96px;">所在仓库</th><th id="whThEndWh" style="width:98px;">终点仓</th><th id="whThMoveType" style="display:none;width:76px;">移仓类型</th><th id="whThLoc" style="display:none;width:68px;">货位</th><th id="whThTn" style="width:128px;">发运单号</th><th style="width:94px;">最新轨迹</th><th id="whThFc" style="width:112px;">预报时间</th><th id="whThOp" style="width:44px;">操作人</th><th id="whThTime" style="width:124px;">更新时间</th><th id="whThRemark" style="width:40px;">备注</th><th id="whThAct" style="display:none;width:170px;">操作</th>
+          <th id="whThOrderNo" style="width:104px;">包裹订单号</th><th style="width:36px;">类型</th><th id="whThPallet" style="width:90px;">托盘ID</th><th style="width:58px;">客户ID</th><th style="width:90px;">状态</th><th id="whThLoc" style="width:68px;">货位</th><th id="whThWh" style="width:96px;">所在仓库</th><th id="whThToWh" style="display:none;width:96px;">所在仓库</th><th id="whThEndWh" style="width:98px;">终点仓</th><th id="whThMoveType" style="display:none;width:76px;">移仓类型</th><th id="whThTn" style="width:128px;">发运单号</th><th style="width:94px;">最新轨迹</th><th id="whThFc" style="width:112px;">预报时间</th><th id="whThOp" style="width:44px;">操作人</th><th id="whThTime" style="width:124px;">更新时间</th><th id="whThRemark" style="width:40px;">备注</th><th id="whThAct" style="display:none;width:170px;">操作</th>
         </tr></thead><tbody id="whPkgBody"></tbody></table>
       </div></div>
     </div>
@@ -12260,11 +12260,11 @@ function whRowHtml(p) {
         return '<span class="wh-tag ' + (__WH_TONE[p.st] || __WH_TONE[whMainSt(p.st)] || 'muted') + '" style="white-space:nowrap;">' + whStLabel(p.st) + '</span>';
       })()
     + '</td>'
+    + '<td class="wh-loc-cell">' + locCell + '</td>'
     + '<td>' + whCell + '</td>'
     + '<td class="wh-towh-cell" style="display:none;">' + toCell + '</td>'
     + '<td class="wh-endwh-cell">' + (p.endWh || p.forecastWh || '—') + '</td>'
     + '<td class="wh-movetype-cell" style="display:none;">' + (p.moveType || '—') + '</td>'
-    + '<td class="wh-loc-cell" style="display:none;">' + locCell + '</td>'
     + '<td>' + ((p.st === '移仓中' && p.moveNo) ? p.moveNo : p.tn) + '</td>'
     + '<td><div style="font-size:12px;color:var(--text);">' + last[2] + '</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">' + last[0] + ' · ' + last[1] + '</div></td>'
     + '<td class="wh-fc-cell">' + (p.forecastTm || '—') + '</td>'
@@ -13043,9 +13043,9 @@ function whSetTabActions(status) {
     td.style.display = showAct ? '' : 'none';
   });
   var thL = document.getElementById('whThLoc');
-  if (thL) thL.style.display = isIn ? '' : 'none';
+  if (thL) thL.style.display = '';
   document.querySelectorAll('#whPkgBody td.wh-loc-cell').forEach(function(td){
-    td.style.display = isIn ? '' : 'none';
+    td.style.display = '';
   });
 }
 function whPkgRows(n, prefix) {

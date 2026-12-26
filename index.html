@@ -9663,9 +9663,10 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
         <span style="font-size:12px;color:var(--text-secondary);white-space:nowrap;">状态</span>
         <select id="whStatusSel" onchange="whOnStatusChange()" style="height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:#fff;color:var(--text-secondary);">
           <option value="all">全部状态</option>
-          <option value="待入库">待入库</option>
+          <option value="待签收">待签收</option>
           <option value="已入库">已入库</option>
           <option value="移仓中">移仓中</option>
+          <option value="已移仓">已移仓</option>
           <option value="待发货">待发货</option>
           <option value="异常件">异常件</option>
         </select>
@@ -9695,21 +9696,20 @@ input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{bord
 
       <div class="sub-tab-bar" style="margin-bottom:12px;">
         <div class="sub-tab-item active" onclick="whFilter('all',this)">全部 <span class="sub-tab-count">35</span></div>
-        <div class="sub-tab-item" onclick="whFilter('待入库',this)">待入库 <span class="sub-tab-count">5</span></div>
+        <div class="sub-tab-item" onclick="whFilter('待签收',this)">待签收 <span class="sub-tab-count">5</span></div>
         <div class="sub-tab-item" onclick="whFilter('已入库',this)">已入库 <span class="sub-tab-count">2</span></div>
         <div class="sub-tab-item" onclick="whFilter('移仓中',this)">移仓中 <span class="sub-tab-count">1</span></div>
+        <div class="sub-tab-item" onclick="whFilter('已移仓',this)">已移仓 <span class="sub-tab-count">0</span></div>
         <div class="sub-tab-item" onclick="whFilter('待发货',this)">待发货 <span class="sub-tab-count">2</span></div>
         <div class="sub-tab-item" onclick="whFilter('异常件',this)">异常件 <span class="sub-tab-count">5</span></div>
         <div id="whTabActions" class="wh-toolbar-row" style="margin-left:auto;display:flex;align-items:center;gap:8px;">
-          <button data-for="all,待入库" class="btn btn-primary btn-sm" onclick="whOpenForecast()">预报包裹</button>
-          <button data-for="all,待入库" class="btn btn-sm" onclick="whOpenBatchForecast()" style="border:1px solid var(--border);">批量预报</button>
-          <button data-for="待入库" class="btn btn-sm" onclick="whOpenBatchIn()" style="border:1px solid var(--border);">批量入库</button>
+          <button data-for="待签收" class="btn btn-sm" onclick="whOpenBatchIn()" style="border:1px solid var(--border);">批量入库</button>
           <button data-for="已入库" class="btn btn-sm" onclick="whOpenBatchMove()" style="border:1px solid var(--border);">批量移仓</button>
           <button data-for="已入库" class="btn btn-sm" onclick="whOpenReturnPending()" style="border:1px solid var(--border);">退回已预报</button>
           <button data-for="移仓中" class="btn btn-sm" onclick="whOpenCancelMovePkg()" style="border:1px solid var(--border);">取消移仓</button>
           <button data-for="待发货" class="btn btn-sm" onclick="whOpenReturnStock()" style="border:1px solid var(--border);">退回已入库</button>
-          <button data-for="待入库,已入库,移仓中,待发货,发货中,已完成" class="btn btn-sm" onclick="whOpenBatchRemark()" style="border:1px solid var(--border);">批量备注</button>
-          <button data-for="待入库,已入库,移仓中,待发货,发货中" class="btn btn-sm" onclick="whOpenAbnormal()" style="border:1px solid var(--border);color:#B91C1C;">异常</button>
+          <button data-for="待签收,已入库,移仓中,已移仓,待发货,发货中,已完成" class="btn btn-sm" onclick="whOpenBatchRemark()" style="border:1px solid var(--border);">批量备注</button>
+          <button data-for="待签收,已入库,移仓中,已移仓,待发货,发货中" class="btn btn-sm" onclick="whOpenAbnormal()" style="border:1px solid var(--border);color:#B91C1C;">异常</button>
           <button data-for="异常件" class="btn btn-primary btn-sm" onclick="whOpenBatchAbnormal()">批量处理</button>
           
         </div>
@@ -11785,9 +11785,9 @@ function whApply() {
   var kw = ((document.getElementById('whKwInput') || {}).value || '').trim();
   var d1 = (document.getElementById('whPkgDateFrom') || {}).value || '';
   var d2 = (document.getElementById('whPkgDateTo') || {}).value || '';
-  /* 日期筛选口径跟随状态：待入库=预报时间（未预报回落到到仓时间）、已入库=入库时间、移仓中=移仓时间，其余=更新时间 */
-  var dateLabel = { '待入库': '预报/到仓时间', '已入库': '入库时间', '移仓中': '移仓时间' }[st] || '更新时间';
-  var useFc = (st === '待入库');
+  /* 日期筛选口径跟随状态：待签收=预报时间（未预报回落到到仓时间）、已入库=入库时间、移仓中/已移仓=移仓时间，其余=更新时间 */
+  var dateLabel = { '待签收': '预报/到仓时间', '已入库': '入库时间', '移仓中': '移仓时间', '已移仓': '移仓时间' }[st] || '更新时间';
+  var useFc = (st === '待签收');
   var lab = document.getElementById('whDateLabel');
   if (lab && lab.textContent !== dateLabel) lab.textContent = dateLabel;
   var fromEl = document.getElementById('whPkgDateFrom');
@@ -12005,13 +12005,13 @@ function whOpenReceipt(no) {
     false);
 }
 
-var __WH_STATES = ['未预报', '已预报', '已入库', '移仓中', '待发货', '发货中', '已完成', '异常件'];
-/* 页签口径：未预报 / 已预报 同属「待入库」，仅在列表内区分 */
-var __WH_TABS = ['待入库', '已入库', '移仓中', '待发货', '发货中', '已完成', '异常件'];
-var __WH_TONE = { 待入库: 'warn', 未预报: 'warn', 已预报: 'info', 已入库: 'ok', 移仓中: 'warn', 待发货: 'info', 发货中: 'info', 已完成: 'muted', 异常件: 'danger' };
+var __WH_STATES = ['未预报', '已预报', '已入库', '移仓中', '已移仓', '待发货', '发货中', '已完成', '异常件'];
+/* 页签口径：未预报 / 已预报 同属「待签收」，仅在列表内区分 */
+var __WH_TABS = ['待签收', '已入库', '移仓中', '已移仓', '待发货', '发货中', '已完成', '异常件'];
+var __WH_TONE = { 待签收: 'warn', 未预报: 'warn', 已预报: 'info', 已入库: 'ok', 移仓中: 'warn', 已移仓: 'ok', 待发货: 'info', 发货中: 'info', 已完成: 'muted', 异常件: 'danger' };
 function whIsPendingIn(st) { return st === '未预报' || st === '已预报'; }
-function whMainSt(st) { return whIsPendingIn(st) ? '待入库' : st; }
-function whStLabel(st) { return whIsPendingIn(st) ? ('待入库-' + st) : st; }
+function whMainSt(st) { return whIsPendingIn(st) ? '待签收' : st; }
+function whStLabel(st) { return whIsPendingIn(st) ? ('待签收-' + st) : st; }
 function whStartWhOf(p) { return (p && (p.startWh || p.wh || p.fromWh)) || __WH_QH; }
 function whEndWhOf(p) { return (p && (p.endWh || p.forecastWh)) || __WH_YY; }
 function whShortWh(w) { var x = String(w || ''); return x === __WH_YY ? '银羽仓' : x.replace('乌鲁木齐', ''); }
@@ -12207,6 +12207,9 @@ function whPkgActBtns(p) {
     return '<button class="btn btn-sm" onclick="whOpenReturnOne(\'' + p.no + '\')">移仓退回</button>'
       + '<button class="btn btn-sm" onclick="whOpenEditForecast(\'' + p.no + '\')">编辑</button>'
       + '<button class="btn btn-sm" onclick="whOpenSingleMove(\'' + p.no + '\')">移仓</button>';
+  }
+  if (p.st === '已移仓') {
+    return '<button class="btn btn-sm" onclick="whOpenEditForecast(\'' + p.no + '\')">编辑</button>';
   }
   if (p.st === '待发货') {
     return '<button class="btn btn-sm" onclick="whOpenEditForecast(\'' + p.no + '\')">编辑</button>';
@@ -12436,7 +12439,7 @@ function whAct(no, action, opt) {
     var tgt = (opt && opt.target) || 'restore';
     if (tgt === 'restore') {
       var back = p.prevSt || '已预报';
-      if (back === '待入库') back = '已预报';
+      if (back === '待签收') back = '已预报';
       p.st = back;
       if (back === '已入库' && (!p.loc || p.loc === '—')) p.loc = 'A-01-01';
       if ((back === '待发货' || back === '发货中') && (!p.wh || p.wh === '—')) p.wh = __WH_YY;
@@ -12994,7 +12997,7 @@ function whSetTabActions(status) {
     var list = (b.getAttribute('data-for') || '').split(',');
     b.style.display = (list.indexOf(key) >= 0) ? '' : 'none';
   });
-  var isPending = (key === '待入库');
+  var isPending = (key === '待签收');
   var isIn = (key === '已入库');
   var isMoving = (key === '移仓中');
   var isShip = (key === '待发货');
@@ -41468,8 +41471,8 @@ function whFcToggleSt() {
   if (tip) {
     tip.textContent = whFcStHint(st);
     tip.title = (st === '未预报')
-      ? '未预报：包裹已到仓但未登记预报，提交后进入「待入库 · 未预报」，可在列表用「预报」补录。'
-      : '已预报：提交后进入「待入库 · 已预报」，按起始仓→（中转仓）→终点仓规划路线。';
+      ? '未预报：包裹已到仓但未登记预报，提交后进入「待签收 · 未预报」，可在列表用「预报」补录。'
+      : '已预报：提交后进入「待签收 · 已预报」，按起始仓→（中转仓）→终点仓规划路线。';
   }
 }
 function whOpenForecast(pre) {
@@ -41505,7 +41508,7 @@ function whOpenForecast(pre) {
       '<div style="display:flex;flex-direction:column;gap:6px;">'
         + '<span style="font-size:12px;color:var(--text-secondary);">预报 <span style="color:#B91C1C;">*</span></span>'
         + whFcStRadio(st0)
-        + '<span id="whFcTip" title="' + (st0 === '未预报' ? '未预报：包裹已到仓但未登记预报，提交后进入「待入库 · 未预报」，可在列表用「预报」补录。' : '已预报：提交后进入「待入库 · 已预报」，按起始仓→（中转仓）→终点仓规划路线。') + '" style="font-size:11px;line-height:1.4;color:var(--text-muted);">' + whFcStHint(st0) + '</span>'
+        + '<span id="whFcTip" title="' + (st0 === '未预报' ? '未预报：包裹已到仓但未登记预报，提交后进入「待签收 · 未预报」，可在列表用「预报」补录。' : '已预报：提交后进入「待签收 · 已预报」，按起始仓→（中转仓）→终点仓规划路线。') + '" style="font-size:11px;line-height:1.4;color:var(--text-muted);">' + whFcStHint(st0) + '</span>'
       + '</div>'
     ) +
     whGrid2(
@@ -41530,7 +41533,7 @@ function whOpenForecast(pre) {
       if (!v.tr && (document.querySelector('input[name="whFcTransit"]:checked') || {}).value === '是') { showToast('请选择中转仓'); whOpenForecast(v); return; }
       var item = whAct('', 'add', { no: fno, tn: v.tn, cid: v.cid, goods: v.nm, wh: v.sw, startWh: v.sw, endWh: v.ew, transitWh: v.tr, type: v.tp, remark: v.rk, pallet: v.pl, st: v.st });
       showToast(v.st === '未预报'
-        ? ('已新增未预报包裹：' + (item ? item.no : fno) + ' → ' + v.sw + '（待入库 · 未预报）')
+        ? ('已新增未预报包裹：' + (item ? item.no : fno) + ' → ' + v.sw + '（待签收 · 未预报）')
         : ('预报成功：' + (item ? item.no : fno) + '，' + v.sw + ' → ' + (v.tr ? (v.tr + '（中转）→ ') : '') + v.ew + '（已预报）'));
     });
   setTimeout(function () {
@@ -41792,7 +41795,7 @@ function whOpenHandleAbnormal(no) {
     whKV([
       ['包裹订单号', no],
       ['当前状态', '<span class="wh-tag danger">异常件</span>'],
-      ['原状态', p.prevSt === '待入库' ? '已预报' : (p.prevSt || '已预报')],
+      ['原状态', (p.prevSt === '待入库' || p.prevSt === '待签收') ? '已预报' : (p.prevSt || '已预报')],
       ['异常记录', lastAb ? lastAb[3] : '—']
     ]) +
     '<div style="margin-bottom:10px;">'
@@ -41801,12 +41804,12 @@ function whOpenHandleAbnormal(no) {
     + '<label style="font-size:13px;cursor:pointer;"><input type="radio" name="whAbMode" value="follow"> 异常跟进</label>'
     + '</div>' +
     whField('处理说明', whInput('whAbHandleNote', '选填，如 已重新包装')) +
-    '<div style="font-size:12px;color:var(--text-muted);">完结恢复：异常处理完结，包裹回到原状态（' + (p.prevSt === '待入库' ? '已预报' : (p.prevSt || '已预报')) + '）；异常跟进：保持异常件状态并记录跟进说明。</div>',
+    '<div style="font-size:12px;color:var(--text-muted);">完结恢复：异常处理完结，包裹回到原状态（' + ((p.prevSt === '待入库' || p.prevSt === '待签收') ? '已预报' : (p.prevSt || '已预报')) + '）；异常跟进：保持异常件状态并记录跟进说明。</div>',
     '确认处理', function () {
       var m = (document.querySelector('#whModalBody input[name="whAbMode"]:checked') || {}).value || 'restore';
       var note = (document.getElementById('whAbHandleNote') || {}).value || '';
       whAct(no, 'resolveAbnormal', { target: m === 'restore' ? 'restore' : 'follow', note: note });
-      showToast(m === 'restore' ? ('已完结恢复：' + no + ' → ' + (p.prevSt === '待入库' ? '已预报' : (p.prevSt || '已预报'))) : ('已记录异常跟进：' + no + '（仍为异常件）'));
+      showToast(m === 'restore' ? ('已完结恢复：' + no + ' → ' + ((p.prevSt === '待入库' || p.prevSt === '待签收') ? '已预报' : (p.prevSt || '已预报'))) : ('已记录异常跟进：' + no + '（仍为异常件）'));
     });
 }
 
@@ -41957,7 +41960,7 @@ function whOpenBoxPkgs(no) {
     ['操作人', b.operator || '—'],
     ['装箱时间', b.boxTime || '—'], ['箱内件数', list.length + ' 件'],
     ['重量', (b.wt || '—') + ' kg'], ['货位', b.loc || '—'],
-    ['入库时间', b.inTime || '—'], ['箱内包裹状态', inStock ? '随箱入库' : '待入库']
+    ['入库时间', b.inTime || '—'], ['箱内包裹状态', inStock ? '随箱入库' : '待签收']
   ]);
   var head = '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);margin-bottom:8px;">'
     + '<span style="width:26px;">#</span><span style="width:180px;">包裹单号</span>'
@@ -42229,7 +42232,7 @@ function whRenderOverview() {
   var pendingIn = (d.stCount['未预报'] || 0) + (d.stCount['已预报'] || 0);
   var kpis = [
     ['包裹总数', total, '#173D5B', '#E7F3FB', 'box'],
-    ['待入库', pendingIn, '#B45309', '#FEF3E2', 'in'],
+    ['待签收', pendingIn, '#B45309', '#FEF3E2', 'in'],
     ['已入库', d.stCount['已入库'], '#15803D', '#E7F6EC', 'stock'],
     ['移仓中', d.stCount['移仓中'], '#B45309', '#FEF3E2', 'move'],
     ['待发货', d.stCount['待发货'], '#0369A1', '#E0F2FE', 'ship'],
@@ -42246,9 +42249,9 @@ function whRenderOverview() {
   }).join('');
 
   /* 状态分布 */
-  var palette = ['#EF9F27', '#97C459', '#F2B36B', '#378ADD', '#B5D4F4', '#8B93A1', '#DC2626'];
+  var palette = ['#EF9F27', '#97C459', '#F2B36B', '#378ADD', '#B5D4F4', '#8B93A1', '#DC2626', '#6366F1', '#14B8A6'];
   var stItems = __WH_TABS.map(function (st, i) {
-    var v = (st === '待入库') ? ((d.stCount['未预报'] || 0) + (d.stCount['已预报'] || 0)) : (d.stCount[st] || 0);
+    var v = (st === '待签收') ? ((d.stCount['未预报'] || 0) + (d.stCount['已预报'] || 0)) : (d.stCount[st] || 0);
     return { label: st, value: v, color: palette[i % palette.length], total: total };
   });
   whChartCard('whOvChartStatus', stItems,
